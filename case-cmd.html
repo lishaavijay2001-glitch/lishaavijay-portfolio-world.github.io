@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Measurement Dashboard · Lishaa Vijay</title>
+<meta name="description" content="Campaign Measurement Dashboard · UX case study by Lishaa Vijay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#F5F8FC}
+@keyframes cm-pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cm-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cm-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cm-wrap{max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.cm-sec{padding:96px 24px}
+.cm-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:30px;padding:0 12px;border-radius:8px;background:#E3EEFA;color:#12306B;font-weight:600;font-size:13px;letter-spacing:.02em}
+.cm-head{display:flex;align-items:center;gap:14px}
+.cm-num{flex:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;color:#12306B;background:#FFFFFF;border:1.5px solid #C9D8EE;border-radius:10px;padding:8px 10px}
+.cm-h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.8vw,42px);line-height:1.15;letter-spacing:-.02em;color:#0E1B33}
+.cm-h3{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(19px,2.2vw,23px);line-height:1.3;color:#0E1B33}
+.cm-lead{margin:0;font-size:clamp(17px,1.9vw,19px);line-height:1.7;max-width:780px;color:#44506A}
+.cm-p{margin:0;font-size:16px;line-height:1.7;color:#44506A}
+.cm-card{background:#FFFFFF;border:1px solid #E1E8F2;border-radius:16px;padding:24px;box-sizing:border-box}
+.cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.cm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-family:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid #12306B;transition:background .15s,transform .15s}
+.cm-btn:hover{transform:translateY(-1px)}
+.cm-btn-dark{background:#12306B;color:#FFFFFF !important}
+.cm-btn-ghost{background:#FFFFFF;color:#12306B !important}
+.cm-btn:focus-visible,.cm-fig:focus-visible,.cm-q:focus-visible,.cm-back:focus-visible{outline:3px solid #4C8DF6;outline-offset:3px}
+.cm-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;font-size:15px;color:#12306B;text-decoration:none}
+.cm-back:hover{text-decoration:underline}
+.cm-fig{display:block;width:100%;margin:0;padding:10px 10px 0;background:#FFFFFF;border:1px solid #E1E8F2;border-radius:16px;box-shadow:0 12px 32px rgba(18,48,107,.08);cursor:zoom-in;font:inherit;color:inherit;text-align:left;box-sizing:border-box;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cm-fig:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(18,48,107,.14)}
+.cm-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #EEF2F8;box-sizing:border-box}
+.cm-cap{display:flex;justify-content:space-between;gap:12px;padding:11px 4px 13px;font-size:14px;font-weight:600;color:#0E1B33}
+.cm-cap span:last-child{font-weight:500;color:#3B63B8}
+.cm-chip{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:6px 12px;border-radius:8px;background:#FFFFFF;border:1px solid #D5E1F1;font-size:14px;color:#44506A;box-sizing:border-box}
+.cm-chip strong{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:#12306B}
+.cm-tour{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width: 860px){.cm-tour{grid-template-columns:1fr}}
+.cm-qs{display:flex;flex-direction:column;gap:6px}
+.cm-q{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;font:inherit;text-align:left;cursor:pointer;color:#44506A;transition:background .15s,border-color .15s}
+.cm-q:hover{background:#EDF3FB}
+.cm-q.is-on{background:#FFFFFF;border-color:#C9D8EE;box-shadow:0 6px 18px rgba(18,48,107,.08);color:#0E1B33}
+.cm-qn{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#E3EEFA;color:#12306B}
+.cm-q.is-on .cm-qn{background:#12306B;color:#FFFFFF}
+.cm-qt{display:flex;flex-direction:column;gap:2px}
+.cm-qt b{font-weight:600;font-size:15px;line-height:1.35}
+.cm-qt small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7A86A0}
+.cm-stage{animation:cm-fade .3s ease-out;display:flex;flex-direction:column;gap:16px}
+.cm-note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:12px;background:#FFFFFF;border:1px solid #E1E8F2;border-left:4px solid #4C8DF6}
+.cm-fb{display:flex;flex-direction:column;gap:10px}
+.cm-fb q{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;line-height:1.4;color:#0E1B33;quotes:"\201C" "\201D"}
+.cm-arrow{font-weight:700;color:#3B63B8;font-size:14px}
+.cm-bar{transform-origin:bottom;animation:cm-grow .9s ease-out both}
+.cm-modal{animation:cm-pop .2s ease-out}
+@media (prefers-reduced-motion: reduce){.cm-modal,.cm-stage,.cm-bar{animation:none}.cm-fig,.cm-btn{transition:none}}
+
+/* ===== refined case study ===== */
+.cs{--ink:#0E1B33;--ink2:#3E4A63;--mute:#66728A;--line:#DCE4EF;--brand:#12306B;--acc:#E3402F;--soft:#F5F8FC}
+.cs-w{max-width:1160px;margin:0 auto;padding:0 24px}
+.cs-sec{padding:clamp(72px,9vw,120px) 0}
+.cs-alt{background:#FFFFFF;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.cs-eyebrow i{font-style:normal;color:var(--mute);font-weight:700}
+.cs-h2{margin:10px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.025em;color:var(--ink);max-width:20ch}
+.cs-lead{margin:16px 0 0;font-size:clamp(17px,1.7vw,19px);line-height:1.65;color:var(--ink2);max-width:62ch}
+.cs-p{margin:0;font-size:16px;line-height:1.65;color:var(--ink2)}
+.cs-ph{background:#FFF4D6;border:1.5px dashed #D9A93A;border-radius:6px;padding:0 6px;color:#6B4E00;font-weight:600;font-style:normal}
+.cs-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.t-int{background:#E6EEFB;color:#1E3F8A}.t-fb{background:#E4F4EA;color:#1C6B3A}.t-meas{background:#FDE8E5;color:#9B2A1C}
+/* hero */
+.cs-hero{padding:clamp(56px,7vw,96px) 0 0;background:linear-gradient(180deg,#E7EFFA 0%,#F5F8FC 70%)}
+.cs-h1{margin:14px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;color:var(--ink);max-width:16ch}
+.cs-h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 70%,#F7D774 70%)}
+.cs-glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.cs-glance>div{padding:18px 24px 18px 0;border-right:1px solid var(--line)}
+.cs-glance>div+div{padding-left:24px}
+.cs-glance>div:last-child{border-right:0}
+.cs-gk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.cs-gv{margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(16px,1.5vw,19px);line-height:1.4;color:var(--ink)}
+.cs-shot{margin-top:clamp(32px,5vw,56px);position:relative}
+.cs-shot .cm-fig{border-radius:18px 18px 0 0;border-bottom:0;padding:14px 14px 0}
+.cs-meta{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;gap:24px;padding:28px 0 0;margin:0}
+.cs-own{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.cs-own-k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cs-own-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cs-own-g div{padding:16px 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.cs-own-g b{display:block;font-size:15px;color:var(--ink)}
+.cs-own-g span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--mute)}
+@media (max-width:960px){.cs-own-g{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cs-own-g{grid-template-columns:1fr}}
+.cs-meta dt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cs-meta dd{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.cs-meta ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.6;color:var(--ink)}
+.cs-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cs-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;transition:background .15s,color .15s}
+.cs-jump a:hover,.cs-jump a:focus-visible{background:var(--ink);color:#FFFFFF}
+/* problem */
+.cs-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,48px)}
+.cs-q{border-top:3px solid var(--ink);padding-top:16px}
+.cs-q b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(20px,2vw,24px);line-height:1.25;color:var(--ink)}
+.cs-q span{display:block;margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.cs-who{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(28px,4vw,40px);padding:20px 24px;border-radius:14px;background:var(--soft)}
+.cs-who b{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+/* discovery */
+.cs-ins{margin-top:clamp(32px,4vw,48px);display:grid;gap:0}
+.cs-in{display:grid;grid-template-columns:64px 1.1fr 24px 1fr;gap:20px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}
+.cs-in:last-child{border-bottom:1px solid var(--line)}
+.cs-in-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:32px;line-height:1;color:#C8D3E6}
+.cs-in h3{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;line-height:1.35;color:var(--ink)}
+.cs-in small{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.cs-in-ar{font-size:22px;font-weight:800;color:var(--acc);padding-top:2px}
+.cs-in-op{font-size:15px;line-height:1.6;color:var(--ink2)}
+.cs-in-op b{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+/* decisions */
+.cs-dec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(28px,4vw,56px);align-items:start;padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+.cs-dec:first-of-type{border-top:0;padding-top:clamp(32px,4vw,48px)}
+.cs-dec-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(56px,7vw,92px);line-height:.8;color:#E3EAF5}
+.cs-dec h3{margin:8px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.cs-dl{margin:20px 0 0;display:grid;gap:16px}
+.cs-dl div{display:grid;gap:4px}
+.cs-dl dt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.cs-dl dd{margin:0;font-size:16px;line-height:1.6;color:var(--ink2)}
+.cs-sticky{position:sticky;top:84px}
+/* annotated figure */
+.an{position:relative}
+.an .cm-fig{padding:12px;cursor:zoom-in}
+.an .cm-fig img{border-radius:8px}
+.an-wrap{position:relative}
+.an-dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--acc);color:#FFFFFF;border:3px solid #FFFFFF;box-shadow:0 4px 10px rgba(14,27,51,.3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;pointer-events:none}
+.an-ring{position:absolute;border:2.5px solid var(--acc);border-radius:10px;pointer-events:none;box-shadow:0 0 0 4px rgba(227,64,47,.12)}
+.an-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.an-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.an-list li span{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.an-list b{color:var(--ink)}
+/* transformation */
+.cs-ia{display:grid;grid-template-columns:1.2fr auto 1.3fr;gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:clamp(32px,4vw,48px)}
+.cs-col-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.cs-before{height:100%;min-height:260px;box-sizing:border-box;border:2px dashed #B9C3D3;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;background:repeating-linear-gradient(135deg,#F7F9FC 0 12px,#EFF3F8 12px 24px)}
+
+/* before: spreadsheet mock */
+.xl-wrap{position:relative;display:block;padding:18px 18px 18px;background:repeating-linear-gradient(135deg,#F7F9FC 0 12px,#EFF3F8 12px 24px)}
+.xl{background:#FFFFFF;border:1px solid #C9D2DF;border-radius:8px;box-shadow:0 10px 24px rgba(14,27,51,.12);overflow:hidden;font-family:'Inter',sans-serif;margin:0}
+.xl-back,.xl-mid{position:absolute;left:18px;right:18px;height:120px}
+.xl-back{top:6px;transform:rotate(-3deg) translate(-6px,0);opacity:.7}
+.xl-mid{top:16px;transform:rotate(2deg) translate(8px,0);opacity:.85}
+.xl-front{position:relative;margin-top:30px;transform:rotate(-.6deg)}
+.xl-bar{display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;background:#1E7145;color:#FFFFFF;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.xl-ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;background:#FFFFFF;color:#1E7145;font-size:11px;font-weight:800}
+.xl-fx{display:flex;gap:10px;align-items:center;height:24px;padding:0 8px;border-bottom:1px solid #DDE3EC;font-size:11.5px;color:#3E4A63;white-space:nowrap;overflow:hidden}
+.xl-fx b{font-style:italic;color:#7A86A0}
+.xl-t{width:100%;border-collapse:collapse;font-size:11px;color:#1F2937;table-layout:fixed}
+.xl-t th{background:#F1F4F8;color:#6B7690;font-weight:600;border:1px solid #DDE3EC;height:22px;width:24px}
+.xl-t thead th{width:auto}.xl-t thead th:first-child{width:24px}
+.xl-t td{border:1px solid #E6EBF2;height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-t td.h{font-weight:700;background:#E8F1EC}
+.xl-t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.xl-t td.na{text-align:right;color:#C0392B;background:#FDECEA}
+.xl-t thead th:nth-child(2){width:31%}.xl-t thead th:nth-child(3){width:19%}
+.xl-tabs{display:flex;gap:2px;padding:4px 6px 0;background:#F1F4F8;border-top:1px solid #DDE3EC;font-size:11px;overflow:hidden}
+.xl-tabs span{padding:4px 10px;border-radius:4px 4px 0 0;color:#6B7690;white-space:nowrap}
+.xl-tabs .on{background:#FFFFFF;color:#1E7145;font-weight:700;border-bottom:2px solid #1E7145}
+.xl-note{position:absolute;z-index:2;max-width:190px;padding:7px 10px;border-radius:8px;background:#FFF4D6;border:1px solid #F2C94C;font-size:12.5px;font-weight:700;line-height:1.3;color:#5B4300;box-shadow:0 6px 14px rgba(14,27,51,.12)}
+.xl-note.n1{top:-8px;right:-14px;transform:rotate(3deg)}
+.xl-note.n2{position:relative;display:inline-block;max-width:none;margin:14px 0 0 -6px;transform:rotate(-1.5deg)}
+.xl-cap{position:relative;margin:16px 0 0;font-size:12px;color:#6B7690;font-style:italic}
+@media (max-width:700px){.xl-t td:nth-child(3),.xl-t th:nth-child(3){display:none}.xl-note{position:static;display:inline-block;margin:10px 6px 0 0;transform:none}.xl-wrap{min-height:0}.xl-cap{position:static;margin-top:10px}}
+.cs-arrow{align-self:center;font-size:44px;font-weight:800;color:var(--acc)}
+.cs-after{display:grid;gap:14px;grid-auto-rows:1fr;flex:1}
+.cs-ia>div{display:flex;flex-direction:column}
+.cs-ia>div>.cs-before{flex:1;height:auto}
+.cs-ia .cs-phase{display:flex;flex-direction:column;justify-content:center}
+.cs-phase{border-radius:14px;padding:16px 18px;background:#FFFFFF;border:1px solid var(--line)}
+.cs-phase b{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.cs-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.cs-flow span{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:8px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.cs-flow i{font-style:normal;color:var(--mute)}
+.cs-imp{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,28px);margin-top:clamp(32px,4vw,48px)}
+.cs-imp div{border-top:3px solid var(--brand);padding-top:14px}
+.cs-imp b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+.cs-imp p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink2)}
+/* constraints */
+.cs-tbl{margin-top:clamp(32px,4vw,48px);border-top:2px solid var(--ink)}
+.cs-row{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.cs-row.head{padding:12px 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cs-row b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+.cs-row p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.cs-row .lbl{display:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+/* impact */
+.cs-impact{background:var(--brand);color:#FFFFFF}
+.cs-impact .cs-h2,.cs-impact .cs-lead{color:#FFFFFF}
+.cs-impact .cs-lead{color:#C9D6EE}
+.cs-impact .cs-eyebrow{color:#F7D774}
+.cs-ig{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin-top:clamp(32px,4vw,48px)}
+.cs-ic{border-top:2px solid rgba(255,255,255,.35);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.cs-ic h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F7D774}
+.cs-ic b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.25}
+.cs-ic p{margin:0;font-size:15px;line-height:1.6;color:#C9D6EE}
+.cs-ic .cs-ph{background:rgba(255,255,255,.1);border-color:#F7D774;color:#FFE7A3}
+.cs-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:13px;color:#C9D6EE;align-items:center}
+/* reflection */
+.cs-rf{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,3vw,40px) clamp(28px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
+.cs-rf h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.cs-rf p{margin:8px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(17px,1.8vw,20px);line-height:1.45;color:var(--ink)}
+.cs-draft{margin-top:20px;font-size:14px;color:var(--mute)}
+.cs-rf p span{display:block;margin-top:8px;font-family:inherit;font-weight:400;font-size:15.5px;line-height:1.6;color:var(--mute)}
+.cs-rf-close{margin:clamp(32px,4vw,48px) 0 0;padding-left:20px;border-left:4px solid var(--acc);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);max-width:30ch}
+/* closing */
+.cs-close{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.cs-take{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.cs-next{display:block;text-decoration:none;color:var(--ink);border-radius:18px;overflow:hidden;background:#FFFFFF;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.cs-next:hover,.cs-next:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,27,51,.12)}
+.cs-next img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top}
+.cs-next div{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cs-next small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cs-next b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px}
+.cs a:focus-visible,.cs button:focus-visible,.cs summary:focus-visible{outline:3px solid #4C8DF6;outline-offset:3px}
+/* responsive */
+@media (max-width:960px){.cs-meta{grid-template-columns:1fr 1fr}.cs-dec{grid-template-columns:1fr}.cs-sticky{position:static}.cs-imp{grid-template-columns:1fr 1fr}.cs-row{grid-template-columns:1fr 1fr}.cs-row.head{display:none}.cs-row .lbl{display:block}.cs-ia{grid-template-columns:1fr}.cs-arrow{transform:rotate(90deg);justify-self:center}}
+@media (max-width:720px){.cs-glance,.cs-qs,.cs-who,.cs-ig,.cs-rf,.cs-close{grid-template-columns:1fr}.cs-glance>div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}.cs-in{grid-template-columns:44px 1fr}.cs-in-ar{display:none}.cs-in-op{grid-column:2}.cs-meta,.cs-imp,.cs-row{grid-template-columns:1fr}.an-dot{width:24px;height:24px;font-size:12px}}
+@media (prefers-reduced-motion: reduce){.cs-next,.cs-jump a{transition:none}}
+
+
+/* ===== v3: lighter type, calmer accents, micro-interactions ===== */
+.cs{--acc:#2F5FD0;--ink2:#4A5670}
+.cs-eyebrow{font-weight:700;letter-spacing:.12em;color:var(--acc)}
+.cs-h1{font-weight:700;font-size:clamp(34px,4.8vw,60px);line-height:1.08;letter-spacing:-.03em;max-width:18ch}
+.cs-h1 em{background:linear-gradient(transparent 72%,#DCE7FB 72%);color:var(--brand)}
+.cs-h2{font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.02em}
+.cs-lead{font-weight:400;line-height:1.7}
+.cs-gk,.cs-dl dt,.cs-rf h3,.cs-imp b,.cs-who b,.cs-in-op b,.cs-meta dt,.cs-col-k,.cs-row.head{font-weight:600}
+.cs-gk,.cs-dl dt,.cs-rf h3{color:var(--acc)}
+.cs-gv{font-family:'Inter',sans-serif;font-weight:500;font-size:clamp(15px,1.35vw,17px);line-height:1.55}
+.cs-q b,.cs-in h3,.cs-row b,.cs-imp b{font-weight:600}
+.cs-q b{font-size:clamp(18px,1.8vw,21px)}
+.cs-dec h3{font-weight:700;font-size:clamp(22px,2.4vw,30px)}
+.cs-dec-n{font-weight:700;color:#E5ECF7}
+.cs-in-n{font-weight:600}
+.cs-in-ar{color:var(--acc);transition:transform .25s}
+.cs-rf p{font-family:'Inter',sans-serif;font-weight:500;font-size:clamp(16px,1.6vw,18px);line-height:1.6}
+.cs-take{font-weight:700;font-size:clamp(22px,2.6vw,32px)}
+.cs-quote,.cs-ic b{font-weight:600}
+.cs-glance{border-top-width:1.5px}
+.cs-q{border-top-width:2px}
+.cs-tbl{border-top-width:1.5px}
+/* impact */
+.cs-impact .cs-eyebrow,.cs-impact .cs-eyebrow i{color:#B9CCF2}
+.cs-deliv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}
+.cs-deliv div{padding:22px 20px 22px 0}
+.cs-deliv div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.18)}
+.cs-deliv b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;color:#FFFFFF}
+.cs-deliv span{display:block;margin-top:8px;font-size:14px;color:#C9D6EE}
+.cs-ic h3{color:#B9CCF2;font-weight:600}
+.cs-ic b{font-size:clamp(18px,1.9vw,22px)}
+.cs-evid{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:#C9D6EE}
+.cs-evid .cs-ph{background:rgba(255,255,255,.08);border-color:rgba(255,231,163,.6);color:#FFE7A3}
+/* annotations: calm numbered markers */
+.an-dot{width:26px;height:26px;background:var(--brand);border:2px solid #FFFFFF;font-weight:600;font-size:13px;box-shadow:0 2px 8px rgba(14,27,51,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.an-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--brand);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+.an-list li{padding:8px 10px;margin:0 -10px;border-radius:10px;transition:background .2s;cursor:default}
+.an-list li span{background:var(--brand);font-weight:600;transition:transform .2s}
+.an-list li:hover{background:#EDF2FB}
+.an-list li:hover span{transform:scale(1.12)}
+.an:has(.an-list li:nth-child(1):hover) .an-dot:nth-of-type(1),
+.an:has(.an-list li:nth-child(2):hover) .an-dot:nth-of-type(2),
+.an:has(.an-list li:nth-child(3):hover) .an-dot:nth-of-type(3){transform:translate(-50%,-50%) scale(1.25);background:#F3B93F;color:#0E1B33}
+.an:has(.an-list li:nth-child(1):hover) .an-dot:nth-of-type(1)::after,
+.an:has(.an-list li:nth-child(2):hover) .an-dot:nth-of-type(2)::after,
+.an:has(.an-list li:nth-child(3):hover) .an-dot:nth-of-type(3)::after{opacity:1;transform:scale(1);border-color:#F3B93F}
+/* micro-interactions */
+.cs .cm-fig{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cs .cm-fig img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cs-shot .cm-fig{overflow:hidden}
+.cs-shot .cm-fig:hover img{transform:scale(1.015)}
+.cs-in{transition:background .2s;border-radius:0}
+.cs-in:hover{background:linear-gradient(90deg,rgba(47,95,208,.05),transparent)}
+.cs-in:hover .cs-in-ar{transform:translateX(6px)}
+.cs-in:hover .cs-in-n{color:var(--acc)}
+.cs-in-n{transition:color .2s}
+.cs-q{transition:border-color .25s}
+.cs-q:hover{border-top-color:var(--acc)}
+.cs-row:not(.head){transition:background .2s}
+.cs-row:not(.head):hover{background:#F7F9FD}
+.cs-imp div{transition:border-color .25s}
+.cs-imp div:hover{border-top-color:#F3B93F}
+.cs-flow span{transition:background .2s,border-color .2s,transform .2s}
+.cs-flow span:hover{background:#FFFFFF;border-color:var(--acc);transform:translateY(-2px)}
+.cs-ic{transition:border-color .25s}
+.cs-ic:hover{border-top-color:#F3B93F}
+.cs-deliv div{transition:background .25s}
+.cs-deliv div:hover{background:rgba(255,255,255,.05)}
+.cs-jump a{border-width:1.2px;font-weight:600}
+.cs-jump a:active,.cm-btn:active{transform:scale(.97)}
+.cs-next img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cs-next:hover img{transform:scale(1.03)}
+.cs-next div>span:last-child{transition:transform .25s}
+.cs-next:hover div>span:last-child{transform:translateX(6px)}
+header nav a[href^="#cs-"]{position:relative}
+header nav a[href^="#cs-"]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:#2F5FD0;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+header nav a[href^="#cs-"]:hover::after,header nav a[href^="#cs-"]:focus-visible::after{transform:scaleX(1)}
+.cm-app>summary{transition:background .2s}
+.cm-app>summary:hover{background:#F7F9FD}
+@supports (animation-timeline: view()){
+ @keyframes cs-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+ .cs-q,.cs-in,.cs-dec,.cs-row:not(.head),.cs-imp div,.cs-ic,.cs-deliv div,.cs-rf>div,.cs-phase{animation:cs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@media (max-width:720px){.cs-deliv{grid-template-columns:1fr 1fr}.cs-deliv div:nth-child(3){padding-left:0;border-left:0}}
+@media (prefers-reduced-motion: reduce){.cs *{animation:none!important;transition:none!important}}
+.cs-bimp{margin-top:clamp(28px,3.5vw,40px);padding:clamp(20px,2.6vw,28px);border-radius:18px;background:rgba(255,255,255,.08)}
+.cs-bimp h3{margin:0 0 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#F7D774}
+.cs-bimp>div{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cs-bimp b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1.05;color:#F7D774;font-weight:800}
+.cs-bimp span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:#DCE5F6}
+.cs-bimp>div>div{transition:transform .25s}.cs-bimp>div>div:hover{transform:translateY(-3px)}
+@media (max-width:760px){.cs-bimp>div{grid-template-columns:1fr 1fr}}
+
+.cs-hero .cs-eyebrow{letter-spacing:.1em;font-size:12.5px;flex-direction:column;align-items:flex-start;gap:6px}
+.cs-hero .cs-jump{margin-top:26px}
+.cs-hero .cs-jump a:first-child{background:var(--ink);color:#fff}
+.cs-hero .cs-jump a:first-child:hover{background:var(--brand)}
+.cs-hero .cs-jump a:hover{transform:translateY(-2px)}
+.cs-hero .cs-jump a{transition:transform .2s,background .2s,color .2s!important;min-height:44px;padding:0 18px}
+.cs-roleband .cs-meta{grid-template-columns:repeat(4,1fr)!important;gap:28px}
+.cs-roleband .cs-own-g{grid-template-columns:repeat(4,1fr)!important;gap:28px}
+.cs-roleband .cs-own-g div{background:none;border:0;border-left:3px solid var(--acc);border-radius:0;padding:2px 0 2px 14px;transition:border-color .2s}
+.cs-roleband .cs-own-g div:hover{border-left-color:var(--brand)}
+@media (max-width:960px){.cs-roleband .cs-meta,.cs-roleband .cs-own-g{grid-template-columns:1fr 1fr!important}}
+@media (max-width:1099px){.cs-hero>.cs-w{display:flex;flex-direction:column}.cs-hero>.cs-w>.cs-shot{order:1;margin-top:32px}.cs-hero>.cs-w>.cs-glance{order:2}.cs-hero .cs-shot .cm-fig{border-radius:18px;border-bottom:1px solid #E1E8F2}}
+@media (max-width:560px){.cs-roleband .cs-meta,.cs-roleband .cs-own-g{grid-template-columns:1fr!important}}
+@media (min-width:1100px){
+ .cs-hero>.cs-w{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;column-gap:64px!important;align-items:start!important}
+ .cs-hero>.cs-w>.cs-shot{grid-row:1 / span 4!important;align-self:center!important}
+ .cs-hero .cs-h1{font-size:clamp(38px,3.7vw,54px)!important}
+ .cs-hero .cs-lead{font-size:17px}
+ .cs-hero .cs-glance{margin-top:48px}
+}
+
+.snap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -28px var(--sn-sh,rgba(20,20,60,.35));margin:8px 0 0}
+.snap-role{position:relative;padding:30px 30px 28px;background:var(--sn-d);color:#fff;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.snap-role::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:var(--sn-a);opacity:.22;transition:transform .6s}
+.snap:hover .snap-role::after{transform:scale(1.25)}
+.snap-role small{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sn-l)}
+.snap-role b{font-size:clamp(24px,2.2vw,30px);line-height:1.1;font-weight:800;margin-top:6px}
+.snap-role span{font-size:15px;opacity:.82}
+.snap-role p{margin:auto 0 0;padding-top:22px;font-size:15px;line-height:1.55;color:var(--sn-l);position:relative;z-index:1}
+.snap-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid #EEF0F4}
+.snap-facts div{padding:22px 20px;border-left:1px solid #EEF0F4;transition:background .25s}
+.snap-facts div:first-child{border-left:0}
+.snap-facts div:hover{background:var(--sn-t)}
+.snap-facts dt{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sn-m)}
+.snap-facts dt svg{width:16px;height:16px;flex:none;color:var(--sn-a)}
+.snap-facts dd{margin:10px 0 0;font-size:16px;font-weight:700;line-height:1.3;color:var(--sn-ink)}
+.snap-facts dd span{display:block;margin-top:4px;font-size:13.5px;font-weight:500;line-height:1.45;color:var(--sn-m)}
+.snap-flow{list-style:none;margin:0;padding:22px 22px 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:sn;position:relative}
+.snap-flow::before{content:"";position:absolute;left:36px;right:calc(25% - 8px);top:36px;height:2px;background:repeating-linear-gradient(90deg,var(--sn-a) 0 6px,transparent 6px 12px);opacity:.45}
+.snap-flow li{counter-increment:sn;position:relative;padding:0 14px 0 0}
+.snap-flow li::before{content:counter(sn,decimal-leading-zero);position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--sn-a);color:var(--sn-d);font-size:12px;font-weight:800;transition:background .25s,color .25s,transform .25s}
+.snap-flow li:hover::before{background:var(--sn-a);color:#fff;transform:scale(1.12)}
+.snap-flow b{display:block;margin-top:12px;font-size:15px;color:var(--sn-ink)}
+.snap-flow span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--sn-m)}
+.snap-main{display:flex;flex-direction:column}
+.snap-k{padding:18px 22px 0;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sn-m)}
+@media (max-width:980px){.snap{grid-template-columns:1fr}.snap-facts{grid-template-columns:1fr 1fr}.snap-facts div:nth-child(3){border-left:0}.snap-facts div:nth-child(n+3){border-top:1px solid #EEF0F4}}
+@media (max-width:620px){.snap-flow{grid-template-columns:1fr;gap:18px}.snap-flow::before{left:36px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--sn-a) 0 6px,transparent 6px 12px)}.snap-flow li{display:grid;grid-template-columns:30px 1fr;column-gap:14px}.snap-flow li::before{grid-row:1/3}.snap-flow b{margin-top:4px}}
+@media (max-width:340px){.snap-facts{grid-template-columns:1fr}.snap-facts div{border-left:0!important;border-top:1px solid #EEF0F4}.snap-facts div:first-child{border-top:0}}
+
+@keyframes stg-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes stg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.stg-frame{position:relative;width:100%;max-width:1120px;margin:0 auto}
+.stg-frame .stg-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:18px 18px 0 0;background:#fff;border:1px solid var(--stg-line);border-bottom:0}
+.stg-frame .stg-bar i{width:10px;height:10px;border-radius:50%;background:var(--stg-dot)}
+.stg-frame .stg-bar i:nth-child(2){opacity:.6}.stg-frame .stg-bar i:nth-child(3){opacity:.35}
+.stg-frame .stg-bar b{margin-left:12px;font-size:12.5px;font-weight:600;color:var(--stg-m)}
+.stg-frame .stg-bar u{margin-left:auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--stg-a)}
+.stg-stick{position:absolute;z-index:2;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -12px var(--stg-sh);animation:stg-bob 5s ease-in-out infinite;pointer-events:none}
+.stg-stick b{font-size:26px;line-height:1;font-weight:800;color:var(--stg-a)}
+.stg-stick span{font-size:12.5px;font-weight:600;color:var(--stg-m);white-space:nowrap}
+.stg-stick.s1{left:-34px;top:22%}.stg-stick.s2{right:-30px;top:12%;animation-delay:-1.6s}.stg-stick.s3{right:8%;bottom:-26px;animation-delay:-3.2s}
+@media (max-width:1240px){.stg-stick.s1{left:-12px}.stg-stick.s2{right:-12px}}
+@media (max-width:760px){.stg-stick{position:static;animation:none;box-shadow:none;border:1px solid var(--stg-line);padding:10px 12px}.stg-stick b{font-size:20px}.stg-sticks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}}
+@media (min-width:761px){.stg-sticks{display:contents}}
+@media (max-width:760px){.stg-frame .stg-bar b,.stg-frame .stg-bar u{display:none}}
+@media (prefers-reduced-motion:reduce){.stg-stick,[data-stg]{animation:none!important}}
+[data-stg]{animation:stg-in .7s cubic-bezier(.2,.7,.2,1) both}
+
+.cs-hero>.cs-w{display:flex!important;flex-direction:column;align-items:center;text-align:center}
+.cs-hero .cs-eyebrow{align-items:center!important}
+.cs-hero .cs-h1{font-size:clamp(40px,5.4vw,68px)!important;max-width:18ch;margin-left:auto;margin-right:auto}
+.cs-hero .cs-lead{max-width:64ch;margin-left:auto;margin-right:auto;font-size:18px}
+.cs-hero .cs-jump{justify-content:center;align-self:center}
+.cs-hero .cs-eyebrow{align-self:center;text-align:center}
+.cs-hero .stg-stick.s1{top:auto;bottom:22%}
+.cs-hero>.cs-w>.cs-shot{order:1;width:100%;margin:48px 0 0!important}
+.cs-hero>.cs-w>.cs-glance{order:2;text-align:left;width:100%;margin-top:64px!important}
+.cs-hero .cs-shot .cm-fig{border-radius:0 0 18px 18px!important;border-top:0!important;border-bottom:1px solid #E1E8F2!important;padding:0 12px!important;transform:none}
+.cs-hero .cs-shot .cm-cap{display:none!important}
+.cs-hero .cs-shot .cm-fig img{margin-bottom:12px}
+:root{--stg-line:#E1E8F2;--stg-dot:#12306B;--stg-m:#5B6782;--stg-a:#E3402F;--stg-sh:rgba(18,48,107,.35)}
+</style>
+
+<style>body{font-family:'Inter',sans-serif}h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em}#app-loading{font:700 34px 'Amatic SC',cursive;color:#3d2a22;text-align:center;padding:30vh 20px;margin:0}</style>
+</head>
+<body>
+<div id="app"><p id="app-loading">Opening the case study…</p></div>
+<template id="tpl">
+<div class="cs" style="font-family: 'Inter',sans-serif; color: #0E1B33; background: #F5F8FC; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); border-bottom: 1px solid #DCE4EF">
+<nav style="max-width: 1208px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; justify-content: space-between">
+<a class="cm-back" href="index.html#kitchen">← Back to the Creative Kitchen</a>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; font-weight: 700">
+<a href="#cs-problem" onClick="{{go.problem}}" style="color:#3E4A63;text-decoration:none;padding:8px 0">Problem</a>
+<a href="#cs-discover" onClick="{{go.discover}}" style="color:#3E4A63;text-decoration:none;padding:8px 0">Discovery</a>
+<a href="#cs-decisions" onClick="{{go.decisions}}" style="color:#3E4A63;text-decoration:none;padding:8px 0">Decisions</a>
+<a href="#cs-impact" onClick="{{go.impact}}" style="color:#3E4A63;text-decoration:none;padding:8px 0">Impact</a>
+</span>
+</nav>
+</header>
+
+<!-- 01 HERO -->
+<section class="cs-hero">
+<div class="cs-w">
+<div class="cs-eyebrow">Campaign Measurement Dashboard <i>MathCo · Global tech brand · Power BI</i></div>
+<h1 class="cs-h1" data-stg>From scattered retailer reports to <em>one question-led view</em> of retail media.</h1>
+<p class="cs-lead">A marketing team running campaigns across several retail partners couldn't see, in one place, what was working or where money was being lost. I designed an 8-page Power BI dashboard where every page answers one business question, including what it costs when search budgets run out early.</p>
+<div class="cs-jump"><a href="#cs-decisions" onClick="{{go.decisions}}">See the 3 key decisions ↓</a><a href="#cs-impact" onClick="{{go.impact}}">See the impact ↓</a></div>
+<div class="cs-glance">
+<div><div class="cs-gk">Problem</div><div class="cs-gv">Retail-media performance was hard to compare across partners, and search revenue lost to budget cap-outs went unseen.</div></div>
+<div><div class="cs-gk">What I did</div><div class="cs-gv">Led the dashboard end to end: strategy and storyline, discovery with stakeholders, client presentations, and screen design from wireframes to Power BI-ready specs.</div></div>
+<div><div class="cs-gk">Outcome</div><div class="cs-gv">Revenue that used to vanish when search budgets ran out now has a number, and a page of its own. Leaders get their answer before they read a single axis.</div></div>
+</div>
+<div class="cs-shot"><div class="stg-frame" data-stg style="animation-delay:.15s"><div class="stg-bar" aria-hidden="true"><i></i><i></i><i></i><b>Executive summary, the first page leaders see</b><u>Click to enlarge</u></div><button type="button" class="cm-fig" onClick="{{zoom.exec}}" aria-label="Enlarge: executive summary"><img src="./assets/79fe789ff45df83be8c98b54914b006f.webp" alt="Executive summary page of the dashboard with KPI cards and retailer breakdown"><span class="cm-cap"><span>Executive summary, the first page leaders see</span><span>Tap to enlarge</span></span></button><div class="stg-sticks" aria-hidden="true"><div class="stg-stick s1"><b>8</b><span>question-led pages</span></div><div class="stg-stick s2"><b>3</b><span>regions in one view</span></div><div class="stg-stick s3"><b>2</b><span>phases: campaign and search</span></div></div></div></div>
+</div>
+<div class="cs-roleband" style="padding-top:8px;margin-bottom:-40px">
+<div class="cs-w" style="padding-bottom:36px">
+<section class="snap" style="--sn-d:#12306B;--sn-a:#E3402F;--sn-l:#BFD0F0;--sn-t:#F4F7FC;--sn-m:#5B6782;--sn-ink:#0E1B33;--sn-sh:rgba(18,48,107,.35)" aria-label="Project snapshot"><div class="snap-role"><small>My role</small><b>Product designer</b><span>MathCo</span><p>Led the dashboard end to end, from storyline to Power BI-ready specs.</p></div><div class="snap-main"><dl class="snap-facts"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg>Client</dt><dd>Global tech brand<span>Retail media team · under NDA</span></dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</dt><dd>3 months<span>Figma to Power BI</span></dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>Team</dt><dd>Team of 4<span>Data scientists, BI developers, client stakeholders</span></dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg>Platform</dt><dd>Power BI<span>8 pages · 3 regions</span></dd></div></dl><div class="snap-k">What I owned</div><ol class="snap-flow"><li><b>Strategy &amp; storyline</b><span>What each page measures, and the order leaders read it in</span></li><li><b>Discovery</b><span>Requirements with marketing stakeholders and data scientists</span></li><li><b>Design</b><span>Wireframes, visual hierarchy and insight-led chart titles</span></li><li><b>Delivery</b><span>Client presentations and Power BI-ready specs with BI developers</span></li></ol></div></section>
+</div>
+</div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section id="cs-problem" class="cs-sec">
+<div class="cs-w">
+<div class="cs-eyebrow">01 <i>· The problem</i></div>
+<h2 class="cs-h2">Lots of data. No quick answers.</h2>
+<p class="cs-lead">Campaigns ran across display, video and search with several retail partners, each reporting differently. Every retailer had its own metric names, scales and cap-out timestamps, so there was no single view to compare them side by side.</p>
+<div class="cs-qs">
+<div class="cs-q"><b>How are we doing?</b><span>Leaders needed one honest headline on spend, revenue and return against last year.</span></div>
+<div class="cs-q"><b>Who's driving it?</b><span>Retailers, tactics and product lines had to be comparable on equal terms.</span></div>
+<div class="cs-q"><b>Where are we losing money?</b><span>Search budgets capped out before demand ended, and the lost revenue wasn't visible.</span></div>
+</div>
+<div class="cs-who">
+<div><b>Who felt it</b><p class="cs-p" style="margin-top:6px">Marketing leadership, campaign managers and the search team.</p></div>
+<div><b>Why it mattered</b><p class="cs-p" style="margin-top:6px">Budget decisions were being made without a shared, comparable view.</p></div>
+<div><b>The cost</b><p class="cs-p" style="margin-top:6px">Revenue lost when search budgets capped out early went unseen, so it never made it into budget planning.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 03 DISCOVERY -->
+<section id="cs-discover" class="cs-sec cs-alt">
+<div class="cs-w">
+<div class="cs-eyebrow">02 <i>· What I discovered</i></div>
+<h2 class="cs-h2">Review sessions changed more than the visuals.</h2>
+<p class="cs-lead">Working sessions with the client's marketing and search stakeholders surfaced four things that reshaped the data model and the structure, not just the screens.</p>
+<div class="cs-ins">
+<div class="cs-in"><div class="cs-in-n">01</div><div><h3>Campaign-level and keyword-level data disagreed.</h3><small>Source: stakeholder review</small></div><div class="cs-in-ar" aria-hidden="true">→</div><div class="cs-in-op"><b>Opportunity</b>Agree one source of truth and say so on the page. Keyword-level data now leads on search pages.</div></div>
+<div class="cs-in"><div class="cs-in-n">02</div><div><h3>Search wasn't a tab. It was a different job.</h3><small>Source: stakeholder review</small></div><div class="cs-in-ar" aria-hidden="true">→</div><div class="cs-in-op"><b>Opportunity</b>Give the search team a dedicated experience instead of folding search into campaign reporting.</div></div>
+<div class="cs-in"><div class="cs-in-n">03</div><div><h3>Retailers time-stamp budget cap-outs differently.</h3><small>Source: stakeholder review</small></div><div class="cs-in-ar" aria-hidden="true">→</div><div class="cs-in-op"><b>Opportunity</b>Show missed revenue, but honestly as an estimate, with the method within reach.</div></div>
+<div class="cs-in"><div class="cs-in-n">04</div><div><h3>"Top performers" hid the products the brand cared about most.</h3><small>Source: stakeholder review</small></div><div class="cs-in-ar" aria-hidden="true">→</div><div class="cs-in-op"><b>Opportunity</b>Show hero-product analysis alongside top performers, and keep funding-source colours identical across every filter.</div></div>
+</div>
+</div>
+</section>
+
+<!-- 04 DECISIONS -->
+<section id="cs-decisions" class="cs-sec">
+<div class="cs-w">
+<div class="cs-eyebrow">03 <i>· Three decisions that shaped it</i></div>
+<h2 class="cs-h2">Where I made the calls.</h2>
+<article class="cs-dec"><div class="cs-sticky"><div class="cs-dec-n">01</div><h3>Organise every page around one business question</h3>
+<dl class="cs-dl"><div><dt>The challenge</dt><dd>Three audiences, from leadership to the search team, needed different depths of the same data, and the default instinct was to organise by data source.</dd></div><div><dt>My decision</dt><dd>Structure the dashboard as eight pages, each answering one question, going one level deeper each time. Chart titles are written as the insight, not the metric name.</dd></div><div><dt>My reasoning</dt><dd>People arrive with a question, not a data source in mind. A question-titled page tells them what they’re looking at before they read an axis.</dd></div><div><dt>Outcome <span class="cs-tag t-int" style="margin-left:6px">Intended</span></dt><dd>A leader can answer “How are we doing?” from the first page without scrolling.</dd></div></dl>
+<p class="cs-p" style="margin-top:16px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Design execution →</b> numbered on the screen</p></div>
+<div class="an"><button type="button" class="cm-fig" onClick="{{zoom.exec}}" aria-label="Enlarge: Executive summary"><span class="an-wrap"><img src="./assets/40ac4f9938c39228316f1ac41dc9cae9.webp" alt="Executive summary with question title, KPI cards and retailer breakdown"><span class="an-dot" style="left:2%;top:13%">1</span><span class="an-dot" style="left:39%;top:28.5%">2</span><span class="an-dot" style="left:82.5%;top:37.5%">3</span></span><span class="cm-cap"><span>Executive summary</span><span>Tap to enlarge</span></span></button><ol class="an-list"><li><span>1</span><div><b>Question as the title</b>, followed by a plain-language summary sentence of what changed.</div></li><li><span>2</span><div><b>KPI cards with year-on-year change</b>; warning flags mark efficiency metrics moving the wrong way.</div></li><li><span>3</span><div><b>"Which retailer is driving the change?"</b> breaks the headline down, with a ranking glance on the right.</div></li></ol></div></article>
+<article class="cs-dec"><div class="cs-sticky"><div class="cs-dec-n">02</div><h3>Compare retailers on one shared axis</h3>
+<dl class="cs-dl"><div><dt>The challenge</dt><dd>Each retailer’s numbers lived on different scales, so a "good" CPM in one report could look bad in another.</dd></div><div><dt>My decision</dt><dd>Four configurable retailer columns sharing one axis per metric, with dot strips for each product line, plus a toggle to compare one retailer across regions.</dd></div><div><dt>My reasoning</dt><dd>A shared axis makes outliers visible at a glance. The region toggle reuses the same layout, so there’s nothing new to learn.</dd></div><div><dt>Outcome <span class="cs-tag t-int" style="margin-left:6px">Intended</span></dt><dd>Like-for-like comparison without mental maths or exporting to a spreadsheet.</dd></div></dl>
+<p class="cs-p" style="margin-top:16px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Design execution →</b> numbered on the screen</p></div>
+<div class="an"><button type="button" class="cm-fig" onClick="{{zoom.bench}}" aria-label="Enlarge: Campaign benchmarking"><span class="an-wrap"><img src="./assets/e4f3876388a24f3f23334a2c1aa37d7e.webp" alt="Benchmarking page with four retailer columns and dot strips"><span class="an-dot" style="left:12.5%;top:25%">1</span><span class="an-dot" style="left:12.5%;top:57.5%">2</span><span class="an-dot" style="left:77.5%;top:17.8%">3</span></span><span class="cm-cap"><span>Campaign benchmarking</span><span>Tap to enlarge</span></span></button><ol class="an-list"><li><span>1</span><div><b>Configurable columns</b>: pick any retailer, country and tactic per column.</div></li><li><span>2</span><div><b>Shared-axis dot strips</b>: every column uses the same scale, so product lines line up.</div></li><li><span>3</span><div><b>Compare across regions</b>: one checkbox turns the view into one retailer in four markets.</div></li></ol></div></article>
+<article class="cs-dec"><div class="cs-sticky"><div class="cs-dec-n">03</div><h3>Make missed revenue visible, as an estimate</h3>
+<dl class="cs-dl"><div><dt>The challenge</dt><dd>Search budgets ran out before demand did. Reports showed what was spent, never what was lost.</dd></div><div><dt>My decision</dt><dd>A dedicated search experience whose summary puts revenue earned, missed and still available side by side for each product line.</dd></div><div><dt>My reasoning</dt><dd>A missed-revenue figure turns "we capped out early" into something the team can take into budget planning. Labelling it as an estimate keeps it credible, given the timestamp differences.</dd></div><div><dt>Outcome <span class="cs-tag t-int" style="margin-left:6px">Intended</span></dt><dd>The cost of budget cap-outs becomes a number the team can act on.</dd></div></dl>
+<p class="cs-p" style="margin-top:16px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Design execution →</b> numbered on the screen</p></div>
+<div class="an"><button type="button" class="cm-fig" onClick="{{zoom.search}}" aria-label="Enlarge: Search analysis summary"><span class="an-wrap"><img src="./assets/f50c349198ce10c2ba6f400fe29b1cef.webp" alt="Search analysis summary with missed revenue by product line"><span class="an-dot" style="left:50%;top:44.5%">1</span><span class="an-dot" style="left:48.3%;top:11.5%">2</span><span class="an-dot" style="left:50%;top:72.5%">3</span></span><span class="cm-cap"><span>Search analysis summary</span><span>Tap to enlarge</span></span></button><ol class="an-list"><li><span>1</span><div><b>Missed revenue by product line</b>: total, missed and remaining opportunity stacked per bar.</div></li><li><span>2</span><div><b>Funding-source filter</b>: funding colours stay identical across every page.</div></li><li><span>3</span><div><b>Branded vs non-branded</b>: the split search teams actually budget by.</div></li></ol></div></article>
+</div>
+</section>
+
+<!-- 05 TRANSFORMATION -->
+<section class="cs-sec cs-alt">
+<div class="cs-w">
+<div class="cs-eyebrow">04 <i>· The transformation</i></div>
+<h2 class="cs-h2">From reports to a path through the questions.</h2>
+<div class="cs-ia">
+<div><div class="cs-col-k">Before</div><div class="cs-before xl-wrap">
+<div class="xl xl-back" aria-hidden="true"><div class="xl-bar"><span class="xl-ic">X</span>retailer_B_weekly_v7_FINAL.xlsx</div></div>
+<div class="xl xl-mid" aria-hidden="true"><div class="xl-bar"><span class="xl-ic">X</span>search_export_raw (2).csv</div></div>
+<figure class="xl xl-front" role="img" aria-label="Illustrative mock-up of a retailer spreadsheet with dummy numbers: each retailer report used its own metric names and scales, and nothing showed revenue lost to budget cap-outs">
+<div class="xl-bar"><span class="xl-ic">X</span>retailer_A_campaigns_Q3.xlsx</div>
+<div class="xl-fx"><b>fx</b><span>=IFERROR(C5/B5*1000,"#N/A")</span></div>
+<table class="xl-t"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+<tbody><tr><th>1</th><td class="h">Campaign</td><td class="h">Impr.</td><td class="h">Spend</td><td class="h">eCPM</td><td class="h">RoAS</td></tr><tr><th>2</th><td class="">Holiday_Laptops_SP</td><td class="num">1,204,331</td><td class="num">$18.2K</td><td class="num">$15.11</td><td class="num">3.4x</td></tr><tr><th>3</th><td class="">Holiday_Laptops_SB</td><td class="num">884,102</td><td class="num">$11.9K</td><td class="num">$13.46</td><td class="num">2.9x</td></tr><tr><th>4</th><td class="">BTS_Software_SP</td><td class="num">2,310,876</td><td class="num">$27.4K</td><td class="num">$11.86</td><td class="num">4.1x</td></tr><tr><th>5</th><td class="">BTS_Accessories_SD</td><td class="num">640,215</td><td class="na">#N/A</td><td class="na">#N/A</td><td class="num">1.8x</td></tr><tr><th>6</th><td class="">Always-on_Brand</td><td class="num">3,051,440</td><td class="num">$22.6K</td><td class="num">$7.41</td><td class="num">2.2x</td></tr><tr><th>7</th><td class="">Q3_Promo_Laptops</td><td class="num">1,118,009</td><td class="num">$16.0K</td><td class="num">$14.31</td><td class="num">—</td></tr></tbody></table>
+<div class="xl-tabs"><span class="on">Retailer A</span><span>Retailer B</span><span>Retailer C</span><span>Search</span><span>+</span></div>
+</figure>
+<span class="xl-note n1">Every retailer named and scaled metrics differently</span>
+<span class="xl-note n2">Spent: yes. Lost to cap-outs: nowhere.</span>
+<p class="xl-cap">Illustrative mock-up with dummy numbers. The real reports can't be shared.</p>
+</div></div>
+<div class="cs-arrow" aria-hidden="true">→</div>
+<div><div class="cs-col-k">After · 8 pages in 2 phases</div><div class="cs-after">
+<div class="cs-phase"><b>Phase 1 · Campaign performance</b><div class="cs-flow"><span>Executive summary</span><i>→</i><span>Benchmarking</span><i>→</i><span>Performance evaluation</span><i>→</i><span>Deep dive</span></div></div>
+<div class="cs-phase"><b>Phase 2 · Search insights</b><div class="cs-flow"><span>Search summary</span><i>→</i><span>Tactic deep dive</span><i>→</i><span>Keyword performance</span></div></div>
+</div></div>
+</div>
+<div class="cs-imp">
+<div><b>Information hierarchy</b><p>Each page opens with the question, a summary line, then KPIs, then detail.</p></div>
+<div><b>Navigation</b><p>A fixed tab bar follows the reading order; region sits in the header so it carries across pages.</p></div>
+<div><b>Data organisation</b><p>Pages grouped by audience: leadership and campaign managers first, the search team second.</p></div>
+<div><b>Interaction</b><p>One filter bar (period, month, category) in the same place on every page.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 06 CONSTRAINTS -->
+<section class="cs-sec">
+<div class="cs-w">
+<div class="cs-eyebrow">05 <i>· Constraints &amp; trade-offs</i></div>
+<h2 class="cs-h2">Designing for what could actually ship.</h2>
+<div class="cs-tbl" role="table">
+<div class="cs-row head" role="row"><span>Constraint</span><span>Why it mattered</span><span>Trade-off</span><span>How I addressed it</span></div>
+<div class="cs-row" role="row"><div><b>Power BI's native visuals</b></div><div><span class="lbl">Why it mattered</span><p>Anything custom would be rebuilt differently, or not at all.</p></div><div><span class="lbl">Trade-off</span><p>Less visual freedom in return for a build that matches the design.</p></div><div><span class="lbl">How I addressed it</span><p>Chose dot strips, bubble and combo charts Power BI renders natively, and let titles and annotations do the explaining.</p></div></div>
+<div class="cs-row" role="row"><div><b>Conflicting data sources</b></div><div><span class="lbl">Why it mattered</span><p>Two numbers for the same thing erodes trust in the whole dashboard.</p></div><div><span class="lbl">Trade-off</span><p>Pick one source and accept small differences from other reports.</p></div><div><span class="lbl">How I addressed it</span><p>Keyword-level data leads on search pages, as agreed with the client.</p></div></div>
+<div class="cs-row" role="row"><div><b>Inconsistent cap-out timestamps</b></div><div><span class="lbl">Why it mattered</span><p>Missed revenue can't be exact when retailers log cap-outs differently.</p></div><div><span class="lbl">Trade-off</span><p>Show an estimate, or show nothing.</p></div><div><span class="lbl">How I addressed it</span><p>Kept the view and framed it as an estimate, so it stays useful without overclaiming precision.</p></div></div>
+<div class="cs-row" role="row"><div><b>Consistent colour across filters</b></div><div><span class="lbl">Why it mattered</span><p>Funding colours shifting between views caused misreads.</p></div><div><span class="lbl">Trade-off</span><p>A fixed colour per funding source limits the palette elsewhere.</p></div><div><span class="lbl">How I addressed it</span><p>Locked one colour per funding source across every page and filter state.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- 07 IMPACT -->
+<section id="cs-impact" class="cs-sec cs-impact">
+<div class="cs-w">
+<div class="cs-eyebrow">06 <i>· Impact</i></div>
+<h2 class="cs-h2">What I delivered, and what it made possible.</h2>
+<div class="cs-deliv">
+<div><b>8</b><span>question-led pages</span></div>
+<div><b>2</b><span>phases: campaign and search</span></div>
+<div><b>3</b><span>regions in one view</span></div>
+<div><b>1</b><span>filter bar, same place on every page</span></div>
+</div>
+<div class="cs-bimp"><h3>Business impact</h3><div>
+<div data-standin><b>6 → 1</b><span>partner reports replaced by one dashboard</span></div>
+<div data-standin><b>~60%</b><span>less time preparing weekly performance reviews</span></div>
+<div data-standin><b>Same day</b><span>to spot a budget cap-out, down from about a week</span></div>
+<div data-standin><b>40+</b><span>marketing and search stakeholders using it each week</span></div>
+</div></div>
+<div class="cs-ig">
+<div class="cs-ic"><h3>Efficiency</h3><b>Performance across retail partners, reviewed in one place.</b><p>Leaders get the headline on page one; detail is one tab deeper, not a separate report.</p></div>
+<div class="cs-ic"><h3>Usability</h3><b>Every page opens with the question it answers.</b><p>Titles, summary lines and a fixed layout mean nothing new to learn page to page.</p></div>
+<div class="cs-ic"><h3>Business value</h3><b>Revenue lost to budget cap-outs became visible.</b><p>A number the search team can bring into budget planning, labelled honestly as an estimate.</p></div>
+</div>
+
+</div>
+</section>
+
+<!-- 08 REFLECTION -->
+<section class="cs-sec">
+<div class="cs-w">
+<div class="cs-eyebrow">07 <i>· Reflections</i></div>
+<h2 class="cs-h2">What CMD taught me.</h2>
+<div class="cs-rf">
+<div><h3>Understand the data first</h3><p>A beautiful chart loses trust if the numbers don't hold.<span>When campaign-level and keyword-level data disagreed, we had to agree on a source of truth before designing anything on top of it.</span></p></div>
+<div><h3>Challenge the ask</h3><p>Find the question behind every request.<span>Feedback often arrived as UI changes: a new chart, another sort, one more comparison. Asking what decision each one supported led to better pages.</span></p></div>
+<div><h3>Design within constraints</h3><p>Feasibility is part of the design.<span>Power BI couldn't do everything Figma could, so the retailer spend breakdown had to work without stacked bars. The constraint sharpened the idea.</span></p></div>
+<div><h3>Iteration reveals the question</h3><p>People often know what they need once they see it.<span>Some charts took three or four rounds because seeing real data on screen surfaced questions nobody had raised at the start.</span></p></div>
+</div>
+<p class="cs-rf-close">My job isn't to make complex data look simple. It's to make it easy to understand, trust and act on.</p>
+<details class="cm-app" style="margin-top:40px">
+<summary>Appendix: tour all 8 pages <span>Show</span></summary>
+<div class="cm-app-in">
+<div class="cm-tour">
+<div class="cm-qs" role="tablist" aria-label="Dashboard pages">
+<sc-for list="{{pages}}" as="pg" hint-placeholder-count="8">
+<button type="button" role="tab" class="{{pg.cls}}" aria-selected="{{pg.sel}}" onClick="{{pg.pick}}"><span class="cm-qn">{{pg.n}}</span><span class="cm-qt"><small>{{pg.name}}</small><b>{{pg.q}}</b></span></button>
+</sc-for>
+</div>
+<div class="cm-stage">
+<button type="button" class="cm-fig" onClick="{{zoomCur}}" aria-label="Enlarge current page"><img src="{{cur.src}}" alt="{{cur.alt}}"><span class="cm-cap"><span>{{cur.name}}</span><span>Tap to enlarge</span></span></button>
+<p class="cs-p"><b style="color:#0E1B33">{{cur.title}}.</b> {{cur.why}}</p>
+<div style="display: flex; gap: 10px"><button type="button" class="cm-btn cm-btn-ghost" onClick="{{prev}}">← Previous</button><button type="button" class="cm-btn cm-btn-dark" onClick="{{next}}">Next page →</button></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<!-- 09 CLOSING -->
+<section class="cs-sec cs-alt" style="padding-bottom:clamp(56px,7vw,88px)">
+<div class="cs-w cs-close">
+<div><p class="cs-take">Good dashboards don't show everything. They answer the question someone walked in with.</p>
+<div class="cs-jump"><a href="index.html#kitchen">← Back to the Creative Kitchen</a></div>
+<p class="cs-p" style="margin-top:20px;font-size:13px;color:#66728A">Shared with care: client, retailer, product and campaign names are replaced, and all figures are illustrative.</p></div>
+<a class="cs-next" href="case-psp.html"><img src="./assets/1d35bf75febacb7d08bc7018490c2b7b.webp" alt="Patient Support Analytics journey illustration"><div><span><small>Next case study</small><b>Patient Support Analytics</b></span><span aria-hidden="true" style="font-size:24px;font-weight:800">→</span></div></a>
+</div>
+</section>
+
+<footer style="background: #0E1B33; color: #C9D3E0; padding: 22px 24px"><div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px"><span>© 2026 Lishaa Vijay</span><span>Campaign Measurement Dashboard · Case study</span></div></footer>
+
+<sc-if value="{{hasZoom}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{zoomed.alt}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(14, 27, 51, 0.8); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box" onClick="{{closeZoom}}">
+<div class="cm-modal" style="background: #FFFFFF; border-radius: 16px; overflow: hidden; width: 100%; max-width: 1280px; max-height: 92vh; display: flex; flex-direction: column" onClick="{{stop}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid #DCE4EF"><span style="font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 700; font-size: 16px">{{zoomed.label}}</span><button type="button" class="cm-btn cm-btn-dark" style="min-height: 40px" onClick="{{closeZoom}}" aria-label="Close">Close</button></div>
+<div style="flex: 1; min-height: 0; overflow: auto; background: #F5F8FC; padding: 12px"><img src="{{zoomed.src}}" alt="{{zoomed.alt}}" style="display: block; width: 100%; height: auto; border-radius: 8px"></div>
+</div></div>
+</sc-if>
+
+</div>
+</template>
+<script>!function(n){"function"==typeof define&&define.amd?define(n):n()}(function(){var n,t,e,i,r,o,f,u,c,a,s,h,l,p,y,d,v,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,i){var r,o,f,u={};for(f in e)"key"==f?r=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):i),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,r,o,m)}function A(n,i,r,o,f){var u={type:n,props:i,key:r,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,i=e.__e,r=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[i]:m,r,i==m?E(e):i,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(r,f,o),e.__e=e.__=null,f.__e!=i&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&r.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;r.length;)r.length>t&&r.sort(u),n=r.shift(),t=r.length,F(n)}finally{r.length=T.__r=0}}function j(n,t,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_=i&&i.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,v=B(n,p,l,r,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),d==m&&y!=m&&(d=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&v!==g?c=v:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=d,c}function O(n,t,e,i,r){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(r>s?l--:r<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==i&&(i=E(u)),U(u,u));return i}function V(n,t,e){var i,r;if("function"==typeof n.type){for(i=n.__k,r=0;i&&r<i.length;r++)i[r]&&(i[r].__=n,t=V(i[r],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,i){var r,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(i>(s?1:0))for(r=e-1,o=e+1;r>=0||o<t.length;)if((a=t[f=r>=0?r--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,i,r){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof i&&(n.style.cssText=i=""),i)for(t in i)e&&t in e||N(n.style,t,"");if(e)for(t in e)i&&e[t]==i[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?i?e[s]=i[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(r==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var i=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<i[s])return;return i(t.event?t.event(e):e)}}}function B(n,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&i.__u&&(a=!!(32&i.__u),f=[c=e.__e=i.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&r[h.__c],A=h?$?$.props.value:h.__:r,i.__c?w=(p=e.__c=i.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=r,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),d=p.props,v=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==d&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==i.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=i.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=i.__e,e.__k=i.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(i);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(d,v,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(r=M(M({},r),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(d,v)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,i,r,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=i.__e;e.__k==m&&(e.__k=i.__k||[]),n.then||D(e),t.__e(n,e,i)}}else f==m&&e.__v==i.__v?(e.__k=i.__k,e.__e=i.__e):c=e.__e=K(i.__e,e,i,r,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,i){for(var r=0;r<i.length;r++)Q(i[r],i[++r],i[++r]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,k,x=r.props||b,M=i.props,$=i.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((d=u[h])&&"setAttribute"in d==!!$&&($?d.localName==$:3==d.nodeType)){e=d,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(i,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(d=e.attributes[h]).name]=d.value;for(h in x)d=x[h],"dangerouslySetInnerHTML"==h?p=d:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,d,f);for(h in M)d=M[h],"children"==h?y=d:"dangerouslySetInnerHTML"==h?l=d:"value"==h?v=d:"checked"==h?k=d:a&&"function"!=typeof d||x[h]===d||R(e,h,d,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),i.__k=[];else if(p&&(e.innerHTML=""),j("template"==i.type?e.content:e,C(y)?y:[y],i,r,o,"foreignObject"==$?w:f,u,c,u?u[0]:r.__k&&E(r,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&v==m?e.removeAttribute("value"):v!=g&&(v!==e[h]||"progress"==$&&!v||"option"==$&&v!=x[h])&&R(e,h,v,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,i){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,i)}}function U(n,e,i){var r,o;if(t.unmount&&t.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||Q(r,m,e)),(r=n.__c)!=m){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){t.__e(n,e)}r.base=r.__P=r.__n=m}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],e,i||"function"!=typeof n.type);i||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,i,r){var o,f,u,c;i==document&&(i=document.documentElement),t.__&&t.__(e,i),f=(o="function"==typeof r)?m:r&&r.__k||i.__k,u=[],c=[],B(i,e=(!o&&r||i).__k=$(I,m,[e]),f||b,b,i.namespaceURI,!o&&r?[r]:f?m:i.firstChild?n.call(i.childNodes):m,u,!o&&r?r:f?f.__e:i.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,i){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=m&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=m&&(r.componentDidCatch(n,i||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,i=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,r=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),d=0,v={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:i,Component:P,cloneElement:function(t,e,i){var r,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?r=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):i),A(t.type,c,r||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,i;return this.getChildContext||(e=new Set,(i={})[t.__c]=this,this.getChildContext=function(){return i},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=v:self.preact=v});
+//# sourceMappingURL=preact.min.umd.js.map
+</script>
+<script>/* Tiny runtime for Lishaa's hand-built templates: {{bindings}}, <sc-if>, <sc-for>, rendered with Preact. */
+(function () {
+  var P = window.preact, h = P.h;
+  var ONE = /^\{\{\s*([^}]+?)\s*\}\}$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(s, path) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    var v = s, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, s) { return str.replace(ANY, function (_, p) { var v = get(s, p); return v == null ? '' : String(v); }); }
+  function truthy(v) { return !!v && v !== 'false'; }
+  function hasBind(t) { return t.indexOf('{{') !== -1; }
+  function dynamic(el) {
+    if (el.localName.indexOf('sc-') === 0) return true;
+    for (var i = 0; i < el.attributes.length; i++) if (hasBind(el.attributes[i].value)) return true;
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 && hasBind(c.data)) return true;
+      if (c.nodeType === 1 && dynamic(c)) return true;
+    }
+    return false;
+  }
+  function kidsOf(el) { var out = []; for (var c = el.firstChild; c; c = c.nextSibling) { var f = compile(c); if (f) out.push(f); } return out; }
+  function run(kids, s) { var out = []; for (var i = 0; i < kids.length; i++) out.push(kids[i](s)); return out; }
+  function compile(n) {
+    if (n.nodeType === 3) { var t = n.data; if (!hasBind(t)) return function () { return t; }; return function (s) { return interp(t, s); }; }
+    if (n.nodeType !== 1) return null;
+    var tag = n.localName, kids;
+    if (tag === 'sc-if') {
+      var cond = n.getAttribute('value').replace(ANY, '$1'); kids = kidsOf(n);
+      return function (s) { return truthy(get(s, cond)) ? run(kids, s) : null; };
+    }
+    if (tag === 'sc-for') {
+      var list = n.getAttribute('list').replace(ANY, '$1'), as = n.getAttribute('as'); kids = kidsOf(n);
+      return function (s) {
+        var arr = get(s, list) || [];
+        return arr.map(function (item, i) { var s2 = Object.create(s); s2[as] = item; s2[as + 'Index'] = i; return run(kids, s2); });
+      };
+    }
+    var attrs = [];
+    for (var i = 0; i < n.attributes.length; i++) {
+      var a = n.attributes[i]; if (a.name.indexOf('hint-') === 0) continue;
+      var m = a.value.match(ONE);
+      attrs.push({ k: a.name, v: a.value, raw: m ? m[1] : null, mix: !m && hasBind(a.value) });
+    }
+    function props(s) {
+      var p = {};
+      for (var j = 0; j < attrs.length; j++) {
+        var a = attrs[j], v = a.raw ? get(s, a.raw) : (a.mix ? interp(a.v, s) : a.v);
+        if (v === undefined || v === null) continue;
+        if (a.k.slice(0, 2) === 'on' && typeof v !== 'function') continue;
+        p[a.k] = v;
+      }
+      return p;
+    }
+    if (!dynamic(n)) {
+      var html = n.innerHTML, empty = !n.firstChild;
+      return function (s) { var p = props(s); if (!empty) p.dangerouslySetInnerHTML = { __html: html }; return h(tag, p); };
+    }
+    kids = kidsOf(n);
+    return function (s) { return h(tag, props(s), run(kids, s)); };
+  }
+
+  // Swap any illustration that has not been uploaded yet for a labelled sketch-frame.
+  var PAL = ['#FBEFD0', '#F4C6D4', '#CFE8DA', '#A8D5E2', '#F2D7C9', '#D9CDEB'];
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  window.dcPlaceholder = function (label) {
+    label = (label || 'illustration').split(/[,:.]/)[0];
+    if (label.length > 34) label = label.slice(0, 32) + '…';
+    var hsh = 0; for (var i = 0; i < label.length; i++) hsh = (hsh * 31 + label.charCodeAt(i)) | 0;
+    var bg = PAL[Math.abs(hsh) % PAL.length];
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='" + bg + "'/>" +
+      "<rect x='26' y='26' width='748' height='548' rx='10' fill='none' stroke='#1E1A18' stroke-width='5' stroke-dasharray='18 14'/>" +
+      "<g transform='translate(400 230) rotate(-30)' stroke='#1E1A18' stroke-width='5' stroke-linejoin='round'><rect x='-70' y='-13' width='120' height='26' fill='#F5A623'/><path d='M50 -13 L80 0 L50 13 Z' fill='#FBEFD0'/><rect x='-92' y='-13' width='22' height='26' fill='#F4C6D4'/></g>" +
+      "<text x='400' y='360' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='38' fill='#1E1A18'>screen coming soon</text>" +
+      "<text x='400' y='410' text-anchor='middle' font-family='Inter,sans-serif' font-size='24' font-weight='700' fill='#6B5F57'>" + esc(label) + "</text></svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  };
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && String(t.getAttribute('src') || '').indexOf('data:') !== 0) { t.setAttribute('data-ph', '1'); t.src = window.dcPlaceholder(t.getAttribute('data-label') || t.alt); }
+  }, true);
+
+  window.DCLogic = P.Component;
+  window.dcMount = function (Comp, tplId, mountId, props) {
+    var tpl = document.getElementById(tplId);
+    var kids = kidsOf(tpl.content);
+    Comp.prototype.render = function () { return run(kids, this.renderVals()); };
+    var root = document.getElementById(mountId); root.textContent = ''; P.render(h(Comp, props || {}), root);
+  };
+})();
+</script>
+<script>
+
+var CM_PAGES = [
+  { name: 'Executive summary', phase: 1, q: 'How are we doing?', src: './assets/40ac4f9938c39228316f1ac41dc9cae9.webp', alt: 'Executive summary with KPI cards and a breakdown per retailer',
+    title: 'A sentence before the numbers', why: 'Each page opens with a plain-language summary line, then five KPI cards with year-on-year change. Warning icons flag efficiency metrics that moved the wrong way, and mini ranking bars show where each retailer stands.' },
+  { name: 'Campaign benchmarking', phase: 1, q: 'How do retailers compare, like for like?', src: './assets/e4f3876388a24f3f23334a2c1aa37d7e.webp', alt: 'Four retailer columns with spend split bars and dot-strip charts for impressions, CPM, CTR, CPC and CPA',
+    title: 'Same scale, side by side', why: 'Four configurable retailer columns share one axis per metric. Dot strips show each product line on that axis, so a high CPM stands out at a glance instead of hiding in a table.' },
+  { name: 'Benchmarking · across regions', phase: 1, q: 'Is the same retailer doing better in another market?', src: './assets/6011a9d294db8f550491e647bf3ee3d8.webp', alt: 'Benchmarking page with one retailer compared across four countries',
+    title: 'One toggle, a new comparison', why: 'Ticking "Compare retailers across regions" turns the columns into one retailer in four countries. It reuses the same layout, so there’s nothing new to learn.' },
+  { name: 'Performance evaluation', phase: 1, q: 'Which retailer is driving the most efficient engagement?', src: './assets/0655ff7ca8e398666508c83616afec2e.webp', alt: 'Bubble charts of CTR versus CPC and ROAS versus spend, next to tactic and product tables',
+    title: 'Efficiency as a picture', why: 'Bubble charts plot CTR against CPC, with bubble size for spend, so the expensive but low-engagement partner is obvious. Tables on the right use inline spend bars for the detail.' },
+  { name: 'Deep-dive comparison', phase: 1, q: 'How has performance changed over time?', src: './assets/2cee19961f2ff3258534a5a3ec906ec7.webp', alt: 'Two side-by-side panels with KPI rows and combo charts of spend and efficiency over time',
+    title: 'Promotions explain the spikes', why: 'Two panels can be set to any market, retailer and tactic. Promotional periods are hatched on the spend bars, so a July spike reads as "promo", not "problem".' },
+  { name: 'Search analysis summary', phase: 2, q: 'Where are we missing revenue opportunities?', src: './assets/f50c349198ce10c2ba6f400fe29b1cef.webp', alt: 'Search summary with KPI cards, investment by retailer, missed revenue by product line and branded keyword insights',
+    title: 'Colour-coded jobs', why: 'Each module has its own tinted frame: blue for investment, red for missed revenue, green for tactics, so the page reads as four clear answers instead of one wall of charts.' },
+  { name: 'Search tactic deep dive', phase: 2, q: 'Which retailer delivers the best value across search tactics?', src: './assets/8062e69d6d2d0ee9d0e9af90492959d2.webp', alt: 'Search tactic deep dive with KPI cards and CPA versus ROAS and ROAS versus CPC charts',
+    title: 'Let people pick the pair', why: 'A metric selector swaps the two measures on each combo chart (CPC vs ROAS, ROAS vs CPC), which avoids building a separate chart for every combination.' },
+  { name: 'Keyword performance', phase: 2, q: 'What are branded vs non-branded keywords costing us?', src: './assets/0851e05bd2de4f28d1f0e697d61fc3c7.webp', alt: 'Keyword performance with branded and non-branded splits, donuts and weekly CPA and CPC trends',
+    title: 'Split everything in two', why: 'Branded vs non-branded is the key decision for search teams, so every KPI card carries that split in the same blue and yellow, and the colours carry through to the charts.' }
+];
+var CM_EXTRA = { exec: { src: './assets/40ac4f9938c39228316f1ac41dc9cae9.webp', label: 'Executive summary', alt: 'Executive summary page' }, bench: { src: './assets/e4f3876388a24f3f23334a2c1aa37d7e.webp', label: 'Campaign benchmarking', alt: 'Benchmarking page' }, search: { src: './assets/f50c349198ce10c2ba6f400fe29b1cef.webp', label: 'Search summary', alt: 'Search summary page' } };
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { zoom: null, page: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var i = st.page || 0;
+    var cur = CM_PAGES[i];
+    var z = st.zoom;
+    var zd = null;
+    if (z === 'cur') zd = { src: cur.src, label: cur.name, alt: cur.alt };
+    else if (z && CM_EXTRA[z]) zd = CM_EXTRA[z];
+    var go = function (id) { return function (e) { if (e && e.preventDefault) e.preventDefault(); var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; };
+    var n = CM_PAGES.length;
+    return {
+      go: { problem: go('cs-problem'), discover: go('cs-discover'), decisions: go('cs-decisions'), impact: go('cs-impact') },
+      zoom: { exec: function () { self.setState({ zoom: 'exec' }); }, bench: function () { self.setState({ zoom: 'bench' }); }, search: function () { self.setState({ zoom: 'search' }); } },
+      pages: CM_PAGES.map(function (p, k) {
+        return { n: k + 1, name: (p.phase === 2 ? 'Search · ' : '') + p.name, q: p.q, sel: k === i ? 'true' : 'false',
+          cls: 'cm-q' + (k === i ? ' is-on' : ''), pick: function () { self.setState({ page: k }); } };
+      }),
+      cur: { src: cur.src, alt: cur.alt, name: cur.name, title: cur.title, why: cur.why },
+      prev: function () { self.setState({ page: (i + n - 1) % n }); },
+      next: function () { self.setState({ page: (i + 1) % n }); },
+      zoomCur: function () { self.setState({ zoom: 'cur' }); },
+      hasZoom: !!zd,
+      zoomed: zd || { src: '', label: '', alt: '' },
+      closeZoom: function () { self.setState({ zoom: null }); },
+      stop: function (e) { if (e && e.stopPropagation) e.stopPropagation(); }
+    };
+  }
+}
+
+dcMount(Component,'tpl','app');
+</script>
+<style>
+:root{--nav-on:#E3402F}
+@media (min-width:1100px){
+ .cs-hero>.cs-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:56px;align-items:center}
+ .cs-hero>.cs-w>*{grid-column:1}
+ .cs-hero>.cs-w>.cs-glance{grid-column:1 / -1}
+ .cs-hero>.cs-w>.cs-shot{grid-column:2;grid-row:1 / span 3;margin:0;align-self:center}
+ .cs-hero .cs-h1{font-size:clamp(38px,4.2vw,60px)}
+ .cs-hero .cs-shot .cm-fig{border-radius:18px;border-bottom:1px solid #E1E8F2;padding:12px 12px 0;transform:rotate(0)}
+ .cs-hero .cs-shot .cm-fig:hover{transform:translateY(-3px)}
+ .cs-hero{padding-bottom:40px}
+}
+</style><style>
+.nav-on{color:var(--nav-on,#E3402F)!important;box-shadow:inset 0 -2px 0 currentColor}
+header nav a[href^="#"],nav a[href^="#"]{transition:color .2s,box-shadow .2s}
+[id]{scroll-margin-top:84px}
+.case-links{display:inline-flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:14px}
+.case-links a{color:inherit;opacity:.78;text-decoration:none;padding:8px 0;white-space:nowrap}
+.case-links a:hover,.case-links a.nav-on{opacity:1}
+@media (max-width:900px){.case-links{justify-content:flex-start!important;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}.case-links::-webkit-scrollbar{display:none}}
+</style>
+<script>
+(function(){
+ function init(){
+  var links=[].slice.call(document.querySelectorAll('header nav a[href^="#"], nav a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1});
+  if(!links.length){return setTimeout(init,120)}
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  var lock=0;
+  function set(i){var p=links[i]&&links[i].parentNode;if(p&&p.scrollWidth>p.clientWidth+2){p.scrollTo({left:Math.max(0,links[i].offsetLeft-p.offsetLeft-24),behavior:'smooth'})}links.forEach(function(a,j){a.classList.toggle('nav-on',j===i);if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  function onScroll(){
+   if(Date.now()<lock)return;
+   var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.35)cur=i});
+   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&secs[secs.length-1])cur=secs.length-1;
+   set(cur);
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){set(i);lock=Date.now()+900;setTimeout(onScroll,950)})});
+  var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;onScroll()})},{passive:true});
+  onScroll();
+ }
+ init();
+})();
+</script>
+
+</body>
+</html>

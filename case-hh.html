@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Harbor · Lishaa Vijay</title>
+<meta name="description" content="Health Harbor · UX case study by Lishaa Vijay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#F4F8FF}
+a{color:#0067FF}a:hover{color:#0050C8}
+@keyframes hh-pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hh-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}60%{transform:scale(1)}}
+@keyframes hh-draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+.hh-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.hh-sec{padding:96px 24px}
+.hh-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:32px;padding:0 14px;border-radius:999px;background:#E3EEFF;color:#0050C8;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.02em}
+.hh-head{display:flex;align-items:center;gap:14px}
+.hh-num{flex:none;width:44px;height:44px;border-radius:50%;background:#0067FF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px}
+.hh-h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.01em;color:#13223A}
+.hh-h3{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:#13223A}
+.hh-lead{margin:0;font-size:clamp(17px,1.9vw,19px);line-height:1.7;max-width:760px;color:#3C4B63}
+.hh-p{margin:0;font-size:16px;line-height:1.7;color:#3C4B63}
+.hh-card{background:#FFFFFF;border-radius:20px;box-shadow:0 1px 2px rgba(19,34,58,.06),0 10px 30px rgba(19,34,58,.07);padding:26px}
+.hh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.hh-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.hh-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}
+.hh-btn-primary{background:#0067FF;color:#FFFFFF !important;box-shadow:0 8px 20px rgba(0,103,255,.28)}
+.hh-btn-primary:hover{background:#0050C8;transform:translateY(-2px)}
+.hh-btn-ghost{background:#FFFFFF;color:#0050C8 !important;border:1.5px solid #B9D3FF}
+.hh-btn-ghost:hover{background:#E3EEFF;transform:translateY(-2px)}
+.hh-btn:focus-visible,.hh-back:focus-visible,.hh-fig:focus-visible{outline:3px solid #7FB0FF;outline-offset:3px}
+.hh-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#13223A;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;font-size:15px}
+.hh-back:hover{color:#0067FF}
+.hh-stat{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;box-shadow:0 2px 10px rgba(19,34,58,.08);font-size:14px;color:#3C4B63}
+.hh-stat strong{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:17px;color:#0067FF}
+.hh-fact{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hh-fact span:first-child{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6B7A92}
+.hh-fact span:last-child{font-size:16px;font-weight:500;color:#13223A}
+.hh-fig{display:block;width:100%;margin:0;padding:14px;background:#FFFFFF;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(19,34,58,.06),0 10px 30px rgba(19,34,58,.07);cursor:zoom-in;font:inherit;color:inherit;text-align:left;box-sizing:border-box;transition:transform .2s,box-shadow .2s}
+.hh-fig:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(19,34,58,.06),0 18px 40px rgba(19,34,58,.12)}
+.hh-fig img{display:block;width:100%;height:auto;border-radius:12px}
+.hh-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:0 4px;font-size:13px;font-weight:600;color:#6B7A92}
+.hh-cap span:last-child{color:#0067FF}
+.hh-big{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:52px;line-height:1;color:#0067FF}
+.hh-bubble{position:relative;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:20px 22px;font-size:16px;line-height:1.7;color:#3C4B63;box-shadow:0 1px 2px rgba(19,34,58,.06),0 10px 30px rgba(19,34,58,.07)}
+.hh-bubble:nth-child(even){border-radius:20px 20px 6px 20px;background:#E3EEFF}
+.hh-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.hh-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.65;color:#3C4B63}
+.hh-list li::before{content:'+';flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:#E3EEFF;color:#0067FF;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+.hh-list.is-pain li::before{content:'!';background:#FFE8E5;color:#D2442F}
+.hh-list.is-win li::before{content:'✓';background:#DCF5EA;color:#1C8A5A;font-size:13px}
+.hh-icon{width:48px;height:48px;border-radius:14px;background:#E3EEFF;display:flex;align-items:center;justify-content:center}
+.hh-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hh-node{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;background:#F4F8FF;border:1.5px solid #CFE0FF;border-radius:999px;font-size:14px;font-weight:500;color:#13223A}
+.hh-node.is-start{background:#0067FF;border-color:#0067FF;color:#FFFFFF}
+.hh-node.is-end{background:#DCF5EA;border-color:#A9E3C8;color:#145E3E}
+.hh-arrow{color:#7FB0FF;font-weight:700}
+.hh-quote{background:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.hh-quote p{margin:0;font-size:17px;line-height:1.7;color:#13223A}
+.hh-ecg{stroke-dasharray:1200;animation:hh-draw 2.4s ease-out forwards}
+.hh-beat{animation:hh-beat 1.6s ease-in-out infinite;transform-origin:center}
+.hh-modal{animation:hh-pop .2s ease-out}
+@media (prefers-reduced-motion: reduce){.hh-modal,.hh-beat,.hh-ecg{animation:none}.hh-ecg{stroke-dasharray:none}.hh-fig,.hh-btn{transition:none}}
+@media (max-width:760px){.hh-ecg{display:none}}
+</style>
+
+<style>body{font-family:'Inter',sans-serif}h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em}#app-loading{font:700 34px 'Amatic SC',cursive;color:#3d2a22;text-align:center;padding:30vh 20px;margin:0}</style>
+</head>
+<body>
+<div id="app"><p id="app-loading">Opening the case study…</p></div>
+<template id="tpl">
+<div style="font-family: 'Inter',sans-serif; color: #13223A; background: #F4F8FF; min-height: 100vh">
+
+<!-- top bar -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid #E1E9F5">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between">
+<a class="hh-back" href="index.html#kitchen">← Back to the Creative Kitchen</a>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 15px; color: #13223A">
+<svg aria-hidden="true" class="hh-beat" width="20" height="20" viewBox="0 0 24 24" fill="#0067FF"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.3h2c.8-1.2 2.2-2.3 4.3-2.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"></path></svg>
+Health Harbor case study</span>
+<span class="case-links"><a href="#hh-s1">Problem</a><a href="#hh-s2">Discover</a><a href="#hh-s3">Define</a><a href="#hh-s4">Ideate</a><a href="#hh-s5">Design</a><a href="#hh-s6">Testing</a></span>
+</nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section style="position: relative; padding: 80px 24px 88px; background: #EAF2FF; overflow: hidden">
+<svg aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 46%; width: 100%; height: 120px; opacity: 0.35" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="#7FB0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="hh-ecg" d="M0 60 H380 L410 60 L430 20 L455 100 L478 36 L496 60 H700 L725 60 L742 30 L762 92 L780 60 H1200"></path></svg>
+<div class="hh-wrap" style="position: relative">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span class="hh-tag">UX case study · Health tech · Mobile app</span>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 700; font-size: clamp(44px, 6.5vw, 76px); line-height: 1.02; letter-spacing: -0.02em; color: #13223A">Health <span style="color: #0067FF">Harbor</span></h1>
+<p class="hh-lead">A personal health record app that helps people living with chronic conditions keep every prescription, report and vital in one safe place — for themselves and their whole family.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span class="hh-stat"><strong>35</strong> surveyed</span>
+<span class="hh-stat"><strong>10</strong> interviews</span>
+<span class="hh-stat"><strong>2</strong> hospital visits</span>
+<span class="hh-stat"><strong>5</strong> usability tests</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="hh-btn hh-btn-primary" href="https://www.figma.com/proto/NKLeZghJLovwXoC7UbmU7d/Thesis?page-id=429%3A2323&amp;type=design&amp;node-id=475-2302&amp;viewport=350%2C-137%2C0.07&amp;t=PKd2KvwotLgM3Wml-1&amp;scaling=scale-down&amp;starting-point-node-id=435%3A2763&amp;show-proto-sidebar=1&amp;mode=design" target="_blank" rel="noopener">Try the prototype ↗</a>
+<a class="hh-btn hh-btn-ghost" href="https://drive.google.com/drive/folders/1pCwgDDwpgL6n8taQ9Is0-2S9UTcneryQ?usp=sharing" target="_blank" rel="noopener">Watch the walkthrough ↗</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 16px; box-shadow: 0 2px 4px rgba(19,34,58,.06), 0 24px 60px rgba(0,103,255,.18)">
+<img src="./assets/968525939f37954d1dd0f3d9859f98a0.webp" alt="Health Harbor app screens: vitals summary, an encrypted secret locker for reports, and a find-doctors screen" style="display: block; width: 100%; height: auto; border-radius: 16px">
+</div>
+</div>
+<div class="hh-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px 28px; padding: 22px 26px">
+<div class="hh-fact"><span>My role</span><span>Solo UX/UI designer</span></div>
+
+<div class="hh-fact"><span>Users</span><span>Patients aged 25–55</span></div>
+<div class="hh-fact"><span>Tools</span><span>Figma</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="hh-s1" class="hh-sec" style="background: #FFFFFF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num">01</span><h2 class="hh-h2">Health records are scattered</h2></div>
+<div style="background: #0067FF; border-radius: 24px; padding: clamp(26px, 4vw, 44px); display: flex; gap: 20px; align-items: flex-start">
+<svg aria-hidden="true" style="flex: none" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 500; font-size: clamp(19px, 2.3vw, 25px); line-height: 1.5; color: #FFFFFF">Chronic patients face significant obstacles in managing their health records — leading to fragmented information, potential medical errors and inefficient care coordination, because healthcare systems don't talk to each other.</p>
+</div>
+<div class="hh-grid-2">
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 10px"><h3 class="hh-h3">The goal</h3><p class="hh-p">Address the unique challenges of people maintaining a long medical history, and help patients — especially those with chronic conditions — take a more active part in managing their own health.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 16px">
+<h3 class="hh-h3">My process</h3>
+<div class="hh-flow"><span class="hh-node is-start">Discover</span><span class="hh-arrow">›</span><span class="hh-node">Define</span><span class="hh-arrow">›</span><span class="hh-node">Ideate</span><span class="hh-arrow">›</span><span class="hh-node is-end">Design</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ DISCOVER ============ -->
+<section id="hh-s2" class="hh-sec" style="background: #F4F8FF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num">02</span><h2 class="hh-h2">Discover — listening to patients</h2></div>
+<p class="hh-lead" style="margin-top: -12px">I focused on patients aged 25–55, combining an online survey of 35 people with in-depth interviews with 10 patients who visit hospitals often — most of them living with chronic conditions.</p>
+
+<h3 class="hh-h3">What the survey said</h3>
+<div class="hh-grid">
+<div class="hh-card"><div class="hh-big">80%</div><p class="hh-p" style="margin-top: 10px">still record their health data on paper, in files</p></div>
+<div class="hh-card"><div class="hh-big">90%</div><p class="hh-p" style="margin-top: 10px">struggle to keep medical records for every family member</p></div>
+<div class="hh-card"><div class="hh-big">60%</div><p class="hh-p" style="margin-top: 10px">live with one or more health conditions</p></div>
+<div class="hh-card"><div class="hh-big">40%</div><p class="hh-p" style="margin-top: 10px">have had files and papers misplaced or go out of date</p></div>
+<div class="hh-card"><div class="hh-big">30%</div><p class="hh-p" style="margin-top: 10px">don't keep a medical history at all</p></div>
+</div>
+
+<h3 class="hh-h3">What patients told me</h3>
+<div class="hh-grid-2">
+<div class="hh-bubble">Patients feel they have little control over their records — they can't add personal health notes or track their own metrics within official records.</div>
+<div class="hh-bubble">In emergencies, missing records or family information delays critical decisions and can slow down a diagnosis.</div>
+<div class="hh-bubble">Chronic patients visit many different healthcare facilities, so keeping records up to date — digital or paper — is hard.</div>
+<div class="hh-bubble">Patients check their vitals often and note them in books or loose paper, which gets lost before they can compare readings.</div>
+</div>
+
+<h3 class="hh-h3">Habitat study</h3>
+<p class="hh-p" style="margin-top: -22px">I visited Apollo Hospital and Ramakrishna Hospital to watch how patients carry and hand over their records.</p>
+<button type="button" class="hh-fig" onClick="{{zoom.habitat}}" aria-label="Enlarge: habitat study photos"><img src="./assets/0204ee7e42e4a0589d566959e1cf2e46.webp" alt="Habitat study photos from Apollo Hospital and Ramakrishna Hospital"><span class="hh-cap"><span>Habitat study</span><span>Tap to enlarge</span></span></button>
+</div>
+</section>
+
+<!-- ============ DEFINE ============ -->
+<section id="hh-s3" class="hh-sec" style="background: #FFFFFF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num">03</span><h2 class="hh-h2">Define — framing the right problem</h2></div>
+
+<div class="hh-grid-2">
+<div class="hh-card" style="background: #F4F8FF; box-shadow: none"><h3 class="hh-h3" style="margin-bottom: 16px">User requirements</h3>
+<ul class="hh-list">
+<li>A quick-access emergency health record, so doctors or family can get crucial information even if the patient is unconscious.</li>
+<li>A patient-centric record system that lets anyone — not just chronic patients — actively manage their health information.</li>
+<li>A dedicated symptom-management space for chronic patients, so new symptoms aren't a fresh burden every time.</li>
+</ul></div>
+<div class="hh-card" style="background: #FFF6F4; box-shadow: none"><h3 class="hh-h3" style="margin-bottom: 16px">User challenges</h3>
+<ul class="hh-list is-pain">
+<li>Patients forget to file new medical reports, mostly because of busy work schedules.</li>
+<li>Records end up scattered across WhatsApp, Gmail and files — causing stress and delaying health decisions.</li>
+<li>Complex medical terms make records hard to understand and act on.</li>
+</ul></div>
+</div>
+
+<h3 class="hh-h3">Competitor analysis</h3>
+<p class="hh-p" style="margin-top: -22px">I compared six health-record apps — including eka.care, Paytm, DigiLocker and Docprime — across twelve features to find gaps worth designing for.</p>
+<div class="hh-grid-2">
+<button type="button" class="hh-fig" onClick="{{zoom.competitor}}" aria-label="Enlarge: competitor feature comparison"><img src="./assets/b87f9c138f7e4fb191b5411c5c69b34a.webp" alt="Feature comparison table of six health record apps"><span class="hh-cap"><span>Feature comparison</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.quadrant}}" aria-label="Enlarge: comparative analysis quadrant"><img src="./assets/57f1b029128943c80a547e46fb866eba.webp" alt="Quadrant chart placing competitors by record uploading and AI detection"><span class="hh-cap"><span>Comparative analysis</span><span>Tap to enlarge</span></span></button>
+</div>
+
+<div class="hh-card" style="background: #ECFAF3; box-shadow: none"><h3 class="hh-h3" style="margin-bottom: 16px">Where Health Harbor stands out</h3>
+<ul class="hh-list is-win">
+<li>Smart health analysis based on uploaded records.</li>
+<li>AI that scans records and fills in the category fields automatically.</li>
+<li>Space to record your own health journey and note what the doctor said.</li>
+</ul></div>
+
+<h3 class="hh-h3">Meet the users</h3>
+<div class="hh-grid-2">
+<button type="button" class="hh-fig" onClick="{{zoom.persona1}}" aria-label="Enlarge: user persona 1, Shivesh Bhat"><img src="./assets/cde869220100195034efeb80e603dd32.webp" alt="User persona Shivesh Bhat, an office worker managing type-2 diabetes"><span class="hh-cap"><span>Persona 1 · Shivesh</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.persona2}}" aria-label="Enlarge: user persona 2, Anitha Sharma"><img src="./assets/7e0fe6cfce7202bcc43641d500acce1d.webp" alt="User persona Anitha Sharma, a mother managing her family's health records"><span class="hh-cap"><span>Persona 2 · Anitha</span><span>Tap to enlarge</span></span></button>
+</div>
+
+<div class="hh-grid-2">
+<div style="display: flex; flex-direction: column; gap: 14px"><h3 class="hh-h3">Why–how laddering</h3>
+<button type="button" class="hh-fig" onClick="{{zoom.ladder}}" aria-label="Enlarge: why-how laddering"><img src="./assets/3c9afac09088d5b74789151b534e33f8.webp" alt="Why and how ladder diagrams forming the problem statement"><span class="hh-cap"><span>Problem framing</span><span>Tap to enlarge</span></span></button></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><h3 class="hh-h3">Stakeholder journey</h3>
+<button type="button" class="hh-fig" onClick="{{zoom.journey}}" aria-label="Enlarge: stakeholder journey map"><img src="./assets/fd82ce8aceb3609d2f8b3e0c24846c11.webp" alt="Stakeholder journey map from emergency to diagnosis"><span class="hh-cap"><span>Emergency → diagnosis</span><span>Tap to enlarge</span></span></button></div>
+</div>
+</div>
+</section>
+
+<!-- ============ IDEATE ============ -->
+<section id="hh-s4" class="hh-sec" style="background: #F4F8FF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num">04</span><h2 class="hh-h2">Ideate — from sticky notes to a concept</h2></div>
+<p class="hh-lead" style="margin-top: -12px">I grouped every insight through affinity mapping, then brainstormed ideas for each requirement and sorted them into buckets.</p>
+
+<div class="hh-grid-2">
+<button type="button" class="hh-fig" onClick="{{zoom.affinity}}" aria-label="Enlarge: affinity mapping"><img src="./assets/4f6051ff6e93af84d84fe640d456eced.webp" alt="Affinity mapping with sticky notes on a wall"><span class="hh-cap"><span>Affinity mapping</span><span>Tap to enlarge</span></span></button>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<button type="button" class="hh-fig" onClick="{{zoom.brainstorm}}" aria-label="Enlarge: brainstorming map"><img src="./assets/7e9a37bc33a232b38eaa255632d91aec.webp" alt="Brainstorming mind maps for health record requirements"><span class="hh-cap"><span>Brainstorming</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.buckets}}" aria-label="Enlarge: idea buckets"><img src="./assets/a2583a870c795bde3966a348be2267a8.webp" alt="Colour-coded idea buckets"><span class="hh-cap"><span>Idea bucketing</span><span>Tap to enlarge</span></span></button>
+</div>
+</div>
+
+<div class="hh-card" style="border-left: 6px solid #0067FF"><h3 class="hh-h3" style="margin-bottom: 12px">The concept</h3>
+<p class="hh-p">A personal health record app where people can securely store, manage and access their health information — records, test results and health data. It helps users take an active role in their care with health tracking, medication management and personalised insights, built on a friendly interface, strong data security and connection to healthcare systems.</p></div>
+
+<h3 class="hh-h3">Key features</h3>
+<div class="hh-grid">
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">Scan &amp; store</h4><p class="hh-p">Scan prescriptions and reports and store them easily.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">Secret locker</h4><p class="hh-p">Access all your data anytime, anywhere, kept safe in an encrypted locker.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1-4 3-4.6"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">Family profiles</h4><p class="hh-p">Create and manage health profiles for every family member.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">Your health profile</h4><p class="hh-p">Add height, weight, family history and lifestyle habits.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">Vitals</h4><p class="hh-p">Record and share vital readings to get the best course of treatment.</p></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0067FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"></rect><path d="M7 12h10"></path></svg></span><h4 style="margin: 0; font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 18px">AR medicine guide</h4><p class="hh-p">Augmented reality that explains how to use or take the medicines on a prescription.</p></div>
+</div>
+
+<h3 class="hh-h3">Task flows</h3>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-tag">Scenario 1 · Log in or sign up</span>
+<div class="hh-flow"><span class="hh-node is-start">Splash screen</span><span class="hh-arrow">›</span><span class="hh-node">Log in</span><span class="hh-arrow">›</span><span class="hh-node">OTP verification</span><span class="hh-arrow">›</span><span class="hh-node is-end">Home</span></div>
+<div class="hh-flow"><span class="hh-node is-start">Splash screen</span><span class="hh-arrow">›</span><span class="hh-node">Register</span><span class="hh-arrow">›</span><span class="hh-node">Account details</span><span class="hh-arrow">›</span><span class="hh-node">OTP verification</span><span class="hh-arrow">›</span><span class="hh-node is-end">Home</span></div></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-tag">Scenario 2 · Upload an X-ray report</span>
+<div class="hh-flow"><span class="hh-node is-start">Home</span><span class="hh-arrow">›</span><span class="hh-node">Scan</span><span class="hh-arrow">›</span><span class="hh-node">Upload PDF or take a photo</span><span class="hh-arrow">›</span><span class="hh-node">AI scanning</span><span class="hh-arrow">›</span><span class="hh-node is-end">Filed under X-ray</span></div></div>
+<div class="hh-card" style="display: flex; flex-direction: column; gap: 12px"><span class="hh-tag">Scenario 3 · See mum's medical history</span>
+<div class="hh-flow"><span class="hh-node is-start">Home</span><span class="hh-arrow">›</span><span class="hh-node">Profile</span><span class="hh-arrow">›</span><span class="hh-node">Switch profile</span><span class="hh-arrow">›</span><span class="hh-node">Add profile</span><span class="hh-arrow">›</span><span class="hh-node">Name, DOB, gender &amp; relationship</span><span class="hh-arrow">›</span><span class="hh-node is-end">Profile created</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section id="hh-s5" class="hh-sec" style="background: #FFFFFF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num">05</span><h2 class="hh-h2">Design — sketch, structure, polish</h2></div>
+
+<div class="hh-grid-2">
+<div style="display: flex; flex-direction: column; gap: 14px"><h3 class="hh-h3">Low-fidelity wireframes</h3>
+<button type="button" class="hh-fig" onClick="{{zoom.lofi}}" aria-label="Enlarge: low-fidelity wireframes"><img src="./assets/ff7082d25a956a83af9582021e621940.webp" alt="Low-fidelity wireframes of the main screens"><span class="hh-cap"><span>Wireframes</span><span>Tap to enlarge</span></span></button></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><h3 class="hh-h3">Type &amp; colour</h3>
+<p class="hh-p">Inter for clarity at small sizes, a confident blue for trust and calm neutrals so health data stays easy to read.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="width: 72px; height: 72px; border-radius: 18px; background: #0067FF"></span><span style="font-size: 12px; color: #6B7A92">#0067FF</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="width: 72px; height: 72px; border-radius: 18px; background: #13223A"></span><span style="font-size: 12px; color: #6B7A92">Ink</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="width: 72px; height: 72px; border-radius: 18px; background: #6B7A92"></span><span style="font-size: 12px; color: #6B7A92">Slate</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="width: 72px; height: 72px; border-radius: 18px; background: #EEF2F7; border: 1px solid #E1E9F5"></span><span style="font-size: 12px; color: #6B7A92">Mist</span></div>
+</div>
+<button type="button" class="hh-fig" onClick="{{zoom.colors}}" aria-label="Enlarge: original style guide"><img src="./assets/4ce748245656cf9d60985ea330ef1fea.webp" alt="Original colour palette and Inter typeface"><span class="hh-cap"><span>Original style guide</span><span>Tap to enlarge</span></span></button></div>
+</div>
+
+<h3 class="hh-h3">Major screens</h3>
+<div class="hh-grid-2">
+<button type="button" class="hh-fig" onClick="{{zoom.home}}" aria-label="Enlarge: home screen"><img src="./assets/c44246a42c8225c03bacb9777ede4612.webp" alt="Annotated home screen"><span class="hh-cap"><span>Home</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.records}}" aria-label="Enlarge: medical records screen"><img src="./assets/85a7550ac671d69a146e9e9b0ba1d430.webp" alt="Annotated medical records screen"><span class="hh-cap"><span>Medical records</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.checks}}" aria-label="Enlarge: health checks screen"><img src="./assets/d1db706dd032b7d519914d458e910136.webp" alt="Annotated health checks screen"><span class="hh-cap"><span>Health checks</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="hh-fig" onClick="{{zoom.analysis}}" aria-label="Enlarge: smart health analysis screen"><img src="./assets/8c2240477bf6d6a1ef390a00d732e7fa.webp" alt="Annotated smart health analysis screen"><span class="hh-cap"><span>Smart health analysis</span><span>Tap to enlarge</span></span></button>
+</div>
+
+<h3 class="hh-h3">High-fidelity screens</h3>
+<button type="button" class="hh-fig" onClick="{{zoom.hifi}}" aria-label="Enlarge: high-fidelity screens" style="background: #EAF2FF"><img src="./assets/1c8ee67e2749b55f7f74de7ce66fae25.webp" alt="High-fidelity screens: onboarding, login, sync, vitals, secret locker, doctors, Gmail backup, family history, medical profile, smart analysis, sharing and AR medicine instructions" style="max-width: 760px; margin: 0 auto"><span class="hh-cap"><span>Final UI</span><span>Tap to enlarge</span></span></button>
+</div>
+</section>
+
+<!-- ============ TESTING ============ -->
+<section id="hh-s6" class="hh-sec" style="background: #0067FF">
+<div class="hh-wrap">
+<div class="hh-head"><span class="hh-num" style="background: #FFFFFF; color: #0067FF">06</span><h2 class="hh-h2" style="color: #FFFFFF">Usability testing — what patients said</h2></div>
+<p class="hh-lead" style="margin-top: -12px; color: #E3EEFF">Five chronic patients explored and tested the app. Here's what stayed with them.</p>
+<div class="hh-grid">
+<div class="hh-quote"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#B9D3FF"><path d="M0 24V14C0 6 5 1 12 0v5c-4 1-6 4-6 8h6v11H0zm18 0V14c0-8 5-13 12-14v5c-4 1-6 4-6 8h6v11H18z"></path></svg><p>Managing different family members' health records is now easy — hoping to not carry heavy files any more.</p></div>
+<div class="hh-quote"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#B9D3FF"><path d="M0 24V14C0 6 5 1 12 0v5c-4 1-6 4-6 8h6v11H0zm18 0V14c0-8 5-13 12-14v5c-4 1-6 4-6 8h6v11H18z"></path></svg><p>I used to write my blood pressure in a book and forget it at the doctor's. Now I can add my vitals anywhere, anytime.</p></div>
+<div class="hh-quote"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#B9D3FF"><path d="M0 24V14C0 6 5 1 12 0v5c-4 1-6 4-6 8h6v11H0zm18 0V14c0-8 5-13 12-14v5c-4 1-6 4-6 8h6v11H18z"></path></svg><p>Checking my symptoms is really nice — I can sit and know if what I'm feeling is right or wrong.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<section style="padding: 80px 24px; background: #EAF2FF">
+<div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,103,255,.14); padding: clamp(26px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<h2 class="hh-h2">Thanks for reading</h2>
+<p class="hh-p" style="font-size: 18px">There's more back in the portfolio — illustrations, brands and little vibe-coded toys. Or tell me about your project.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="hh-btn hh-btn-ghost" href="index.html#kitchen">← Back to the Creative Kitchen</a>
+<a class="hh-btn hh-btn-primary" href="mailto:lishaa15vijay@gmail.com?subject=Hello%20Lishaa!">Email me</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #13223A; color: #C9D6EA; padding: 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">
+<span>© 2026 Lishaa Vijay</span>
+<span>Health Harbor · UX case study</span>
+</div>
+</footer>
+
+<!-- image viewer -->
+<sc-if value="{{hasZoom}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{zoomed.alt}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(19, 34, 58, 0.78); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<div class="hh-modal" style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.3); width: 100%; max-width: 1200px; max-height: 92vh; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid #E1E9F5">
+<span style="font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 600; font-size: 16px">{{zoomed.label}}</span>
+<button type="button" class="hh-btn hh-btn-primary" style="min-height: 40px; border: 0" onClick="{{closeZoom}}" aria-label="Close">Close</button>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; background: #F4F8FF; padding: 12px">
+<img src="{{zoomed.src}}" alt="{{zoomed.alt}}" style="display: block; width: 100%; height: auto; border-radius: 12px">
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>!function(n){"function"==typeof define&&define.amd?define(n):n()}(function(){var n,t,e,i,r,o,f,u,c,a,s,h,l,p,y,d,v,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,i){var r,o,f,u={};for(f in e)"key"==f?r=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):i),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,r,o,m)}function A(n,i,r,o,f){var u={type:n,props:i,key:r,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,i=e.__e,r=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[i]:m,r,i==m?E(e):i,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(r,f,o),e.__e=e.__=null,f.__e!=i&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&r.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;r.length;)r.length>t&&r.sort(u),n=r.shift(),t=r.length,F(n)}finally{r.length=T.__r=0}}function j(n,t,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_=i&&i.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,v=B(n,p,l,r,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),d==m&&y!=m&&(d=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&v!==g?c=v:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=d,c}function O(n,t,e,i,r){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(r>s?l--:r<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==i&&(i=E(u)),U(u,u));return i}function V(n,t,e){var i,r;if("function"==typeof n.type){for(i=n.__k,r=0;i&&r<i.length;r++)i[r]&&(i[r].__=n,t=V(i[r],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,i){var r,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(i>(s?1:0))for(r=e-1,o=e+1;r>=0||o<t.length;)if((a=t[f=r>=0?r--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,i,r){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof i&&(n.style.cssText=i=""),i)for(t in i)e&&t in e||N(n.style,t,"");if(e)for(t in e)i&&e[t]==i[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?i?e[s]=i[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(r==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var i=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<i[s])return;return i(t.event?t.event(e):e)}}}function B(n,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&i.__u&&(a=!!(32&i.__u),f=[c=e.__e=i.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&r[h.__c],A=h?$?$.props.value:h.__:r,i.__c?w=(p=e.__c=i.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=r,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),d=p.props,v=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==d&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==i.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=i.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=i.__e,e.__k=i.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(i);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(d,v,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(r=M(M({},r),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(d,v)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,i,r,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=i.__e;e.__k==m&&(e.__k=i.__k||[]),n.then||D(e),t.__e(n,e,i)}}else f==m&&e.__v==i.__v?(e.__k=i.__k,e.__e=i.__e):c=e.__e=K(i.__e,e,i,r,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,i){for(var r=0;r<i.length;r++)Q(i[r],i[++r],i[++r]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,k,x=r.props||b,M=i.props,$=i.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((d=u[h])&&"setAttribute"in d==!!$&&($?d.localName==$:3==d.nodeType)){e=d,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(i,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(d=e.attributes[h]).name]=d.value;for(h in x)d=x[h],"dangerouslySetInnerHTML"==h?p=d:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,d,f);for(h in M)d=M[h],"children"==h?y=d:"dangerouslySetInnerHTML"==h?l=d:"value"==h?v=d:"checked"==h?k=d:a&&"function"!=typeof d||x[h]===d||R(e,h,d,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),i.__k=[];else if(p&&(e.innerHTML=""),j("template"==i.type?e.content:e,C(y)?y:[y],i,r,o,"foreignObject"==$?w:f,u,c,u?u[0]:r.__k&&E(r,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&v==m?e.removeAttribute("value"):v!=g&&(v!==e[h]||"progress"==$&&!v||"option"==$&&v!=x[h])&&R(e,h,v,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,i){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,i)}}function U(n,e,i){var r,o;if(t.unmount&&t.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||Q(r,m,e)),(r=n.__c)!=m){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){t.__e(n,e)}r.base=r.__P=r.__n=m}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],e,i||"function"!=typeof n.type);i||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,i,r){var o,f,u,c;i==document&&(i=document.documentElement),t.__&&t.__(e,i),f=(o="function"==typeof r)?m:r&&r.__k||i.__k,u=[],c=[],B(i,e=(!o&&r||i).__k=$(I,m,[e]),f||b,b,i.namespaceURI,!o&&r?[r]:f?m:i.firstChild?n.call(i.childNodes):m,u,!o&&r?r:f?f.__e:i.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,i){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=m&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=m&&(r.componentDidCatch(n,i||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,i=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,r=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),d=0,v={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:i,Component:P,cloneElement:function(t,e,i){var r,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?r=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):i),A(t.type,c,r||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,i;return this.getChildContext||(e=new Set,(i={})[t.__c]=this,this.getChildContext=function(){return i},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=v:self.preact=v});
+//# sourceMappingURL=preact.min.umd.js.map
+</script>
+<script>/* Tiny runtime for Lishaa's hand-built templates: {{bindings}}, <sc-if>, <sc-for>, rendered with Preact. */
+(function () {
+  var P = window.preact, h = P.h;
+  var ONE = /^\{\{\s*([^}]+?)\s*\}\}$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(s, path) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    var v = s, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, s) { return str.replace(ANY, function (_, p) { var v = get(s, p); return v == null ? '' : String(v); }); }
+  function truthy(v) { return !!v && v !== 'false'; }
+  function hasBind(t) { return t.indexOf('{{') !== -1; }
+  function dynamic(el) {
+    if (el.localName.indexOf('sc-') === 0) return true;
+    for (var i = 0; i < el.attributes.length; i++) if (hasBind(el.attributes[i].value)) return true;
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 && hasBind(c.data)) return true;
+      if (c.nodeType === 1 && dynamic(c)) return true;
+    }
+    return false;
+  }
+  function kidsOf(el) { var out = []; for (var c = el.firstChild; c; c = c.nextSibling) { var f = compile(c); if (f) out.push(f); } return out; }
+  function run(kids, s) { var out = []; for (var i = 0; i < kids.length; i++) out.push(kids[i](s)); return out; }
+  function compile(n) {
+    if (n.nodeType === 3) { var t = n.data; if (!hasBind(t)) return function () { return t; }; return function (s) { return interp(t, s); }; }
+    if (n.nodeType !== 1) return null;
+    var tag = n.localName, kids;
+    if (tag === 'sc-if') {
+      var cond = n.getAttribute('value').replace(ANY, '$1'); kids = kidsOf(n);
+      return function (s) { return truthy(get(s, cond)) ? run(kids, s) : null; };
+    }
+    if (tag === 'sc-for') {
+      var list = n.getAttribute('list').replace(ANY, '$1'), as = n.getAttribute('as'); kids = kidsOf(n);
+      return function (s) {
+        var arr = get(s, list) || [];
+        return arr.map(function (item, i) { var s2 = Object.create(s); s2[as] = item; s2[as + 'Index'] = i; return run(kids, s2); });
+      };
+    }
+    var attrs = [];
+    for (var i = 0; i < n.attributes.length; i++) {
+      var a = n.attributes[i]; if (a.name.indexOf('hint-') === 0) continue;
+      var m = a.value.match(ONE);
+      attrs.push({ k: a.name, v: a.value, raw: m ? m[1] : null, mix: !m && hasBind(a.value) });
+    }
+    function props(s) {
+      var p = {};
+      for (var j = 0; j < attrs.length; j++) {
+        var a = attrs[j], v = a.raw ? get(s, a.raw) : (a.mix ? interp(a.v, s) : a.v);
+        if (v === undefined || v === null) continue;
+        if (a.k.slice(0, 2) === 'on' && typeof v !== 'function') continue;
+        p[a.k] = v;
+      }
+      return p;
+    }
+    if (!dynamic(n)) {
+      var html = n.innerHTML, empty = !n.firstChild;
+      return function (s) { var p = props(s); if (!empty) p.dangerouslySetInnerHTML = { __html: html }; return h(tag, p); };
+    }
+    kids = kidsOf(n);
+    return function (s) { return h(tag, props(s), run(kids, s)); };
+  }
+
+  // Swap any illustration that has not been uploaded yet for a labelled sketch-frame.
+  var PAL = ['#FBEFD0', '#F4C6D4', '#CFE8DA', '#A8D5E2', '#F2D7C9', '#D9CDEB'];
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  window.dcPlaceholder = function (label) {
+    label = (label || 'illustration').split(/[,:.]/)[0];
+    if (label.length > 34) label = label.slice(0, 32) + '…';
+    var hsh = 0; for (var i = 0; i < label.length; i++) hsh = (hsh * 31 + label.charCodeAt(i)) | 0;
+    var bg = PAL[Math.abs(hsh) % PAL.length];
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='" + bg + "'/>" +
+      "<rect x='26' y='26' width='748' height='548' rx='10' fill='none' stroke='#1E1A18' stroke-width='5' stroke-dasharray='18 14'/>" +
+      "<g transform='translate(400 230) rotate(-30)' stroke='#1E1A18' stroke-width='5' stroke-linejoin='round'><rect x='-70' y='-13' width='120' height='26' fill='#F5A623'/><path d='M50 -13 L80 0 L50 13 Z' fill='#FBEFD0'/><rect x='-92' y='-13' width='22' height='26' fill='#F4C6D4'/></g>" +
+      "<text x='400' y='360' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='38' fill='#1E1A18'>screen coming soon</text>" +
+      "<text x='400' y='410' text-anchor='middle' font-family='Inter,sans-serif' font-size='24' font-weight='700' fill='#6B5F57'>" + esc(label) + "</text></svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  };
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && String(t.getAttribute('src') || '').indexOf('data:') !== 0) { t.setAttribute('data-ph', '1'); t.src = window.dcPlaceholder(t.getAttribute('data-label') || t.alt); }
+  }, true);
+
+  window.DCLogic = P.Component;
+  window.dcMount = function (Comp, tplId, mountId, props) {
+    var tpl = document.getElementById(tplId);
+    var kids = kidsOf(tpl.content);
+    Comp.prototype.render = function () { return run(kids, this.renderVals()); };
+    var root = document.getElementById(mountId); root.textContent = ''; P.render(h(Comp, props || {}), root);
+  };
+})();
+</script>
+<script>
+
+var CS_IMAGES = {
+  habitat: { src: './assets/0204ee7e42e4a0589d566959e1cf2e46.webp', label: 'Habitat study', alt: 'Habitat study photos from Apollo Hospital and Ramakrishna Hospital' },
+  competitor: { src: './assets/b87f9c138f7e4fb191b5411c5c69b34a.webp', label: 'Competitor analysis', alt: 'Feature comparison table of six health record apps' },
+  quadrant: { src: './assets/57f1b029128943c80a547e46fb866eba.webp', label: 'Comparative analysis', alt: 'Quadrant chart placing competitors' },
+  persona1: { src: './assets/cde869220100195034efeb80e603dd32.webp', label: 'Persona 1 · Shivesh', alt: 'User persona Shivesh Bhat' },
+  persona2: { src: './assets/7e0fe6cfce7202bcc43641d500acce1d.webp', label: 'Persona 2 · Anitha', alt: 'User persona Anitha Sharma' },
+  ladder: { src: './assets/3c9afac09088d5b74789151b534e33f8.webp', label: 'Why–how laddering', alt: 'Why and how ladder diagrams' },
+  journey: { src: './assets/fd82ce8aceb3609d2f8b3e0c24846c11.webp', label: 'Stakeholder journey', alt: 'Stakeholder journey map' },
+  affinity: { src: './assets/4f6051ff6e93af84d84fe640d456eced.webp', label: 'Affinity mapping', alt: 'Affinity mapping with sticky notes' },
+  brainstorm: { src: './assets/7e9a37bc33a232b38eaa255632d91aec.webp', label: 'Brainstorming', alt: 'Brainstorming mind maps' },
+  buckets: { src: './assets/a2583a870c795bde3966a348be2267a8.webp', label: 'Idea bucketing', alt: 'Colour-coded idea buckets' },
+  lofi: { src: './assets/ff7082d25a956a83af9582021e621940.webp', label: 'Low-fidelity wireframes', alt: 'Low-fidelity wireframes' },
+  colors: { src: './assets/4ce748245656cf9d60985ea330ef1fea.webp', label: 'Original style guide', alt: 'Colour palette and Inter typeface' },
+  home: { src: './assets/c44246a42c8225c03bacb9777ede4612.webp', label: 'Home screen', alt: 'Annotated home screen' },
+  records: { src: './assets/85a7550ac671d69a146e9e9b0ba1d430.webp', label: 'Medical records screen', alt: 'Annotated medical records screen' },
+  checks: { src: './assets/d1db706dd032b7d519914d458e910136.webp', label: 'Health checks screen', alt: 'Annotated health checks screen' },
+  analysis: { src: './assets/8c2240477bf6d6a1ef390a00d732e7fa.webp', label: 'Smart health analysis screen', alt: 'Annotated smart health analysis screen' },
+  hifi: { src: './assets/1c8ee67e2749b55f7f74de7ce66fae25.webp', label: 'High-fidelity screens', alt: 'High-fidelity screens' }
+};
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { zoom: null };
+  }
+  renderVals() {
+    var self = this;
+    var z = (this.state || {}).zoom;
+    var zoom = {};
+    Object.keys(CS_IMAGES).forEach(function (k) { zoom[k] = function () { self.setState({ zoom: k }); }; });
+    return {
+      zoom: zoom,
+      hasZoom: !!(z && CS_IMAGES[z]),
+      zoomed: (z && CS_IMAGES[z]) || { src: '', label: '', alt: '' },
+      closeZoom: function () { self.setState({ zoom: null }); }
+    };
+  }
+}
+
+dcMount(Component,'tpl','app');
+</script>
+<style>:root{--nav-on:#0067FF}</style><style>
+.nav-on{color:var(--nav-on,#E3402F)!important;box-shadow:inset 0 -2px 0 currentColor}
+header nav a[href^="#"],nav a[href^="#"]{transition:color .2s,box-shadow .2s}
+[id]{scroll-margin-top:84px}
+.case-links{display:inline-flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:14px}
+.case-links a{color:inherit;opacity:.78;text-decoration:none;padding:8px 0;white-space:nowrap}
+.case-links a:hover,.case-links a.nav-on{opacity:1}
+@media (max-width:900px){.case-links{justify-content:flex-start!important;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}.case-links::-webkit-scrollbar{display:none}}
+</style>
+<script>
+(function(){
+ function init(){
+  var links=[].slice.call(document.querySelectorAll('header nav a[href^="#"], nav a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1});
+  if(!links.length){return setTimeout(init,120)}
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  var lock=0;
+  function set(i){var p=links[i]&&links[i].parentNode;if(p&&p.scrollWidth>p.clientWidth+2){p.scrollTo({left:Math.max(0,links[i].offsetLeft-p.offsetLeft-24),behavior:'smooth'})}links.forEach(function(a,j){a.classList.toggle('nav-on',j===i);if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  function onScroll(){
+   if(Date.now()<lock)return;
+   var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.35)cur=i});
+   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&secs[secs.length-1])cur=secs.length-1;
+   set(cur);
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){set(i);lock=Date.now()+900;setTimeout(onScroll,950)})});
+  var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;onScroll()})},{passive:true});
+  onScroll();
+ }
+ init();
+})();
+</script>
+
+</body>
+</html>

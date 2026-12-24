@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker Technology · Lishaa Vijay</title>
+<meta name="description" content="Walker Technology · UX case study by Lishaa Vijay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0F1222}
+@keyframes wk-pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wk-spin{to{transform:rotate(360deg)}}
+@keyframes wk-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wk-wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.wk-sec{padding:96px 24px}
+.wk-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:32px;padding:0 14px;border-radius:999px;background:#FCE9B6;color:#5C3F00;font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+.wk-head{display:flex;align-items:center;gap:14px}
+.wk-num{flex:none;width:46px;height:46px;border-radius:50%;background:#0F1222;color:#F5B711;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.wk-h2{margin:0;font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.015em;color:#0F1222}
+.wk-h3{margin:0;font-weight:800;font-size:clamp(20px,2.3vw,25px);line-height:1.25;color:#0F1222}
+.wk-lead{margin:0;font-size:clamp(17px,1.9vw,19px);line-height:1.7;max-width:760px;color:#4A4D5C}
+.wk-p{margin:0;font-size:16px;line-height:1.7;color:#4A4D5C}
+.wk-card{background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(15,18,34,.05),0 12px 32px rgba(15,18,34,.07);padding:26px;box-sizing:border-box}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.wk-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.wk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-family:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid #0F1222;transition:transform .15s,background .15s,color .15s}
+.wk-btn:hover{transform:translateY(-2px)}
+.wk-btn-dark{background:#0F1222;color:#FFFFFF !important}
+.wk-btn-ghost{background:transparent;color:#0F1222 !important}
+.wk-btn:focus-visible,.wk-fig:focus-visible,.wk-step:focus-visible,.wk-back:focus-visible{outline:3px solid #F5B711;outline-offset:3px}
+.wk-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:800;font-size:15px;color:#0F1222;text-decoration:none}
+.wk-back:hover{text-decoration:underline}
+.wk-fig{position:relative;display:block;width:100%;margin:0;padding:12px 12px 0;background:#FFFFFF;border:0;border-radius:22px;box-shadow:0 1px 2px rgba(15,18,34,.05),0 12px 32px rgba(15,18,34,.08);cursor:zoom-in;font:inherit;color:inherit;text-align:left;box-sizing:border-box;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.wk-fig:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,18,34,.06),0 20px 44px rgba(15,18,34,.12)}
+.wk-fig img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;border:1px solid #EFEFF3;box-sizing:border-box}
+.wk-crop{position:relative;overflow:hidden;border-radius:12px 12px 0 0}
+.wk-crop img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wk-crop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#FFFFFF)}
+.wk-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 6px 14px;font-size:14px;font-weight:700;color:#0F1222}
+.wk-cap span:last-child{font-weight:600;color:#7A5300}
+.wk-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1.5px solid #ECD9A0;font-weight:700;font-size:14px;color:#0F1222}
+.wk-chip strong{font-weight:900}
+.wk-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wk-pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;border:1.5px solid #0F1222;font-weight:800;font-size:14px}
+.wk-pill-gold{background:#F5B711;border-color:#F5B711}
+.wk-arrow{font-weight:900;color:#B08300}
+.wk-stepper{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.wk-step{flex:1 0 118px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:16px;border:0;background:transparent;font:inherit;cursor:pointer;color:#6B6E7C;transition:background .15s}
+.wk-step:hover{background:#FFF3CC}
+.wk-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;border:2px solid #C9CAD3;background:#FFFFFF;color:#6B6E7C;transition:all .2s}
+.wk-step-lbl{font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.wk-step.is-done .wk-dot{background:#0F1222;border-color:#0F1222;color:#F5B711}
+.wk-step.is-on .wk-dot{background:#F5B711;border-color:#F5B711;color:#0F1222;transform:scale(1.12)}
+.wk-step.is-on{color:#0F1222;background:#FFF3CC}
+.wk-stage{animation:wk-fade .3s ease-out}
+.wk-note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#FFF7E0;border:1.5px dashed #E6C565}
+.wk-swatch{display:flex;flex-direction:column;gap:10px}
+.wk-swatch i{display:block;height:84px;border-radius:16px;border:1px solid rgba(15,18,34,.08)}
+.wk-swatch b{font-weight:800;font-size:15px}
+.wk-swatch code{font-family:inherit;font-size:13px;color:#4A4D5C}
+.wk-taste{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:120px;padding:16px;border-radius:18px;color:#0F1222;font-weight:900;font-size:16px}
+.wk-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.75);overflow:hidden}
+.wk-bar i{display:block;height:100%;border-radius:999px;background:#0F1222}
+.wk-fix{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px 0;border-top:1px solid #EFE3BF}
+.wk-fix:first-child{border-top:0}
+.wk-modal{animation:wk-pop .2s ease-out}
+.wk-sun{animation:wk-spin 40s linear infinite}
+@media (prefers-reduced-motion: reduce){.wk-modal,.wk-stage,.wk-sun{animation:none}.wk-fig,.wk-btn,.wk-dot{transition:none}}
+@media (max-width:760px){.wk-sun{display:none}}
+</style>
+
+<style>body{font-family:'Inter',sans-serif}h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em}#app-loading{font:700 34px 'Amatic SC',cursive;color:#3d2a22;text-align:center;padding:30vh 20px;margin:0}</style>
+</head>
+<body>
+<div id="app"><p id="app-loading">Opening the case study…</p></div>
+<template id="tpl">
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #0F1222; background: #FFFFFF; min-height: 100vh">
+
+<!-- top bar -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid #F1E6C4">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between">
+<a class="wk-back" href="index.html#kitchen">← Back to the Creative Kitchen</a>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F5B711"></circle><path d="M7 15h10M8 15c0-3 1.8-6 4-6s4 3 4 6" stroke="#0F1222" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M12 6.5v2" stroke="#0F1222" stroke-width="2" stroke-linecap="round"></path></svg>
+Walker Technology case study</span>
+<span class="case-links"><a href="#wk-s1">Brief</a><a href="#wk-s2">Users</a><a href="#wk-s4">Dashboard</a><a href="#wk-builder">Recipe builder</a><a href="#wk-system">Design system</a><a href="#wk-s10">Outcome</a></span>
+</nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section style="position: relative; padding: 80px 24px 96px; background: #FEF8E8; overflow: hidden">
+<svg aria-hidden="true" class="wk-sun" style="position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; opacity: 0.55" viewBox="0 0 200 200"><g fill="none" stroke="#F5B711" stroke-width="2" stroke-dasharray="4 8"><circle cx="100" cy="100" r="96"></circle><circle cx="100" cy="100" r="72"></circle></g></svg>
+<div class="wk-wrap" style="position: relative">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span class="wk-tag">Freelance · Singapore · Web platform</span>
+<h1 style="margin: 0; font-weight: 900; font-size: clamp(42px, 6.2vw, 74px); line-height: 1.02; letter-spacing: -0.025em">Cook. Create.<br><span style="background: linear-gradient(transparent 58%, #F5B711 58%); padding: 0 4px">Share.</span></h1>
+<p class="wk-lead">A recipe and culinary community platform for Walker Technology, a Singapore food &amp; beverage research company. Home cooks and chefs build recipes step by step, get them reviewed, and share them, and every recipe doubles as clean data for market insights.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span class="wk-chip"><strong>7-step</strong> recipe builder</span>
+<span class="wk-chip"><strong>6</strong> taste parameters</span>
+<span class="wk-chip"><strong>3-step</strong> event flow</span>
+<span class="wk-chip"><strong>20</strong> key screens</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="wk-btn wk-btn-dark" onClick="{{openPromo}}">▶ Watch the promo · 36s</button>
+<button type="button" class="wk-btn wk-btn-ghost" onClick="{{openVideo}}">Full walkthrough · 1 min</button>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<button type="button" class="wk-fig" onClick="{{zoom.landing}}" aria-label="Enlarge: landing page" style="transform: rotate(1.2deg)">
+<div class="wk-crop" style="aspect-ratio: 1280 / 860"><img src="./assets/1270f2192000eb6e367e7c826678ff7b.webp" alt="Walker landing page with the headline Cook. Create. Share! and a bowl of salad"></div>
+<span class="wk-cap"><span>Landing page</span><span>Tap to see full page</span></span>
+</button>
+</div>
+</div>
+
+<div class="wk-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 22px">
+<div><div style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5300">Client</div><div style="margin-top: 6px; font-weight: 800; font-size: 16px">Walker Technology, Singapore</div><div class="wk-p" style="font-size: 14px">F&amp;B research &amp; market survey platform</div></div>
+<div><div style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5300">My role</div><div style="margin-top: 6px; font-weight: 800; font-size: 16px">Sole product designer</div><div class="wk-p" style="font-size: 14px">Flows, wireframes, UI, illustration direction</div></div>
+<div><div style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5300">Timeline</div><div style="margin-top: 6px; font-weight: 800; font-size: 16px">1 week</div><div class="wk-p" style="font-size: 14px">Freelance engagement</div></div>
+<div><div style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5300">Platform</div><div style="margin-top: 6px; font-weight: 800; font-size: 16px">Desktop web app</div><div class="wk-p" style="font-size: 14px">Figma · hand-off to dev</div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 01 BRIEF ============ -->
+<section id="wk-s1" class="wk-sec">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">01</span><h2 class="wk-h2">The brief</h2></div>
+<p class="wk-lead">Walker studies what people cook and eat. Recipes shared as free text are hard to compare: you can't tell what a dish costs, which equipment it needs or how spicy it is. They needed people to <strong style="color: #0F1222">want</strong> to share recipes, and they needed those recipes in a structured form.</p>
+<div class="wk-grid">
+<div class="wk-card" style="background: #FEF8E8; box-shadow: none">
+<div style="font-size: 30px" aria-hidden="true">🥘</div>
+<h3 class="wk-h3" style="margin-top: 10px">Make creating fun</h3>
+<p class="wk-p" style="margin-top: 6px">A long data form has to feel like cooking, not paperwork: friendly illustrations, one topic per step, progress always visible.</p>
+</div>
+<div class="wk-card" style="background: #FEF8E8; box-shadow: none">
+<div style="font-size: 30px" aria-hidden="true">📊</div>
+<h3 class="wk-h3" style="margin-top: 10px">Capture clean data</h3>
+<p class="wk-p" style="margin-top: 6px">Ingredients, quantities, units, cost, equipment and a taste profile, all structured so they can feed reports and trend insights.</p>
+</div>
+<div class="wk-card" style="background: #FEF8E8; box-shadow: none">
+<div style="font-size: 30px" aria-hidden="true">🧑‍🍳</div>
+<h3 class="wk-h3" style="margin-top: 10px">Keep quality high</h3>
+<p class="wk-p" style="margin-top: 6px">Recipes go to a chef for review before they're published, and the community and events give contributors a reason to come back.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 02 USERS + FLOW ============ -->
+<section id="wk-s2" class="wk-sec" style="background: #F2F3F7">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">02</span><h2 class="wk-h2">Who it's for &amp; how it fits together</h2></div>
+<div class="wk-grid">
+<div class="wk-card"><span class="wk-tag" style="background: #FFF3CC">Contributors</span><h3 class="wk-h3" style="margin-top: 14px">Home cooks</h3><p class="wk-p" style="margin-top: 6px">They post, browse and save recipes, join workshops, and build their own dishes from scratch or from an existing recipe.</p></div>
+<div class="wk-card"><span class="wk-tag" style="background: #FFE0E4; color: #8A1F2D">Reviewers</span><h3 class="wk-h3" style="margin-top: 14px">Chefs</h3><p class="wk-p" style="margin-top: 6px">They review submitted recipes before they go live and host classes and masterclasses on the events calendar.</p></div>
+<div class="wk-card"><span class="wk-tag" style="background: #DDF1EA; color: #155A43">Admins</span><h3 class="wk-h3" style="margin-top: 14px">Walker's team</h3><p class="wk-p" style="margin-top: 6px">They manage events and users and read recipe reports for popular ingredients, cooking trends and preferences.</p></div>
+</div>
+<div class="wk-card">
+<h3 class="wk-h3">Core flow</h3>
+<div class="wk-flow" style="margin-top: 16px">
+<span class="wk-pill">Sign up</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Home feed</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Dashboard</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill wk-pill-gold">Create recipe · 7 steps</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Chef review</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Published · insights</span>
+</div>
+<div class="wk-flow" style="margin-top: 14px">
+<span class="wk-p" style="font-weight: 700">Side path:</span>
+<span class="wk-pill">Dashboard</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Manage events</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill wk-pill-gold">New event · 3 steps</span><span class="wk-arrow" aria-hidden="true">→</span>
+<span class="wk-pill">Shows on community home</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 03 FIRST IMPRESSIONS ============ -->
+<section id="wk-s3" class="wk-sec">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">03</span><h2 class="wk-h2">Sign in &amp; sign up</h2></div>
+<p class="wk-lead">The first screens people meet. Both share one layout: a circular photo of people cooking together, framed by a gold arc, next to a short form. Sign-up asks only for the essentials, and Google and Facebook sign-in sit right below for anyone who wants to skip the form.</p>
+<div class="wk-grid-2">
+<button type="button" class="wk-fig" onClick="{{zoom.login}}" aria-label="Enlarge: login screen"><img src="./assets/433d3b418c932027da804177b291ba3e.webp" alt="Login screen with a circular photo of people cooking together"><span class="wk-cap"><span>Log in</span><span>Tap to enlarge</span></span></button>
+<button type="button" class="wk-fig" onClick="{{zoom.signup}}" aria-label="Enlarge: sign-up screen"><img src="./assets/0e63a2fdaa78538ad0eec1265428c4ac.webp" alt="Create an account form with Google and Facebook sign-in"><span class="wk-cap"><span>Create an account</span><span>Tap to enlarge</span></span></button>
+</div>
+</div>
+</section>
+
+<!-- ============ 04 DASHBOARD ============ -->
+<section id="wk-s4" class="wk-sec" style="background: #FEF8E8">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">04</span><h2 class="wk-h2">A dashboard that reads like a recipe</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p class="wk-lead">Instead of a grid of tools, the dashboard is laid out as numbered steps, the same way a recipe is: brainstorm, create, then learn from the insights. Managing events and users sits below as secondary work.</p>
+<div class="wk-note"><span aria-hidden="true" style="font-size: 22px">💡</span><p class="wk-p" style="color: #0F1222"><strong>Two ways in.</strong> "Create from scratch" for new dishes and "Recreate from existing recipe" for versions of a dish someone has already posted. Remixing is faster, and it links related recipes in the data.</p></div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0">
+<button type="button" class="wk-fig" onClick="{{zoom.dashboard}}" aria-label="Enlarge: dashboard"><div class="wk-crop" style="aspect-ratio: 1280 / 1150"><img src="./assets/33abd571d66f27bb3da049e54c9818e3.webp" alt="Dashboard showing three numbered steps: brainstorm, create recipes, recipe report and insights"></div><span class="wk-cap"><span>Dashboard</span><span>Tap to see full page</span></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 05 RECIPE BUILDER ============ -->
+<section id="wk-builder" class="wk-sec">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">05</span><h2 class="wk-h2">The recipe builder</h2></div>
+<p class="wk-lead">The heart of the product. One long form became seven short steps, each with its own illustration so the user always knows where they are. Tap a step to walk through it.</p>
+<div class="wk-card" style="padding: 18px">
+<div class="wk-stepper" role="tablist" aria-label="Recipe builder steps">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+<button type="button" role="tab" class="{{s.cls}}" aria-selected="{{s.sel}}" onClick="{{s.pick}}"><span class="wk-dot">{{s.n}}</span><span class="wk-step-lbl">{{s.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div class="wk-stage" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span class="wk-tag">Step {{cur.n}} of 7</span>
+<h3 class="wk-h2" style="font-size: clamp(26px, 3.2vw, 36px)">{{cur.title}}</h3>
+<p class="wk-p" style="font-size: 17px">{{cur.body}}</p>
+<div class="wk-note"><span aria-hidden="true" style="font-size: 20px">✏️</span><p class="wk-p" style="color: #0F1222"><strong>Design decision.</strong> {{cur.why}}</p></div>
+<div style="display: flex; gap: 10px">
+<button type="button" class="wk-btn wk-btn-ghost" onClick="{{prev}}" aria-label="Previous step">← Back</button>
+<button type="button" class="wk-btn wk-btn-dark" onClick="{{next}}" aria-label="Next step">Next step →</button>
+</div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0">
+<button type="button" class="wk-fig" onClick="{{zoomCur}}" aria-label="Enlarge current step screen"><div class="wk-crop" style="aspect-ratio: 1280 / 1240"><img src="{{cur.src}}" alt="{{cur.alt}}"></div><span class="wk-cap"><span>{{cur.label}}</span><span>Tap to see full page</span></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 06 SENSORY ============ -->
+<section id="wk-s6" class="wk-sec" style="background: #0F1222; color: #FFFFFF">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num" style="background: #F5B711; color: #0F1222">06</span><h2 class="wk-h2" style="color: #FFFFFF">Making taste measurable</h2></div>
+<p class="wk-lead" style="color: #D9DAE2">"How spicy is it?" is hard to answer in a form, so I turned taste into six sliders, each on a colour card with a real ingredient. It's the most playful screen in the builder, and it's also the data Walker cares about most.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px">
+<div class="wk-taste" style="background: #F27389">🍓 Sweetness<div class="wk-bar"><i style="width: 70%"></i></div></div>
+<div class="wk-taste" style="background: #8ED6CF">🧂 Saltiness<div class="wk-bar"><i style="width: 45%"></i></div></div>
+<div class="wk-taste" style="background: #EFD96B">🍋 Sourness<div class="wk-bar"><i style="width: 30%"></i></div></div>
+<div class="wk-taste" style="background: #F46B6B">🌶️ Spiciness<div class="wk-bar"><i style="width: 85%"></i></div></div>
+<div class="wk-taste" style="background: #E2CFAE">🥔 Fattiness<div class="wk-bar"><i style="width: 40%"></i></div></div>
+<div class="wk-taste" style="background: #8BC463">🍅 Savouriness<div class="wk-bar"><i style="width: 60%"></i></div></div>
+</div>
+<p class="wk-p" style="color: #A9ABB8; font-size: 14px">Illustrative values. Each card in the product holds a 0–10 slider.</p>
+</div>
+</section>
+
+<!-- ============ 07 COMMUNITY ============ -->
+<section id="wk-s7" class="wk-sec" style="background: #FEF8E8">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">07</span><h2 class="wk-h2">Community feed &amp; recipe page</h2></div>
+<p class="wk-lead">The feed is where people come back to. It puts a post composer at the top, category shortcuts like Bakery and Seafood, and upcoming events on the side. Each recipe page then shows the structured data from the builder: prep and cook time, serves and ingredients grouped by component.</p>
+<div class="wk-grid-2">
+<button type="button" class="wk-fig" onClick="{{zoom.feed}}" aria-label="Enlarge: home feed"><div class="wk-crop" style="aspect-ratio: 1280 / 1500"><img src="./assets/630d632d72904e96579a070c08feafd0.webp" alt="Home feed with category icons, post composer, a pepperoni muffin post and an events card"></div><span class="wk-cap"><span>Home feed</span><span>Tap to see full page</span></span></button>
+<button type="button" class="wk-fig" onClick="{{zoom.recipe}}" aria-label="Enlarge: recipe page"><div class="wk-crop" style="aspect-ratio: 1280 / 1500"><img src="./assets/8037d2f73d79fbac1404f82fbde393bd.webp" alt="Hainanese Chicken Rice recipe page with photo, timings and ingredient list"></div><span class="wk-cap"><span>Recipe · Hainanese Chicken Rice</span><span>Tap to see full page</span></span></button>
+</div>
+</div>
+</section>
+
+<!-- ============ 08 EVENTS ============ -->
+<section id="wk-s8" class="wk-sec">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">08</span><h2 class="wk-h2">Running food events</h2></div>
+<p class="wk-lead">Admins and chefs plan classes, workshops and food tours. Creating an event happens in a three-step modal over the event list, so they never lose their place, and the last step previews the event exactly as it will appear on the community home page.</p>
+<button type="button" class="wk-fig" onClick="{{zoom.evlist}}" aria-label="Enlarge: manage events list"><div class="wk-crop" style="aspect-ratio: 1280 / 760"><img src="./assets/2a484b6baaaff9c28dbdb4c4e3e9907e.webp" alt="Manage events page listing upcoming and workshop-based events with edit and delete actions"></div><span class="wk-cap"><span>Manage events</span><span>Tap to see full page</span></span></button>
+<div class="wk-grid">
+<button type="button" class="wk-fig" onClick="{{zoom.evdetails}}" aria-label="Enlarge: event step 1, details"><img src="./assets/c4a047b8891fb8ff615e6760363f0698.webp" alt="Event modal step one: title and category"><span class="wk-cap"><span>1 · Details</span><span>Enlarge</span></span></button>
+<button type="button" class="wk-fig" onClick="{{zoom.evdate}}" aria-label="Enlarge: event step 2, date picker"><img src="./assets/616249a5ce39107fe0363b0cde689bb8.webp" alt="Event modal step two with an open calendar"><span class="wk-cap"><span>2 · Date</span><span>Enlarge</span></span></button>
+<button type="button" class="wk-fig" onClick="{{zoom.evlocation}}" aria-label="Enlarge: event step 2, time and location"><img src="./assets/d40fd25be3dde539b2cfa910894558fc.webp" alt="Event modal step two: time, location and banner upload"><span class="wk-cap"><span>2 · Time &amp; place</span><span>Enlarge</span></span></button>
+<button type="button" class="wk-fig" onClick="{{zoom.evpreview}}" aria-label="Enlarge: event step 3, guests and preview"><img src="./assets/510b4f9c60090acbbe335eb8621affa7.webp" alt="Event modal step three: invite members and preview the event card"><span class="wk-cap"><span>3 · Guests &amp; preview</span><span>Enlarge</span></span></button>
+</div>
+<div class="wk-note"><span aria-hidden="true" style="font-size: 20px">🔁</span><p class="wk-p" style="color: #0F1222"><strong>One modal, two jobs.</strong> Editing an event reuses the same modal, prefilled and with a Save button instead of Next, so there is one pattern to learn and one component to build. <button type="button" onClick="{{zoom.evedit}}" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; color: #0F1222">See edit state</button></p></div>
+</div>
+</section>
+
+<!-- ============ 09 DESIGN SYSTEM ============ -->
+<section id="wk-system" class="wk-sec" style="background: #F2F3F7">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">09</span><h2 class="wk-h2">Design system</h2></div>
+<p class="wk-lead">A warm, appetising palette: honey gold for energy, soft cream for calm, and near-black for actions. Everything is rounded, from pill buttons to inputs and cards, so a data-heavy tool still feels friendly.</p>
+<div class="wk-card">
+<h3 class="wk-h3">Colour</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 16px; margin-top: 16px">
+<div class="wk-swatch"><i style="background: #F5B711"></i><b>Honey</b><code>#F5B711 · accent</code></div>
+<div class="wk-swatch"><i style="background: #FCE9B6"></i><b>Butter</b><code>#FCE9B6 · highlight</code></div>
+<div class="wk-swatch"><i style="background: #FEF8E8"></i><b>Cream</b><code>#FEF8E8 · surface</code></div>
+<div class="wk-swatch"><i style="background: #F2F3F7"></i><b>Mist</b><code>#F2F3F7 · panels</code></div>
+<div class="wk-swatch"><i style="background: #0F1222"></i><b>Ink</b><code>#0F1222 · actions</code></div>
+</div>
+</div>
+<div class="wk-grid-2">
+<div class="wk-card">
+<h3 class="wk-h3">Type · Nunito</h3>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 800; font-size: 40px; line-height: 1.1">Create recipe</div>
+<div style="font-weight: 700; font-size: 22px">Add ingredients to your recipe</div>
+<div class="wk-p">Gather fresh, high-quality ingredients for the best flavour and texture.</div>
+<div style="font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6B6E7C">Step label · 12 / caps</div>
+</div>
+</div>
+<div class="wk-card">
+<h3 class="wk-h3">Components</h3>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="wk-btn wk-btn-dark" style="cursor: default">Save &amp; Next</span><span class="wk-btn wk-btn-ghost" style="cursor: default">Back</span></div>
+<div style="display: flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #DADBE3; color: #8A8C99; font-size: 15px">Enter name of a recipe/dish*</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="wk-chip">Pizza dough ✕</span><span class="wk-chip">Dry yeast ✕</span><span class="wk-chip" style="background: #FCE9B6; border-color: #FCE9B6">+ Salt</span></div>
+<div style="display: flex; align-items: center; gap: 0" aria-hidden="true"><span class="wk-dot" style="background: #0F1222; border-color: #0F1222; color: #F5B711">1</span><span style="flex: 1; height: 4px; background: #F5B711"></span><span class="wk-dot" style="background: #F5B711; border-color: #F5B711; color: #0F1222">2</span><span style="flex: 1; height: 4px; background: #DADBE3"></span><span class="wk-dot">3</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 10 OUTCOME ============ -->
+<section id="wk-s10" class="wk-sec">
+<div class="wk-wrap">
+<div class="wk-head"><span class="wk-num">10</span><h2 class="wk-h2">Outcome &amp; what I'd do next</h2></div>
+<div class="wk-grid-2">
+<div class="wk-card" style="background: #FEF8E8; box-shadow: none">
+<h3 class="wk-h3">Outcome</h3>
+<p class="wk-p" style="margin-top: 8px">Home cooks no longer start from a blank page: the 7-step builder walks them from idea to a published recipe, and chefs' reviews tell them what to change. Chefs see every submission in one place instead of across chats and forms. Walker's research team gets every recipe already scored on 6 taste parameters, so market insight comes from the community itself, not a separate survey. Hosts can put up a food event in 3 steps and see who is coming.</p>
+</div>
+<div class="wk-card" style="background: #FEF8E8; box-shadow: none">
+<h3 class="wk-h3">Next iteration</h3>
+<div style="margin-top: 4px">
+<div class="wk-fix"><span aria-hidden="true">📱</span><p class="wk-p"><strong style="color: #0F1222">Mobile first for the builder.</strong> Most people cook with a phone in hand, so steps 2 and 4 need a mobile layout.</p></div>
+<div class="wk-fix"><span aria-hidden="true">💾</span><p class="wk-p"><strong style="color: #0F1222">Autosave drafts.</strong> Seven steps is a lot to lose, so save after each step and let people resume from the dashboard.</p></div>
+<div class="wk-fix"><span aria-hidden="true">📈</span><p class="wk-p"><strong style="color: #0F1222">Show the insights.</strong> Design the Report &amp; Insights screen so contributors see how their recipe compares.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section style="padding: 88px 24px; background: #F5B711">
+<div class="wk-wrap" style="align-items: flex-start; gap: 18px">
+<h2 class="wk-h2">Thanks for reading</h2>
+<p class="wk-p" style="font-size: 18px; color: #0F1222">There's more back in the portfolio: illustrations, brands and little vibe-coded toys. Or tell me about your project.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="wk-btn wk-btn-ghost" href="index.html#kitchen">← Back to the Creative Kitchen</a>
+<a class="wk-btn wk-btn-dark" href="case-hh.html">Next: Health Harbor →</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #0F1222; color: #C9CAD3; padding: 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">
+<span>© 2026 Lishaa Vijay</span>
+<span>Walker Technology · UX case study</span>
+</div>
+</footer>
+
+<!-- video viewer -->
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Walker Technology walkthrough video" style="position: fixed; inset: 0; z-index: 60; background: rgba(15, 18, 34, 0.85); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box" onClick="{{closeVideo}}">
+<div class="wk-modal" style="background: #0F1222; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.4); width: 100%; max-width: 1100px" onClick="{{stop}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; color: #FFFFFF">
+<span style="font-weight: 900; font-size: 16px">{{vid.label}}</span>
+<button type="button" class="wk-btn" style="min-height: 40px; background: #F5B711; border-color: #F5B711; color: #0F1222" onClick="{{closeVideo}}" aria-label="Close video">Close</button>
+</div>
+<video src="{{vid.src}}" poster="{{vid.poster}}" controls="" autoplay="" playsinline="" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000000"></video>
+</div>
+</div>
+</sc-if>
+
+<!-- image viewer -->
+<sc-if value="{{hasZoom}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{zoomed.alt}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(15, 18, 34, 0.8); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box" onClick="{{closeZoom}}">
+<div class="wk-modal" style="background: #FFFFFF; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.3); width: 100%; max-width: 1200px; max-height: 92vh; display: flex; flex-direction: column" onClick="{{stop}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid #F1E6C4">
+<span style="font-weight: 900; font-size: 16px">{{zoomed.label}}</span>
+<button type="button" class="wk-btn wk-btn-dark" style="min-height: 40px" onClick="{{closeZoom}}" aria-label="Close">Close</button>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; background: #F2F3F7; padding: 12px">
+<img src="{{zoomed.src}}" alt="{{zoomed.alt}}" style="display: block; width: 100%; height: auto; border-radius: 12px">
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>!function(n){"function"==typeof define&&define.amd?define(n):n()}(function(){var n,t,e,i,r,o,f,u,c,a,s,h,l,p,y,d,v,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,i){var r,o,f,u={};for(f in e)"key"==f?r=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):i),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,r,o,m)}function A(n,i,r,o,f){var u={type:n,props:i,key:r,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,i=e.__e,r=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[i]:m,r,i==m?E(e):i,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(r,f,o),e.__e=e.__=null,f.__e!=i&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&r.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;r.length;)r.length>t&&r.sort(u),n=r.shift(),t=r.length,F(n)}finally{r.length=T.__r=0}}function j(n,t,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_=i&&i.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,v=B(n,p,l,r,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),d==m&&y!=m&&(d=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&v!==g?c=v:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=d,c}function O(n,t,e,i,r){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(r>s?l--:r<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==i&&(i=E(u)),U(u,u));return i}function V(n,t,e){var i,r;if("function"==typeof n.type){for(i=n.__k,r=0;i&&r<i.length;r++)i[r]&&(i[r].__=n,t=V(i[r],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,i){var r,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(i>(s?1:0))for(r=e-1,o=e+1;r>=0||o<t.length;)if((a=t[f=r>=0?r--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,i,r){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof i&&(n.style.cssText=i=""),i)for(t in i)e&&t in e||N(n.style,t,"");if(e)for(t in e)i&&e[t]==i[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?i?e[s]=i[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(r==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var i=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<i[s])return;return i(t.event?t.event(e):e)}}}function B(n,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&i.__u&&(a=!!(32&i.__u),f=[c=e.__e=i.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&r[h.__c],A=h?$?$.props.value:h.__:r,i.__c?w=(p=e.__c=i.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=r,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),d=p.props,v=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==d&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==i.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=i.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=i.__e,e.__k=i.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(i);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(d,v,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(r=M(M({},r),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(d,v)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,i,r,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=i.__e;e.__k==m&&(e.__k=i.__k||[]),n.then||D(e),t.__e(n,e,i)}}else f==m&&e.__v==i.__v?(e.__k=i.__k,e.__e=i.__e):c=e.__e=K(i.__e,e,i,r,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,i){for(var r=0;r<i.length;r++)Q(i[r],i[++r],i[++r]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,k,x=r.props||b,M=i.props,$=i.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((d=u[h])&&"setAttribute"in d==!!$&&($?d.localName==$:3==d.nodeType)){e=d,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(i,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(d=e.attributes[h]).name]=d.value;for(h in x)d=x[h],"dangerouslySetInnerHTML"==h?p=d:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,d,f);for(h in M)d=M[h],"children"==h?y=d:"dangerouslySetInnerHTML"==h?l=d:"value"==h?v=d:"checked"==h?k=d:a&&"function"!=typeof d||x[h]===d||R(e,h,d,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),i.__k=[];else if(p&&(e.innerHTML=""),j("template"==i.type?e.content:e,C(y)?y:[y],i,r,o,"foreignObject"==$?w:f,u,c,u?u[0]:r.__k&&E(r,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&v==m?e.removeAttribute("value"):v!=g&&(v!==e[h]||"progress"==$&&!v||"option"==$&&v!=x[h])&&R(e,h,v,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,i){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,i)}}function U(n,e,i){var r,o;if(t.unmount&&t.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||Q(r,m,e)),(r=n.__c)!=m){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){t.__e(n,e)}r.base=r.__P=r.__n=m}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],e,i||"function"!=typeof n.type);i||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,i,r){var o,f,u,c;i==document&&(i=document.documentElement),t.__&&t.__(e,i),f=(o="function"==typeof r)?m:r&&r.__k||i.__k,u=[],c=[],B(i,e=(!o&&r||i).__k=$(I,m,[e]),f||b,b,i.namespaceURI,!o&&r?[r]:f?m:i.firstChild?n.call(i.childNodes):m,u,!o&&r?r:f?f.__e:i.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,i){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=m&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=m&&(r.componentDidCatch(n,i||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,i=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,r=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),d=0,v={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:i,Component:P,cloneElement:function(t,e,i){var r,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?r=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):i),A(t.type,c,r||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,i;return this.getChildContext||(e=new Set,(i={})[t.__c]=this,this.getChildContext=function(){return i},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=v:self.preact=v});
+//# sourceMappingURL=preact.min.umd.js.map
+</script>
+<script>/* Tiny runtime for Lishaa's hand-built templates: {{bindings}}, <sc-if>, <sc-for>, rendered with Preact. */
+(function () {
+  var P = window.preact, h = P.h;
+  var ONE = /^\{\{\s*([^}]+?)\s*\}\}$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(s, path) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    var v = s, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, s) { return str.replace(ANY, function (_, p) { var v = get(s, p); return v == null ? '' : String(v); }); }
+  function truthy(v) { return !!v && v !== 'false'; }
+  function hasBind(t) { return t.indexOf('{{') !== -1; }
+  function dynamic(el) {
+    if (el.localName.indexOf('sc-') === 0) return true;
+    for (var i = 0; i < el.attributes.length; i++) if (hasBind(el.attributes[i].value)) return true;
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 && hasBind(c.data)) return true;
+      if (c.nodeType === 1 && dynamic(c)) return true;
+    }
+    return false;
+  }
+  function kidsOf(el) { var out = []; for (var c = el.firstChild; c; c = c.nextSibling) { var f = compile(c); if (f) out.push(f); } return out; }
+  function run(kids, s) { var out = []; for (var i = 0; i < kids.length; i++) out.push(kids[i](s)); return out; }
+  function compile(n) {
+    if (n.nodeType === 3) { var t = n.data; if (!hasBind(t)) return function () { return t; }; return function (s) { return interp(t, s); }; }
+    if (n.nodeType !== 1) return null;
+    var tag = n.localName, kids;
+    if (tag === 'sc-if') {
+      var cond = n.getAttribute('value').replace(ANY, '$1'); kids = kidsOf(n);
+      return function (s) { return truthy(get(s, cond)) ? run(kids, s) : null; };
+    }
+    if (tag === 'sc-for') {
+      var list = n.getAttribute('list').replace(ANY, '$1'), as = n.getAttribute('as'); kids = kidsOf(n);
+      return function (s) {
+        var arr = get(s, list) || [];
+        return arr.map(function (item, i) { var s2 = Object.create(s); s2[as] = item; s2[as + 'Index'] = i; return run(kids, s2); });
+      };
+    }
+    var attrs = [];
+    for (var i = 0; i < n.attributes.length; i++) {
+      var a = n.attributes[i]; if (a.name.indexOf('hint-') === 0) continue;
+      var m = a.value.match(ONE);
+      attrs.push({ k: a.name, v: a.value, raw: m ? m[1] : null, mix: !m && hasBind(a.value) });
+    }
+    function props(s) {
+      var p = {};
+      for (var j = 0; j < attrs.length; j++) {
+        var a = attrs[j], v = a.raw ? get(s, a.raw) : (a.mix ? interp(a.v, s) : a.v);
+        if (v === undefined || v === null) continue;
+        if (a.k.slice(0, 2) === 'on' && typeof v !== 'function') continue;
+        p[a.k] = v;
+      }
+      return p;
+    }
+    if (!dynamic(n)) {
+      var html = n.innerHTML, empty = !n.firstChild;
+      return function (s) { var p = props(s); if (!empty) p.dangerouslySetInnerHTML = { __html: html }; return h(tag, p); };
+    }
+    kids = kidsOf(n);
+    return function (s) { return h(tag, props(s), run(kids, s)); };
+  }
+
+  // Swap any illustration that has not been uploaded yet for a labelled sketch-frame.
+  var PAL = ['#FBEFD0', '#F4C6D4', '#CFE8DA', '#A8D5E2', '#F2D7C9', '#D9CDEB'];
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  window.dcPlaceholder = function (label) {
+    label = (label || 'illustration').split(/[,:.]/)[0];
+    if (label.length > 34) label = label.slice(0, 32) + '…';
+    var hsh = 0; for (var i = 0; i < label.length; i++) hsh = (hsh * 31 + label.charCodeAt(i)) | 0;
+    var bg = PAL[Math.abs(hsh) % PAL.length];
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='" + bg + "'/>" +
+      "<rect x='26' y='26' width='748' height='548' rx='10' fill='none' stroke='#1E1A18' stroke-width='5' stroke-dasharray='18 14'/>" +
+      "<g transform='translate(400 230) rotate(-30)' stroke='#1E1A18' stroke-width='5' stroke-linejoin='round'><rect x='-70' y='-13' width='120' height='26' fill='#F5A623'/><path d='M50 -13 L80 0 L50 13 Z' fill='#FBEFD0'/><rect x='-92' y='-13' width='22' height='26' fill='#F4C6D4'/></g>" +
+      "<text x='400' y='360' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='38' fill='#1E1A18'>screen coming soon</text>" +
+      "<text x='400' y='410' text-anchor='middle' font-family='Inter,sans-serif' font-size='24' font-weight='700' fill='#6B5F57'>" + esc(label) + "</text></svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  };
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && String(t.getAttribute('src') || '').indexOf('data:') !== 0) { t.setAttribute('data-ph', '1'); t.src = window.dcPlaceholder(t.getAttribute('data-label') || t.alt); }
+  }, true);
+
+  window.DCLogic = P.Component;
+  window.dcMount = function (Comp, tplId, mountId, props) {
+    var tpl = document.getElementById(tplId);
+    var kids = kidsOf(tpl.content);
+    Comp.prototype.render = function () { return run(kids, this.renderVals()); };
+    var root = document.getElementById(mountId); root.textContent = ''; P.render(h(Comp, props || {}), root);
+  };
+})();
+</script>
+<script>
+
+var WK_IMAGES = {
+  landing: { src: './assets/be0f668804534bf6c416c3ec581dc873.webp', label: 'Landing page', alt: 'Full landing page' },
+  login: { src: './assets/433d3b418c932027da804177b291ba3e.webp', label: 'Log in', alt: 'Login screen' },
+  signup: { src: './assets/0e63a2fdaa78538ad0eec1265428c4ac.webp', label: 'Create an account', alt: 'Sign-up screen' },
+  dashboard: { src: './assets/33abd571d66f27bb3da049e54c9818e3.webp', label: 'Dashboard', alt: 'Dashboard with steps to create your recipe' },
+  feed: { src: './assets/630d632d72904e96579a070c08feafd0.webp', label: 'Home feed', alt: 'Community home feed' },
+  recipe: { src: './assets/8037d2f73d79fbac1404f82fbde393bd.webp', label: 'Recipe page', alt: 'Hainanese Chicken Rice recipe page' },
+  evlist: { src: './assets/2a484b6baaaff9c28dbdb4c4e3e9907e.webp', label: 'Manage events', alt: 'Manage events list' },
+  evdetails: { src: './assets/c4a047b8891fb8ff615e6760363f0698.webp', label: 'New event · 1 Details', alt: 'Event modal step one' },
+  evdate: { src: './assets/616249a5ce39107fe0363b0cde689bb8.webp', label: 'New event · 2 Date', alt: 'Event modal with calendar' },
+  evlocation: { src: './assets/d40fd25be3dde539b2cfa910894558fc.webp', label: 'New event · 2 Time & place', alt: 'Event modal time and location' },
+  evpreview: { src: './assets/510b4f9c60090acbbe335eb8621affa7.webp', label: 'New event · 3 Guests & preview', alt: 'Event modal guests and preview' },
+  evedit: { src: './assets/74e58d7cdd6a9d41a54641d691661e7b.webp', label: 'Edit event', alt: 'Edit event details modal' }
+};
+var WK_STEPS = [
+  { label: 'Overview', title: 'Overview of your recipe', src: './assets/92734ff35f27e8c670c1cb319da3af24.webp', alt: 'Overview step with recipe name, description, cuisine dropdown and dish type photo cards',
+    body: 'Name, description, cuisine and dish type. Dish types are photo cards (breakfast, lunch, dinner, supper) rather than a dropdown, because they are faster to scan and much nicer to tap.',
+    why: 'Cuisines come from a fixed, searchable list so the data stays clean, and fusion dishes can pick more than one.' },
+  { label: 'Ingredients', title: 'Add ingredients', src: './assets/c8eeb2b41282b546356202c8eeb44736.webp', alt: 'Ingredients step with chips, quantity, metric, type and costing fields',
+    body: 'Ingredients are added as chips with suggestions. Each one then gets a quantity, unit, type, approximate cost and an optional note.',
+    why: 'Splitting quantity and unit into separate fields means Walker can compare and cost recipes, which free text never allows.' },
+  { label: 'Equipment', title: 'Add equipment', src: './assets/7f9f7121e9328f6cd8156940a0e8d455.webp', alt: 'Equipment step with chips for oven and baking pan, count and instructions',
+    body: 'The same chip pattern for tools such as an oven or a baking pan, each with a count and instructions like "preheat to 200°C".',
+    why: 'Reusing the ingredient pattern keeps the learning curve flat, so step 3 feels familiar after step 2.' },
+  { label: 'Steps', title: 'Write the method', src: './assets/a8715a9064acc827202fa3f3e5243197.webp', alt: 'Steps step with numbered instruction cards and an add button',
+    body: 'Numbered step cards, each with a short title and instructions. Cards can be edited, deleted or added with a single plus button.',
+    why: 'Short cards stop people pasting one long paragraph, and every step stays easy to read on the final recipe page.' },
+  { label: 'Sensory profile', title: 'Sensory profile', src: './assets/393d9edc2be88f7893f495399d8a4fb2.webp', alt: 'Sensory profile step with six coloured taste slider cards and prep time fields',
+    body: 'Six taste sliders (sweetness, saltiness, sourness, spiciness, fattiness and savouriness) followed by prep time, cooking time and serves.',
+    why: 'Each taste gets a colour and a real ingredient, so people can rate it at a glance without needing food-science words.' },
+  { label: 'Review', title: 'Review & photo', src: './assets/081747b56611a08c9a34eef48d8eb20c.webp', alt: 'Review step with photo upload, Generate AI Image button and send to chef panel',
+    body: 'Upload a photo or generate one with AI, check the recipe card preview, then send it to a chef for review.',
+    why: 'AI images remove the biggest blocker to finishing: not having a good photo. Chef review protects quality without blocking the contributor.' },
+  { label: 'Complete', title: 'Sent for review', src: './assets/16412199ac8ac32f49730c74ed23e31b.webp', alt: 'Congratulations modal confirming the recipe was sent for review',
+    body: 'A celebratory illustrated modal confirms the recipe is with a chef.',
+    why: 'Finishing seven steps deserves a moment of delight, and the modal also tells people what happens next.' }
+];
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { zoom: null, step: 0, video: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var z = st.zoom;
+    var i = st.step || 0;
+    var zoom = {};
+    Object.keys(WK_IMAGES).forEach(function (k) { zoom[k] = function () { self.setState({ zoom: k }); }; });
+    var cur = WK_STEPS[i];
+    var lookup = function (k) {
+      if (k && k.indexOf('step') === 0) { var s = WK_STEPS[+k.slice(4)]; return s ? { src: s.src, label: 'Step ' + (+k.slice(4) + 1) + ' · ' + s.label, alt: s.alt } : null; }
+      return (k && WK_IMAGES[k]) || null;
+    };
+    var zd = lookup(z);
+    var go = function (id) { return function (e) { if (e && e.preventDefault) e.preventDefault(); var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; };
+    return {
+      zoom: zoom,
+      go: { builder: go('wk-builder'), system: go('wk-system') },
+      steps: WK_STEPS.map(function (s, n) {
+        return { n: n + 1, label: s.label, sel: n === i ? 'true' : 'false',
+          cls: 'wk-step' + (n === i ? ' is-on' : (n < i ? ' is-done' : '')),
+          pick: function () { self.setState({ step: n }); } };
+      }),
+      cur: { n: i + 1, title: cur.title, body: cur.body, why: cur.why, src: cur.src, alt: cur.alt, label: 'Step ' + (i + 1) + ' · ' + cur.label },
+      prev: function () { self.setState({ step: (i + 6) % 7 }); },
+      next: function () { self.setState({ step: (i + 1) % 7 }); },
+      zoomCur: function () { self.setState({ zoom: 'step' + i }); },
+      hasVideo: !!st.video,
+      openVideo: function () { self.setState({ video: 'walk' }); },
+      openPromo: function () { self.setState({ video: 'promo' }); },
+      vid: st.video === 'promo' ? { src: './assets/6cd5eda9f0f4a82012c5117eb0f98e2f.mp4', poster: './assets/1bb43f530194f83e4370736ca03c20ff.webp', label: 'Promo · 36s · sound on' } : { src: './assets/ab9e3b406a3e8ff3c457d45aa898280f.mp4', poster: './assets/422f8820bb525e78136352f8795c1855.webp', label: 'Walkthrough · 1 min' },
+      closeVideo: function () { self.setState({ video: false }); },
+      hasZoom: !!zd,
+      zoomed: zd || { src: '', label: '', alt: '' },
+      closeZoom: function () { self.setState({ zoom: null }); },
+      stop: function (e) { if (e && e.stopPropagation) e.stopPropagation(); }
+    };
+  }
+}
+
+dcMount(Component,'tpl','app');
+</script>
+<style>:root{--nav-on:#B07800}</style><style>
+.nav-on{color:var(--nav-on,#E3402F)!important;box-shadow:inset 0 -2px 0 currentColor}
+header nav a[href^="#"],nav a[href^="#"]{transition:color .2s,box-shadow .2s}
+[id]{scroll-margin-top:84px}
+.case-links{display:inline-flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:14px}
+.case-links a{color:inherit;opacity:.78;text-decoration:none;padding:8px 0;white-space:nowrap}
+.case-links a:hover,.case-links a.nav-on{opacity:1}
+@media (max-width:900px){.case-links{justify-content:flex-start!important;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}.case-links::-webkit-scrollbar{display:none}}
+</style>
+<script>
+(function(){
+ function init(){
+  var links=[].slice.call(document.querySelectorAll('header nav a[href^="#"], nav a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1});
+  if(!links.length){return setTimeout(init,120)}
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  var lock=0;
+  function set(i){var p=links[i]&&links[i].parentNode;if(p&&p.scrollWidth>p.clientWidth+2){p.scrollTo({left:Math.max(0,links[i].offsetLeft-p.offsetLeft-24),behavior:'smooth'})}links.forEach(function(a,j){a.classList.toggle('nav-on',j===i);if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  function onScroll(){
+   if(Date.now()<lock)return;
+   var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.35)cur=i});
+   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&secs[secs.length-1])cur=secs.length-1;
+   set(cur);
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){set(i);lock=Date.now()+900;setTimeout(onScroll,950)})});
+  var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;onScroll()})},{passive:true});
+  onScroll();
+ }
+ init();
+})();
+</script>
+
+</body>
+</html>
