@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lishaa Vijay · Product & UX Designer</title>
+<meta name="description" content="Lishaa Vijay is a multidisciplinary designer in Bengaluru, specialising in product and UX design: dashboards, web platforms and brands.">
+<meta property="og:title" content="Lishaa Vijay · Portfolio">
+<meta property="og:description" content="Product & UX designer in Bengaluru. Dashboards, web platforms, brands and Bengaluru sketches.">
+<meta property="og:image" content="../assets/79fe789ff45df83be8c98b54914b006f.webp">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7F0; --ink:#211C19; --soft:#6F6560; --faint:#A99E95; --line:#EAE1D4; --berry:#C74738;
+  --serif:'Instrument Serif', Georgia, serif; --sans:'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:9}
+.skip:focus{left:12px}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* ---------- layout: sticky name column + scrolling work ---------- */
+.page{display:grid;grid-template-columns:330px 1fr;max-width:1440px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;padding:36px 36px 30px 40px;display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--line)}
+.clock{font-size:12px;color:var(--faint);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.clock i{width:7px;height:7px;border-radius:50%;background:#5E8C3A;box-shadow:0 0 0 0 #5E8C3A66;animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #5E8C3A00}100%{box-shadow:0 0 0 0 #5E8C3A00}}
+.who{margin-top:auto}
+.who .face{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#F3D9DC;margin-bottom:16px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.who .face img{width:100%;height:auto;margin-top:4px}
+.who:hover .face{transform:rotate(-8deg) scale(1.06)}
+.name{font-family:var(--serif);font-size:54px;line-height:.92;margin:0;letter-spacing:-.01em}
+.name em{display:block}
+.tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);margin:8px 0 0;display:flex;align-items:center;gap:10px}
+.tag::after{content:"";width:34px;height:1px;background:var(--faint)}
+.bio{color:var(--soft);font-size:14px;margin:0;max-width:30ch}
+.bio b{color:var(--ink);font-weight:600}
+.side-nav{display:flex;flex-direction:column;gap:2px;margin:6px 0 0;padding:0;list-style:none}
+.side-nav a{text-decoration:none;font-size:14px;color:var(--soft);display:inline-flex;align-items:center;gap:10px;padding:5px 0;transition:color .2s}
+.side-nav a::before{content:"";width:0;height:1px;background:var(--ink);transition:width .3s var(--ease)}
+.side-nav a:hover,.side-nav a.on{color:var(--ink)}
+.side-nav a:hover::before,.side-nav a.on::before{width:18px}
+.contact{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.contact small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.contact a{text-decoration:none;color:var(--soft);display:inline-flex;align-items:center;gap:9px;transition:color .2s}
+.contact a:hover{color:var(--ink)}
+.contact svg{width:14px;height:14px;flex:0 0 auto}
+.copy{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+main{padding:36px clamp(24px,4vw,64px) 0;min-width:0}
+
+/* ---------- intro (Tanuja-style warmth) ---------- */
+.intro{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;min-height:62vh;padding:20px 0 50px}
+.hello{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--soft);margin:0 0 14px}
+.hello mark{background:linear-gradient(transparent 55%,#F6C7CB 55%);color:var(--ink);padding:0 4px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.015em;margin:0;max-width:15ch}
+h1 em{color:var(--berry)}
+.intro p.lede{font-size:16px;color:var(--soft);max-width:52ch;margin:22px 0 28px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;padding:13px 20px;border-radius:999px;transition:transform .2s, background .2s;min-height:46px}
+.cta:hover{background:var(--berry);transform:translateY(-2px)}
+.cta:active{transform:translateY(0) scale(.98)}
+.cta svg{width:16px;height:16px;transition:transform .25s}
+.cta:hover svg{transform:translateY(3px)}
+.doodles{position:relative;width:250px;height:250px}
+.doodles img{position:absolute;filter:drop-shadow(0 8px 10px #7d5a3c33);transition:transform .6s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
+.doodles .d1{width:150px;left:40px;top:30px;animation:float 5s ease-in-out infinite}
+.doodles .d2{width:96px;left:-10px;top:160px;animation:float 6s -2s ease-in-out infinite}
+.doodles .d3{width:90px;right:-6px;top:150px;animation:float 5.5s -1s ease-in-out infinite}
+.doodles img:hover{transform:rotate(-12deg) scale(1.12)}
+@keyframes float{50%{translate:0 -8px}}
+.doodles p{position:absolute;right:-20px;top:0;margin:0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);transform:rotate(6deg)}
+[data-in]{opacity:0;transform:translateY(16px);animation:in .8s var(--ease) forwards}
+[data-in="2"]{animation-delay:.1s}[data-in="3"]{animation-delay:.2s}[data-in="4"]{animation-delay:.3s}[data-in="5"]{animation-delay:.45s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* ---------- section heads ---------- */
+.sh{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin:0 0 26px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0;line-height:1}
+.sh span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+/* ---------- project cards (Urjasi-style) ---------- */
+.work{display:grid;gap:40px;margin-bottom:90px}
+.card{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:6px;padding:14px 16px 16px;transition:transform .4s var(--ease), box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px var(--c)}
+.card .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;opacity:.8;padding-bottom:10px;border-bottom:1px solid #ffffff40}
+.card .head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:12px 0 14px}
+.card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0}
+.card .sub{font-size:13.5px;opacity:.88;margin:6px 0 0;max-width:80ch}
+.card .arr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff55;transition:background .3s, transform .3s}
+.card .arr svg{width:18px;height:18px;transition:transform .3s}
+.card:hover .arr{background:#fff;color:var(--c)}
+.card:hover .arr svg{transform:rotate(-45deg)}
+.panel{position:relative;background:var(--p);border-radius:4px;aspect-ratio:16/9.2;overflow:hidden;display:grid;place-items:center}
+.panel .shot{width:76%;border-radius:8px;box-shadow:0 30px 60px -24px #0006;transition:transform .7s var(--ease)}
+.card:hover .panel .shot{transform:translateY(-8px) scale(1.02)}
+.bubble{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 30px -14px #0005;font-size:12px;line-height:1.3;text-align:center;max-width:150px;transition:transform .6s var(--ease)}
+.bubble b{display:block;font-size:20px;letter-spacing:-.02em;color:var(--c2,var(--berry));font-weight:700}
+.bubble::after{content:"";position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg);bottom:-5px;left:24px;border-radius:2px}
+.bubble.b1{left:5%;top:16%;animation:float 6s ease-in-out infinite}
+.bubble.b2{right:5%;top:40%;animation:float 6s -2s ease-in-out infinite}
+.bubble.b3{left:8%;bottom:12%;animation:float 6s -4s ease-in-out infinite}
+.card:hover .bubble.b1{transform:translate(-6px,-6px)}
+.card:hover .bubble.b2{transform:translate(6px,-4px)}
+.card:hover .bubble.b3{transform:translate(-4px,6px)}
+
+/* ---------- side projects ---------- */
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:90px}
+.mini a{text-decoration:none;display:block}
+.mini .im{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#eee}
+.mini .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.mini a:hover .im img{transform:scale(1.04)}
+.mini .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:12px 0 4px}
+.mini h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0;line-height:1.1}
+.mini h3 span{display:inline-block;transition:transform .3s}
+.mini a:hover h3 span{transform:translate(3px,-3px)}
+.mini p{margin:4px 0 0;color:var(--soft);font-size:14px}
+
+/* ---------- illustration diary ---------- */
+.diary{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:90px}
+.diary .frame{position:relative;aspect-ratio:1;max-width:460px;width:100%}
+.diary .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;transition:opacity .6s, transform .8s var(--ease);opacity:0;transform:scale(.97) rotate(-1deg)}
+.diary .frame img.on{opacity:1;transform:none}
+.diary h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0 0 14px}
+.diary .cap{font-family:var(--serif);font-style:italic;font-size:22px;margin:0 0 6px;min-height:1.3em}
+.diary p{color:var(--soft);margin:0 0 22px;max-width:40ch}
+.dbtns{display:flex;gap:10px;align-items:center}
+.dbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .2s, border-color .2s;min-height:44px}
+.dbtn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.count{font-size:12px;color:var(--faint);letter-spacing:.08em}
+
+/* ---------- about + stops ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-bottom:90px}
+.about p{margin:0 0 14px;color:var(--soft);font-size:16px}
+.about p b{color:var(--ink);font-weight:600}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.stops li:hover{padding-left:8px}
+.stops b{font-weight:600;font-size:15px}
+.stops small{display:block;color:var(--soft);font-size:13px}
+.stops time{font-size:13px;color:var(--faint);white-space:nowrap}
+
+/* ---------- closing ---------- */
+.close{padding:40px 0 30px;border-top:1px solid var(--line)}
+.close h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,104px);line-height:.95;letter-spacing:-.02em;margin:0 0 28px}
+.close h2 em{color:var(--berry)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;transition:transform .2s;min-height:44px}
+.pill:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.pill svg{width:16px;height:16px}
+.pill.a{background:#F6C7CB}.pill.b{background:#F7DE8E}.pill.c{background:#CFE5B4}.pill.d{background:#CDE3EA}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);padding:40px 0 34px;margin-top:40px;border-top:1px solid var(--line)}
+.foot a{color:var(--soft)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.rv.seen{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .page{grid-template-columns:1fr}
+  aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px 22px;gap:14px}
+  .who{margin-top:4px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center}
+  .who .face{grid-row:span 2;margin:0}
+  .name{font-size:40px}
+  .side-nav{flex-direction:row;gap:16px;flex-wrap:wrap}
+  .contact{margin-top:0;flex-direction:row;flex-wrap:wrap;gap:8px 16px}
+  .contact small,.copy{display:none}
+  main{padding:24px 20px 0}
+  .intro{grid-template-columns:1fr;min-height:0;padding:20px 0 40px}
+  .doodles{display:none}
+}
+@media (max-width:640px){
+  .card .head{grid-template-columns:1fr}
+  .card .arr{display:none}
+  .panel{aspect-ratio:4/3.4}
+  .panel .shot{width:88%}
+  .bubble{font-size:11px;padding:7px 10px;max-width:120px}
+  .bubble b{font-size:16px}
+  .bubble.b3{display:none}
+  .mini{grid-template-columns:1fr}
+  .diary,.about{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<div class="page">
+  <aside>
+    <div class="clock"><i aria-hidden="true"></i><span id="clock">Bengaluru</span></div>
+    <div class="who">
+      <div class="face"><img src="../lishaa-sticker.webp" alt="Lishaa Vijay" width="632" height="948"></div>
+      <h2 class="name"><em>Lishaa</em>Vijay</h2>
+      <p class="tag">Portfolio</p>
+    </div>
+    <p class="bio">Multidisciplinary Designer, specialising in <b>Product &amp; UX Design</b>. 2.5 years designing dashboards, web platforms and brands. Open to full-time roles and freelance.</p>
+    <nav aria-label="Sections"><ul class="side-nav">
+      <li><a href="#work">Selected work</a></li>
+      <li><a href="#side">Side projects</a></li>
+      <li><a href="#drawings">Drawings</a></li>
+      <li><a href="#about">About</a></li>
+    </ul></nav>
+    <div class="contact">
+      <small>Contact</small>
+      <a href="mailto:lishaa15vijay@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>lishaa15vijay@gmail.com</a>
+      <a href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Résumé (PDF)</a>
+      <a href="https://www.linkedin.com/in/lishaa-vijay-b1385b18a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 10v6M8 7v.5M12 16v-6M12 12.5c0-1.5 1-2.5 2.2-2.5S16 11 16 12.5V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>LinkedIn</a>
+    </div>
+    <div class="copy">Lishaa Vijay © 2026</div>
+  </aside>
+
+  <main>
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="hello" data-in>Hi, I'm Lishaa, a <mark>product designer</mark> who sketches</p>
+        <h1 id="h1" data-in="2">I turn messy data into products people <em>actually understand.</em></h1>
+        <p class="lede" data-in="3">I've designed analytics dashboards for a global tech brand and a global biopharma, web platforms for freelance clients in India and Singapore, and a whole brand for a shop open since 1982.</p>
+        <a class="cta" href="#work" data-in="4">See my work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="doodles" data-in="5" aria-hidden="true">
+        <p>drawn by me</p>
+        <img class="d1" src="../art/sketchbook/st-s7.webp" alt="">
+        <img class="d2" src="../art/sketchbook/st-s2.webp" alt="">
+        <img class="d3" src="../art/sketchbook/st-s6.webp" alt="">
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="w-h">
+      <div class="sh"><h2 id="w-h">Selected work</h2><span>05 projects</span></div>
+      <div class="work">
+
+        <a class="card rv" href="../case-cmd.html" style="--c:#2F5BD3;--p:linear-gradient(160deg,#DCE6FB,#F3F6FD)">
+          <div class="top"><span>Dashboard · Power BI</span><span>Global tech brand · NDA</span></div>
+          <div class="head"><div><h3>Campaign Measurement</h3><p class="sub">Replaced six scattered partner reports with one question-led dashboard, cutting weekly review prep by about 60%.</p></div><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="panel"><img class="shot" src="../assets/79fe789ff45df83be8c98b54914b006f.webp" alt="Executive summary page of the campaign measurement dashboard" loading="lazy" width="1600" height="789">
+            <span class="bubble b1"><b>6 → 1</b>partner reports</span><span class="bubble b2"><b>Same day</b>to spot a budget cap-out</span><span class="bubble b3"><b>40+</b>people every week</span></div>
+        </a>
+
+        <a class="card rv" href="../case-psp.html" style="--c:#C8435F;--p:linear-gradient(160deg,#FBE1E6,#FDF3F5);--c2:#C8435F">
+          <div class="top"><span>Dashboard · Journey analytics</span><span>Global biopharma · NDA</span></div>
+          <div class="head"><div><h3>Patient Engagement</h3><p class="sub">Folded five reports into one patient journey, giving field teams two weeks' earlier warning on over-capacity territories.</p></div><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="panel"><img class="shot" src="../assets/1d35bf75febacb7d08bc7018490c2b7b.webp" alt="Patient journey overview from referral to retention" loading="lazy" width="1600" height="750">
+            <span class="bubble b1"><b>5 → 1</b>reports</span><span class="bubble b2"><b>~50%</b>less review time</span><span class="bubble b3"><b>1 week</b>to high fidelity</span></div>
+        </a>
+
+        <a class="card rv" href="../case-vtc.html" style="--c:#0A5C45;--p:linear-gradient(160deg,#D4EADF,#F1F8F4);--c2:#0A5C45">
+          <div class="top"><span>Brand identity · Web · Print</span><span>Vijay Trading Corporation</span></div>
+          <div class="head"><div><h3>A Brand Since 1982</h3><p class="sub">Gave a 44-year-old electrical insulation shop its first brand, carried through stationery, a website, a 48-page catalogue and a brand film.</p></div><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="panel"><img class="shot" src="../vtc/hero.webp" alt="VTC letterhead, visiting cards, mobile website and printed catalogue" loading="lazy" width="2520" height="1400">
+            <span class="bubble b1"><b>55</b>products photographed</span><span class="bubble b2"><b>48 pages</b>catalogue</span><span class="bubble b3"><b>33 sec</b>brand film</span></div>
+        </a>
+
+        <a class="card rv" href="../case-walker.html" style="--c:#C98317;--p:linear-gradient(160deg,#FBEBC9,#FEF8EC);--c2:#B5730F">
+          <div class="top"><span>Web platform · Freelance</span><span>Walker Technology, Singapore</span></div>
+          <div class="head"><div><h3>Cook. Create. Share.</h3><p class="sub">Designed a recipe community where every recipe doubles as clean market data: 20 key screens and a design system in one week.</p></div><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="panel"><img class="shot" src="../assets/1270f2192000eb6e367e7c826678ff7b.webp" alt="Walker landing page with the headline Cook. Create. Share!" loading="lazy" width="1280" height="860" style="width:66%">
+            <span class="bubble b1"><b>7 steps</b>recipe builder</span><span class="bubble b2"><b>6</b>taste parameters</span><span class="bubble b3"><b>20</b>key screens</span></div>
+        </a>
+
+        <a class="card rv" href="../case-hh.html" style="--c:#4E7F55;--p:linear-gradient(160deg,#DCEBD6,#F3F8F1);--c2:#4E7F55">
+          <div class="top"><span>Mobile app · B.Des thesis</span><span>Health Harbor</span></div>
+          <div class="head"><div><h3>Health Harbor</h3><p class="sub">A personal health record app for people living with chronic conditions, shaped by 35 survey answers, 10 interviews and 5 usability tests.</p></div><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="panel"><img class="shot" src="../assets/968525939f37954d1dd0f3d9859f98a0.webp" alt="Health Harbor app screens: vitals, secret locker and find doctors" loading="lazy" width="1200" height="671">
+            <span class="bubble b1"><b>80%</b>still kept records on paper</span><span class="bubble b2"><b>10</b>patient interviews</span><span class="bubble b3"><b>2</b>hospital visits</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="side" aria-labelledby="s-h">
+      <div class="sh"><h2 id="s-h">Beyond product design</h2><span>Side projects</span></div>
+      <div class="mini">
+        <a class="rv" href="../social/"><div class="im"><img src="../social/media/vasuki-poster.jpg" alt="Eye clinic reel cover" loading="lazy"></div><div class="meta"><span>Social media</span><span>Reels · Posts</span></div><h3>Eye clinic reels &amp; launch posts <span>↗</span></h3><p>Reels, posts and carousels in a brand's own colours.</p></a>
+        <a class="rv" href="https://lishaavijay2001-glitch.github.io/fortune-cookie-table./" target="_blank" rel="noopener"><div class="im"><img src="../fortune/thumb.webp" alt="A cracked fortune cookie on a red gingham table" loading="lazy"></div><div class="meta"><span>Built with AI code tools</span><span>Web</span></div><h3>The Fortune Cookie Table <span>↗</span></h3><p>A mood-based fortune website, launched with my own posts.</p></a>
+        <a class="rv" href="../wob/" target="_blank" rel="noopener"><div class="im"><img src="../wob/thumb.webp" alt="A bus window looking out at Central Tiffin Room" loading="lazy"></div><div class="meta"><span>Built with AI code tools</span><span>Interactive</span></div><h3>The Windows of Bengaluru <span>↗</span></h3><p>Ride past six old eateries, steering with your hand on the webcam.</p></a>
+        <a class="rv" href="https://www.behance.net/gallery/160740839/Packaging-Design" target="_blank" rel="noopener"><div class="im"><img src="../art/boba/01.webp" alt="Boba Chai can on a pink background" loading="lazy"></div><div class="meta"><span>Packaging</span><span>Behance</span></div><h3>Boba Chai <span>↗</span></h3><p>Can packaging for a bubble tea brand: "Burst the Bubble".</p></a>
+      </div>
+    </section>
+
+    <section id="drawings" aria-labelledby="d-h">
+      <div class="sh"><h2 id="d-h">Life and all</h2><span>Drawings</span></div>
+      <div class="diary rv">
+        <div class="frame" id="frame"></div>
+        <div>
+          <h3>Some streets stay with you. <em class="serif">I draw them.</em></h3>
+          <p class="cap" id="cap"></p>
+          <p>Bengaluru's bhel puri carts, old bakeries and aunties with sweets, drawn in my sketchbook between projects.</p>
+          <div class="dbtns"><button class="dbtn" id="prev" type="button" aria-label="Previous drawing">←</button><button class="dbtn" id="next" type="button">Next drawing →</button><span class="count" id="count"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="a-h">
+      <div class="sh"><h2 id="a-h">A little about me</h2><span>Stops so far</span></div>
+      <div class="about rv">
+        <div>
+          <p>I like the projects where the data is messy and the people using it are busy. I start by finding the questions they actually ask, then design the screens around those.</p>
+          <p>I also build working prototypes with AI code tools, so ideas get tested sooner.</p>
+          <p><b>Away from the screen</b> I sketch, dance, and hunt down cafés that make a good matcha.</p>
+        </div>
+        <ol class="stops">
+          <li><div><b>Freelance Product &amp; Brand Designer</b><small>Clients in India and Singapore</small></div><time>Oct 2023 – now</time></li>
+          <li><div><b>Associate Product Designer, MathCo</b><small>Enterprise analytics &amp; AI products</small></div><time>Jul 2024 – Dec 2026</time></li>
+          <li><div><b>Design internships</b><small>Pepper Square, Cisco ThingQbator, Royal Brothers, Tacit Game Studio</small></div><time>2020 – 2024</time></li>
+          <li><div><b>B.Des, Interaction Design</b><small>PES University, Bengaluru</small></div><time>2020 – 2024</time></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="c-h">
+      <h2 id="c-h" class="rv">Let's make something <em>that makes sense.</em></h2>
+      <div class="pills rv">
+        <a class="pill a" href="mailto:lishaa15vijay@gmail.com?subject=Hello%20Lishaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email</a>
+        <a class="pill b" href="https://www.linkedin.com/in/lishaa-vijay-b1385b18a" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill c" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="pill d" href="https://www.behance.net/gallery/160740839/Packaging-Design" target="_blank" rel="noopener">Behance</a>
+      </div>
+      <div class="foot"><span>Designed and illustrated by me.</span><a href="../">Visit Lishaa's Little World →</a></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* live Bengaluru clock, like a little status line */
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',hour:'numeric',minute:'2-digit'})+' · Bengaluru'}
+tick();setInterval(tick,30000);
+
+/* drawings, one at a time */
+const ART=[['bhelpuri','The bhel puri uncle'],['veena','Outside Veena Stores'],['laddoo',"Kokila's laddoo stall"],['ajji','Ajji, feeding time'],['bakery','Iyengar Bakery'],['sweet','Aunty with sweets'],['basket','The vegetable basket'],['pillows','The pillow seller'],['market','Market day'],['bowl','A bowl on his head'],['rb','Royal Brothers store']];
+const frame=$('#frame');let i=0;
+frame.innerHTML=ART.map(([f,t],k)=>`<img src="../art/sketchbook/${f}-l.webp" alt="${t}, drawn by Lishaa" loading="${k?'lazy':'eager'}"${k?'':' class="on"'}>`).join('');
+const imgs=[...frame.children];
+function show(n){imgs[i].classList.remove('on');i=(n+ART.length)%ART.length;imgs[i].classList.add('on');$('#cap').textContent=ART[i][1];$('#count').textContent=String(i+1).padStart(2,'0')+' / '+ART.length}
+show(0);
+$('#next').onclick=()=>show(i+1);$('#prev').onclick=()=>show(i-1);
+
+/* gentle reveal + active section in the sidebar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.side-nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['work','side','drawings','about'].forEach(id=>so.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
