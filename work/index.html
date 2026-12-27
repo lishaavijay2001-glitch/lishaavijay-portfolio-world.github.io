@@ -7,7 +7,9 @@
 <meta name="description" content="Lishaa Vijay is a multidisciplinary designer in Bengaluru, specialising in product and UX design: dashboards, web platforms and brands.">
 <meta property="og:title" content="Lishaa Vijay · Portfolio">
 <meta property="og:description" content="Product & UX designer in Bengaluru. Dashboards, web platforms, brands and Bengaluru sketches.">
-<meta property="og:image" content="../assets/79fe789ff45df83be8c98b54914b006f.webp">
+<meta property="og:image" content="https://lishaavijay2001-glitch.github.io/lishaavijay-portfolio-world.github.io/assets/79fe789ff45df83be8c98b54914b006f.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lishaavijay2001-glitch.github.io/lishaavijay-portfolio-world.github.io/work/">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +39,7 @@ aside{position:sticky;top:0;height:100vh;padding:36px 36px 30px 40px;display:fle
 .who{margin-top:auto}
 .who .face{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#F3D9DC;margin-bottom:16px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .who .face img{width:100%;height:auto;margin-top:4px}
-.who:hover .face{transform:rotate(-8deg) scale(1.06)}
+.who:hover .face{transform:scale(1.06)}
 .name{font-family:var(--serif);font-size:54px;line-height:.92;margin:0;letter-spacing:-.01em}
 .name em{display:block}
 .tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);margin:8px 0 0;display:flex;align-items:center;gap:10px}
@@ -75,7 +77,7 @@ h1 em{color:var(--berry)}
 .doodles .d1{width:150px;left:40px;top:30px;animation:float 5s ease-in-out infinite}
 .doodles .d2{width:96px;left:-10px;top:160px;animation:float 6s -2s ease-in-out infinite}
 .doodles .d3{width:90px;right:-6px;top:150px;animation:float 5.5s -1s ease-in-out infinite}
-.doodles img:hover{transform:rotate(-12deg) scale(1.12)}
+.doodles img:hover{transform:translateY(-6px) scale(1.08)}
 @keyframes float{50%{translate:0 -8px}}
 .doodles p{position:absolute;right:-20px;top:0;margin:0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);transform:rotate(6deg)}
 [data-in]{opacity:0;transform:translateY(16px);animation:in .8s var(--ease) forwards}
@@ -90,7 +92,7 @@ h1 em{color:var(--berry)}
 /* ---------- project cards (Urjasi-style) ---------- */
 .work{display:grid;gap:40px;margin-bottom:90px}
 .card{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:6px;padding:14px 16px 16px;transition:transform .4s var(--ease), box-shadow .4s}
-.card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px var(--c)}
+.card:hover{transform:translateY(-2px);box-shadow:0 30px 50px -30px var(--c)}
 .card .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;opacity:.8;padding-bottom:10px;border-bottom:1px solid #ffffff40}
 .card .head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:12px 0 14px}
 .card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0}
@@ -101,7 +103,7 @@ h1 em{color:var(--berry)}
 .card:hover .arr svg{transform:rotate(-45deg)}
 .panel{position:relative;background:var(--p);border-radius:4px;aspect-ratio:16/9.2;overflow:hidden;display:grid;place-items:center}
 .panel .shot{width:76%;border-radius:8px;box-shadow:0 30px 60px -24px #0006;transition:transform .7s var(--ease)}
-.card:hover .panel .shot{transform:translateY(-8px) scale(1.02)}
+.card:hover .panel .shot{transform:translateY(-6px) scale(1.02)}
 .bubble{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 30px -14px #0005;font-size:12px;line-height:1.3;text-align:center;max-width:150px;transition:transform .6s var(--ease)}
 .bubble b{display:block;font-size:20px;letter-spacing:-.02em;color:var(--c2,var(--berry));font-weight:700}
 .bubble::after{content:"";position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg);bottom:-5px;left:24px;border-radius:2px}
@@ -127,7 +129,7 @@ h1 em{color:var(--berry)}
 /* ---------- illustration diary ---------- */
 .diary{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:90px}
 .diary .frame{position:relative;aspect-ratio:1;max-width:460px;width:100%}
-.diary .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;transition:opacity .6s, transform .8s var(--ease);opacity:0;transform:scale(.97) rotate(-1deg)}
+.diary .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;transition:opacity .6s, transform .8s var(--ease);opacity:0;transform:scale(.97)}
 .diary .frame img.on{opacity:1;transform:none}
 .diary h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0 0 14px}
 .diary .cap{font-family:var(--serif);font-style:italic;font-size:22px;margin:0 0 6px;min-height:1.3em}
@@ -154,7 +156,8 @@ h1 em{color:var(--berry)}
 .close h2 em{color:var(--berry)}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;transition:transform .2s;min-height:44px}
-.pill:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.pill:hover{transform:translateY(-2px)}
+.pill:active,.dbtn:active{transform:translateY(0) scale(.97)}
 .pill svg{width:16px;height:16px}
 .pill.a{background:#F6C7CB}.pill.b{background:#F7DE8E}.pill.c{background:#CFE5B4}.pill.d{background:#CDE3EA}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);padding:40px 0 34px;margin-top:40px;border-top:1px solid var(--line)}
@@ -163,9 +166,13 @@ h1 em{color:var(--berry)}
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
 .rv.seen{opacity:1;transform:none}
+/* closing line: words light up one by one as it comes into view */
+.words .w{display:inline-block;opacity:.14;transform:translateY(.12em);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i)*90ms)}
+.words.seen .w{opacity:1;transform:none}
 
 @media (max-width:980px){
-  .page{grid-template-columns:1fr}
+  .page{grid-template-columns:minmax(0,1fr)}
+  aside,main{min-width:0}
   aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px 22px;gap:14px}
   .who{margin-top:4px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center}
   .who .face{grid-row:span 2;margin:0}
@@ -173,6 +180,7 @@ h1 em{color:var(--berry)}
   .side-nav{flex-direction:row;gap:16px;flex-wrap:wrap}
   .contact{margin-top:0;flex-direction:row;flex-wrap:wrap;gap:8px 16px}
   .contact small,.copy{display:none}
+  .side-nav a,.contact a{min-height:44px}
   main{padding:24px 20px 0}
   .intro{grid-template-columns:1fr;min-height:0;padding:20px 0 40px}
   .doodles{display:none}
@@ -187,8 +195,13 @@ h1 em{color:var(--berry)}
   .bubble.b3{display:none}
   .mini{grid-template-columns:1fr}
   .diary,.about{grid-template-columns:1fr}
+  .side-nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+  .side-nav a{white-space:nowrap}
+  .side-nav a::before{display:none}
+  .side-nav a.on{font-weight:600}
+  .contact{gap:0 16px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.rv,.words .w{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -315,7 +328,7 @@ h1 em{color:var(--berry)}
     </section>
 
     <section class="close" aria-labelledby="c-h">
-      <h2 id="c-h" class="rv">Let's make something <em>that makes sense.</em></h2>
+      <h2 id="c-h" class="words">Let's make something <em>that makes sense.</em></h2>
       <div class="pills rv">
         <a class="pill a" href="mailto:lishaa15vijay@gmail.com?subject=Hello%20Lishaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email</a>
         <a class="pill b" href="https://www.linkedin.com/in/lishaa-vijay-b1385b18a" target="_blank" rel="noopener">LinkedIn</a>
@@ -348,6 +361,13 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('.side-nav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 ['work','side','drawings','about'].forEach(id=>so.observe(document.getElementById(id)));
+</script>
+<script>
+(function(){var h=document.getElementById('c-h');var i=0;
+function wrap(n){[].slice.call(n.childNodes).forEach(function(c){
+ if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',i++);sp.textContent=t;f.appendChild(sp)});n.replaceChild(f,c)}
+ else if(c.nodeType===1)wrap(c)})}
+wrap(h);var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){h.classList.add('seen');o.disconnect()}},{threshold:.6});o.observe(h)})();
 </script>
 </body>
 </html>
