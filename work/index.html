@@ -10,14 +10,14 @@
 <meta property="og:image" content="https://lishaavijay2001-glitch.github.io/lishaavijay-portfolio-world.github.io/assets/79fe789ff45df83be8c98b54914b006f.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lishaavijay2001-glitch.github.io/lishaavijay-portfolio-world.github.io/work/">
-<meta name="theme-color" content="#FBF7F0">
+<meta name="theme-color" content="#F6EEDF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBF7F0; --ink:#211C19; --soft:#6F6560; --faint:#A99E95; --line:#EAE1D4; --berry:#C74738;
-  --serif:'Instrument Serif', Georgia, serif; --sans:'Plus Jakarta Sans', system-ui, sans-serif;
+  --bg:#F6EEDF; --ink:#2A2420; --soft:#6B5F55; --faint:#A0907F; --line:#E4D5BC; --berry:#C74738;
+  --serif:'Plus Jakarta Sans', system-ui, sans-serif; --hand:'Amatic SC', cursive; --sans:'Plus Jakarta Sans', system-ui, sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:9}
 .skip:focus{left:12px}
-.serif{font-family:var(--serif);font-weight:400}
+.serif{font-family:var(--serif)}
 
 /* ---------- layout: sticky name column + scrolling work ---------- */
 .page{display:grid;grid-template-columns:330px 1fr;max-width:1440px;margin:0 auto}
@@ -40,9 +40,9 @@ aside{position:sticky;top:0;height:100vh;padding:36px 36px 30px 40px;display:fle
 .who .face{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#F3D9DC;margin-bottom:16px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .who .face img{width:100%;height:auto;margin-top:4px}
 .who:hover .face{transform:scale(1.06)}
-.name{font-family:var(--serif);font-size:54px;line-height:.92;margin:0;letter-spacing:-.01em}
+.name{font-family:var(--serif);font-weight:800;font-size:44px;line-height:.95;margin:0;letter-spacing:-.04em}
 .name em{display:block}
-.tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);margin:8px 0 0;display:flex;align-items:center;gap:10px}
+.tag{font-family:var(--hand);font-weight:700;font-size:24px;letter-spacing:.02em;color:var(--soft);margin:8px 0 0;display:flex;align-items:center;gap:10px}
 .tag::after{content:"";width:34px;height:1px;background:var(--faint)}
 .bio{color:var(--soft);font-size:14px;margin:0;max-width:30ch}
 .bio b{color:var(--ink);font-weight:600}
@@ -62,9 +62,9 @@ main{padding:36px clamp(24px,4vw,64px) 0;min-width:0}
 
 /* ---------- intro (Tanuja-style warmth) ---------- */
 .intro{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;min-height:62vh;padding:20px 0 50px}
-.hello{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--soft);margin:0 0 14px}
+.hello{font-family:var(--hand);font-weight:700;font-size:34px;line-height:1.1;letter-spacing:.02em;color:var(--berry);margin:0 0 14px}
 .hello mark{background:linear-gradient(transparent 55%,#F6C7CB 55%);color:var(--ink);padding:0 4px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.015em;margin:0;max-width:15ch}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(38px,4.6vw,66px);line-height:1.02;letter-spacing:-.045em;margin:0;max-width:15ch}
 h1 em{color:var(--berry)}
 .intro p.lede{font-size:16px;color:var(--soft);max-width:52ch;margin:22px 0 28px}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;padding:13px 20px;border-radius:999px;transition:transform .2s, background .2s;min-height:46px}
@@ -79,14 +79,14 @@ h1 em{color:var(--berry)}
 .doodles .d3{width:90px;right:-6px;top:150px;animation:float 5.5s -1s ease-in-out infinite}
 .doodles img:hover{transform:translateY(-6px) scale(1.08)}
 @keyframes float{50%{translate:0 -8px}}
-.doodles p{position:absolute;right:-20px;top:0;margin:0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);transform:rotate(6deg)}
+.doodles p{position:absolute;right:-20px;top:0;margin:0;font-family:var(--hand);font-weight:700;font-size:24px;color:var(--soft);transform:rotate(6deg)}
 [data-in]{opacity:0;transform:translateY(16px);animation:in .8s var(--ease) forwards}
 [data-in="2"]{animation-delay:.1s}[data-in="3"]{animation-delay:.2s}[data-in="4"]{animation-delay:.3s}[data-in="5"]{animation-delay:.45s}
 @keyframes in{to{opacity:1;transform:none}}
 
 /* ---------- section heads ---------- */
 .sh{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin:0 0 26px}
-.sh h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0;line-height:1}
+.sh h2{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:-.035em;margin:0;line-height:1}
 .sh span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- project cards (Urjasi-style) ---------- */
@@ -95,7 +95,7 @@ h1 em{color:var(--berry)}
 .card:hover{transform:translateY(-2px);box-shadow:0 30px 50px -30px var(--c)}
 .card .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;opacity:.8;padding-bottom:10px;border-bottom:1px solid #ffffff40}
 .card .head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:12px 0 14px}
-.card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0}
+.card h3{font-family:var(--serif);font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-.035em;margin:0}
 .card .sub{font-size:13.5px;opacity:.88;margin:6px 0 0;max-width:80ch}
 .card .arr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff55;transition:background .3s, transform .3s}
 .card .arr svg{width:18px;height:18px;transition:transform .3s}
@@ -121,7 +121,7 @@ h1 em{color:var(--berry)}
 .mini .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .mini a:hover .im img{transform:scale(1.04)}
 .mini .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:12px 0 4px}
-.mini h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0;line-height:1.1}
+.mini h3{font-family:var(--serif);font-weight:800;font-size:20px;letter-spacing:-.025em;margin:0;line-height:1.1}
 .mini h3 span{display:inline-block;transition:transform .3s}
 .mini a:hover h3 span{transform:translate(3px,-3px)}
 .mini p{margin:4px 0 0;color:var(--soft);font-size:14px}
@@ -131,8 +131,8 @@ h1 em{color:var(--berry)}
 .diary .frame{position:relative;aspect-ratio:1;max-width:460px;width:100%}
 .diary .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;transition:opacity .6s, transform .8s var(--ease);opacity:0;transform:scale(.97)}
 .diary .frame img.on{opacity:1;transform:none}
-.diary h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0 0 14px}
-.diary .cap{font-family:var(--serif);font-style:italic;font-size:22px;margin:0 0 6px;min-height:1.3em}
+.diary h3{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1.02;margin:0 0 14px}
+.diary .cap{font-family:var(--hand);font-weight:700;font-size:32px;color:var(--berry);margin:0 0 6px;min-height:1.3em}
 .diary p{color:var(--soft);margin:0 0 22px;max-width:40ch}
 .dbtns{display:flex;gap:10px;align-items:center}
 .dbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .2s, border-color .2s;min-height:44px}
@@ -152,7 +152,7 @@ h1 em{color:var(--berry)}
 
 /* ---------- closing ---------- */
 .close{padding:40px 0 30px;border-top:1px solid var(--line)}
-.close h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,104px);line-height:.95;letter-spacing:-.02em;margin:0 0 28px}
+.close h2{font-family:var(--serif);font-weight:800;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.05em;margin:0 0 28px}
 .close h2 em{color:var(--berry)}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;transition:transform .2s;min-height:44px}
@@ -195,7 +195,7 @@ h1:hover .ul path{animation:redraw 1s cubic-bezier(.6,0,.3,1)}
 .lit .sw::after{left:100%;opacity:.7;animation:penout .4s 1.5s forwards}
 .lit .sw .pen{left:calc(100% - 15px);opacity:1;animation:penout .4s 1.5s forwards}
 @keyframes penout{to{opacity:0}}
-.sk-tag{position:absolute;right:12px;bottom:10px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--soft);transition:opacity .4s}
+.sk-tag{position:absolute;right:14px;bottom:8px;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--soft);transition:opacity .4s}
 .lit .sk-tag{opacity:0}
 
 /* ---------- bubbles pop in, numbers count ---------- */
@@ -244,6 +244,8 @@ h1:hover .ul path{animation:redraw 1s cubic-bezier(.6,0,.3,1)}
   .contact{gap:0 16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.rv,.words .w,.messy .l{opacity:1;transform:none}.bubble{opacity:1;scale:1}.sw .sk,.sw .pen,.sk-tag{display:none}.ul path{stroke-dashoffset:0}.work .card{position:relative;top:0}}
+h1 em,.close h2 em,.diary h3 em{font-style:normal;color:var(--berry)}
+.name em{font-style:normal}
 </style>
 </head>
 <body>
@@ -352,7 +354,7 @@ h1:hover .ul path{animation:redraw 1s cubic-bezier(.6,0,.3,1)}
       <div class="diary rv">
         <div class="frame" id="frame"></div>
         <div>
-          <h3>Some streets stay with you. <em class="serif">I draw them.</em></h3>
+          <h3>Some streets stay with you. <em>I draw them.</em></h3>
           <p class="cap" id="cap"></p>
           <p>Bengaluru's bhel puri carts, old bakeries and aunties with sweets, drawn in my sketchbook between projects.</p>
           <div class="dbtns"><button class="dbtn" id="prev" type="button" aria-label="Previous drawing">←</button><button class="dbtn" id="next" type="button">Next drawing →</button><span class="count" id="count"></span></div>
