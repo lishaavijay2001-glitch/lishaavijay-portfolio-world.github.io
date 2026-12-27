@@ -19,7 +19,8 @@ html{scroll-behavior:smooth;background:var(--night);overflow-x:clip}
 body{margin:0;color:var(--chalk);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--night);overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
-:focus-visible{outline:2px solid var(--butter);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid #0D0D0D;outline-offset:0;box-shadow:0 0 0 5px #F2EFE9;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--chalk);color:var(--night);padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:12px}
 .wrap{width:min(1200px,100% - 48px);margin:0 auto}
 .hand{font-family:var(--hand);font-weight:700;letter-spacing:.03em}
@@ -45,7 +46,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:difference;
 #hid g{fill:none;stroke:#F2EFE9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #hid .f{fill:#F2EFE9;stroke:none}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.hero .wrap a,.hero .wrap .messy{pointer-events:auto;cursor:pointer}
+.hero .wrap a{pointer-events:auto;cursor:pointer}.hero .wrap .messy{pointer-events:auto}
 .dif{mix-blend-mode:difference;color:#F2EFE9}
 .kicker{font-family:var(--hand);font-weight:700;font-size:30px;margin:0 0 14px;letter-spacing:.05em}
 h1{font-weight:800;font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase;word-spacing:.1em;margin:0;max-width:13ch;color:#F2EFE9;-webkit-text-stroke:2.5px #0D0D0D;paint-order:stroke fill;text-shadow:1px 1px 0 #0D0D0D,2px 2px 0 #0D0D0D,3px 3px 0 #0D0D0D,4px 4px 0 #0D0D0D,5px 5px 0 #0D0D0D,6px 6px 0 #0D0D0D,7px 7px 0 #0D0D0D,8px 8px 0 #0D0D0D}
@@ -224,7 +225,7 @@ footer a{color:var(--soft)}
 <a class="skip" href="#missions">Skip to missions</a>
 
 <header id="top"><div class="wrap nav">
-  <a class="logo" href="#"><i></i>Lishaa Vijay</a>
+  <a class="logo" href="#top"><i></i>Lishaa Vijay</a>
   <ul><li><a href="#missions">Missions</a></li><li><a href="#postcards">Postcards</a></li><li><a href="#crew">Crew</a></li><li><a href="#signal">Signal</a></li></ul>
   <span class="earth" id="clock">Earth time</span>
 </div></header>
@@ -238,7 +239,7 @@ footer a{color:var(--soft)}
   <svg id="hid" aria-hidden="true"></svg>
   <div class="wrap">
     <p class="kicker dif">Mission log of a product designer</p>
-    <h1 id="h1">I turn <span class="messy" aria-label="messy data">messy data</span> into products people <em>actually understand.</em></h1>
+    <h1 id="h1">I turn <span class="sr">messy data</span><span class="messy" aria-hidden="true">messy data</span> into products people <em>actually understand.</em></h1>
     <p class="lede dif">I'm Lishaa, a multidisciplinary designer in Bengaluru, specialising in product and UX design. 2.5 years of dashboards, web platforms and brands. Open to full-time roles and freelance.</p>
     <div class="btns"><a class="btn" href="#missions">See my missions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM9 17l-2 4M15 17l2 4M12 10v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Open résumé</a></div>
   </div>
