@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lishaa Vijay · Product & UX Designer, Bengaluru</title>
+<meta name="description" content="Lishaa Vijay, a multidisciplinary designer in Bengaluru specialising in product and UX design. Messy data, made easy to use.">
+<meta property="og:title" content="Lishaa Vijay · I make messy data easy to use">
+<meta property="og:description" content="Dashboards, web platforms, brands and Bengaluru sketches.">
+<meta property="og:image" content="../assets/79fe789ff45df83be8c98b54914b006f.webp">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#EFE6D6; --card:#FFFBF4; --ink:#2B2420; --soft:#6E6158; --berry:#C74738; --berry-d:#A8372A;
+  --leaf:#637B48; --butter:#F0D78D; --line:#E3D5BE; --matcha:#8DAA5B;
+  --sh:0 2px 0 #d9b981, 0 14px 24px -14px #7d5a3c88;
+  --sh-h:0 2px 0 #d9b981, 0 24px 36px -16px #7d5a3c99;
+  --hand:'Amatic SC', cursive; --sans:'Plus Jakarta Sans', system-ui, sans-serif;
+  --wrap:min(1240px, 100% - 40px);
+  --ease:cubic-bezier(.65,.05,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--desk);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:linear-gradient(#e6dac5 1px,transparent 1px),linear-gradient(90deg,#e6dac5 1px,transparent 1px);background-size:32px 32px}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.hand{font-family:var(--hand);font-weight:700;letter-spacing:.02em}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(239,230,214,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--berry);display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--hand);font-size:22px;padding-top:2px}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px}
+.nav a:hover{background:#fff8}
+.nav a.cv{background:var(--ink);color:#fff;margin-left:6px}
+.nav a.cv:hover{background:var(--berry)}
+@media (max-width:760px){.nav a:not(.cv){display:none}}
+
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px auto 14px}
+.bar .ttl{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.bar .ttl em{font-style:normal;font-weight:600;color:var(--soft);font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 3px #d9a44133;transition:background .4s, box-shadow .4s}
+.sorted .dot{background:#5E8C3A;box-shadow:0 0 0 3px #5E8C3A33}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:0;background:var(--card);box-shadow:0 1px 0 #d9b981;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px;transition:background .2s, color .2s, transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.mess{background:transparent;box-shadow:inset 0 0 0 1.5px #cdbb9c}
+@media (max-width:760px){.chips{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.chip{flex:0 0 auto}}
+
+.stage{position:relative;transition:height .9s var(--ease)}
+.messy .stage{overflow:hidden}
+.board{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(92px,auto);gap:16px;padding-bottom:30px}
+.tile{position:relative;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:22px;overflow:hidden;
+  transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--tr,0deg)) scale(var(--ts,1));
+  transition:transform .95s var(--ease) var(--d,0s), box-shadow .25s, opacity .4s;will-change:transform}
+.messy .tile:not(.t-intro){cursor:grab}
+.messy .tile.drag{transition:none;cursor:grabbing;z-index:30;box-shadow:0 30px 40px -18px #7d5a3caa}
+.messy .tile:not(.t-intro) *{pointer-events:none}
+.tile.dim{opacity:.28}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.lbl b{color:var(--ink)}
+
+.t-intro{grid-column:1/7;grid-row:span 4;z-index:20;padding:34px 36px;display:flex;flex-direction:column;justify-content:center;background:#FFFDF8}
+.messy .t-intro{--tr:-1.5deg}
+.t-intro .hi{font-family:var(--hand);font-size:32px;color:var(--berry);margin:0;line-height:1}
+.t-intro h1{font-size:clamp(32px,3.6vw,52px);line-height:1.06;letter-spacing:-.03em;margin:10px 0 16px;font-weight:800}
+.t-intro h1 .mess{display:inline-block}
+.t-intro h1 .mess span{display:inline-block;transition:transform .8s var(--ease)}
+.messy .t-intro h1 .mess span:nth-child(1){transform:rotate(-8deg) translateY(2px)}
+.messy .t-intro h1 .mess span:nth-child(2){transform:rotate(6deg) translateY(-4px)}
+.messy .t-intro h1 .mess span:nth-child(3){transform:rotate(-4deg) translateY(5px)}
+.messy .t-intro h1 .mess span:nth-child(4){transform:rotate(9deg) translateY(-2px)}
+.messy .t-intro h1 .mess span:nth-child(5){transform:rotate(-6deg) translateY(3px)}
+.messy .t-intro h1 .mess span:nth-child(7){transform:rotate(7deg) translateY(-3px)}
+.messy .t-intro h1 .mess span:nth-child(8){transform:rotate(-9deg) translateY(4px)}
+.messy .t-intro h1 .mess span:nth-child(9){transform:rotate(5deg) translateY(-5px)}
+.messy .t-intro h1 .mess span:nth-child(10){transform:rotate(-5deg) translateY(2px)}
+.t-intro h1 .easy{position:relative;white-space:nowrap}
+.t-intro h1 .easy svg{position:absolute;left:-3%;bottom:-.14em;width:106%;height:.34em;overflow:visible}
+.t-intro h1 .easy path{fill:none;stroke:var(--matcha);stroke-width:6;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .9s .5s var(--ease)}
+.sorted .t-intro h1 .easy path{stroke-dashoffset:0}
+.t-intro p.lede{color:var(--soft);margin:0 0 20px;max-width:46ch;font-size:16.5px}
+.t-intro p.lede b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;min-height:48px;transition:transform .18s, background .2s, box-shadow .2s}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.p{background:var(--berry);color:#fff;box-shadow:0 2px 0 var(--berry-d),0 12px 20px -12px #c7473899}
+.btn.p:hover{background:var(--berry-d);transform:translateY(-2px)}
+.btn.p:hover svg{transform:rotate(-20deg) scale(1.1)}
+.btn.g{background:var(--desk);box-shadow:inset 0 0 0 1.5px #d8c7aa}
+.btn.g:hover{transform:translateY(-2px);background:#fff}
+.btn.g:hover svg{transform:translateX(3px)}
+.hint{font-family:var(--hand);font-size:22px;color:var(--soft);margin:14px 0 0;transition:opacity .4s}
+.sorted .hint{display:none}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{background:var(--desk);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.facts li.open{background:#E6F0DA;color:#3F5A26}
+.facts li.open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5E8C3A;margin-right:7px;vertical-align:1px}
+
+.t-case{padding:0;display:flex;flex-direction:column;text-align:left;border:0;cursor:pointer;background:var(--card)}
+.sorted .t-case:hover{box-shadow:var(--sh-h)}
+.t-case .pic{background:var(--bg);padding:20px 20px 0;flex:1;display:flex;align-items:flex-end;justify-content:center;height:210px;min-height:210px;overflow:hidden;position:relative}
+.t-case.big .pic{height:330px;padding:28px 28px 0}
+.t-case .pic img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:10px 10px 0 0;box-shadow:0 -6px 24px -10px #2b242055;transition:transform .6s var(--ease)}
+.sorted .t-case:hover .pic img{transform:translateY(-6px) scale(1.02)}
+.t-case .pic .no{position:absolute;left:14px;top:10px;font-family:var(--hand);font-size:24px;color:#2b2420aa}
+.t-case .cb{padding:16px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.t-case h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em;font-weight:800}
+.t-case .res{margin:0;font-size:14.5px;color:var(--soft);line-height:1.45}
+.t-case .res b{color:var(--berry);font-weight:800}
+.t-case .open{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--berry);margin-top:4px}
+.t-case .open svg{width:16px;height:16px;transition:transform .25s}
+.sorted .t-case:hover .open svg{transform:translateX(4px) rotate(-8deg)}
+.t-case.big{grid-column:7/13;grid-row:span 4}
+.t-case.big h3{font-size:24px}
+.c2{grid-column:1/5;grid-row:span 4}.c3{grid-column:5/9;grid-row:span 4}.c4{grid-column:9/13;grid-row:span 4}
+.c5{grid-column:1/5;grid-row:span 4}
+
+.t-kpi{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.t-kpi .num{font-size:clamp(34px,3.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.t-kpi .num small{font-size:.5em;color:var(--soft);font-weight:700}
+.t-kpi p{margin:0;font-size:14px;color:var(--soft);line-height:1.4}
+.t-kpi .spark{height:26px;width:100%}
+.t-kpi .spark path{fill:none;stroke:var(--berry);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.2s .6s var(--ease)}
+.sorted .t-kpi .spark path{stroke-dashoffset:0}
+.t-kpi.k1{background:#FBE9E5}.t-kpi.k2{background:#EAF1E0}.t-kpi.k3{background:#FDF3D8}.t-kpi.k4{background:#E5EFF0}
+
+.t-sk{grid-column:5/9;grid-row:span 4;background:#F4E9D6;display:flex;flex-direction:column}
+.pile{position:relative;flex:1;min-height:230px;margin-top:10px}
+.pile button{position:absolute;left:50%;top:50%;width:min(190px,62%);background:#fff;padding:8px 8px 30px;border:0;box-shadow:0 2px 0 #e2d4bd,0 14px 20px -12px #7d5a3c99;cursor:zoom-in;transition:transform .6s var(--ease), opacity .4s}
+.pile button img{width:100%;aspect-ratio:1;height:auto;object-fit:cover}
+.pile button span{position:absolute;left:0;right:0;bottom:5px;font-family:var(--hand);font-size:19px;text-align:center}
+.t-sk .nx{align-self:flex-start;border:0;background:none;font-weight:700;color:var(--berry);cursor:pointer;padding:6px 0;font-size:14px;min-height:40px}
+
+.t-about{grid-column:9/13;grid-row:span 4;display:flex;flex-direction:column;gap:10px}
+.t-about .me{display:flex;gap:14px;align-items:center}
+.t-about .me img{width:84px;height:auto;transform:rotate(-4deg);filter:drop-shadow(0 8px 10px #7d5a3c44)}
+.t-about h3{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+.t-about p{margin:0;font-size:14.5px;color:var(--soft)}
+.do{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.do li{background:var(--desk);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+
+.t-time{grid-column:1/9;grid-row:span 3}
+.gantt{margin-top:16px;display:grid;gap:12px}
+.gr{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:12px;font-size:13.5px}
+.gr b{font-weight:700;line-height:1.25}
+.gr b small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.track{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),#e8dcc7 calc(100%/6 - 1px) calc(100%/6))}
+.track i{position:absolute;top:2px;bottom:2px;border-radius:99px;left:var(--a);width:0;background:var(--c);transition:width 1s var(--ease) var(--dl,.4s)}
+.sorted .track i{width:var(--w)}
+.track i.now::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #5E8C3A33}
+.yrs{display:grid;grid-template-columns:170px 1fr;gap:12px;font-size:12px;color:var(--soft);font-weight:600}
+.yrs div{display:flex;justify-content:space-between}
+
+.t-side{grid-column:9/13;grid-row:span 5;display:flex;flex-direction:column;gap:4px}
+.t-side a{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-decoration:none;padding:8px;border-radius:14px;transition:background .2s}
+.t-side a:hover{background:var(--desk)}
+.t-side a img{width:64px;height:64px;object-fit:cover;border-radius:12px;transition:transform .3s}
+.t-side a:hover img{transform:rotate(-4deg) scale(1.05)}
+.t-side b{display:block;font-size:15px;line-height:1.25}
+.t-side small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+
+.t-ct{grid-column:1/9;grid-row:span 2;background:var(--ink);color:#F5EEE2;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 32px}
+.t-ct h2{margin:0;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.t-ct h2 .hand{color:var(--butter);font-size:1.2em}
+.t-ct p{margin:6px 0 0;color:#D8CBB8;font-size:14.5px}
+.t-ct .btn.g{background:#ffffff14;box-shadow:none;color:#fff}
+.t-ct .btn.g:hover{background:#ffffff28}
+.copied{font-size:13px;color:var(--butter);min-width:60px}
+
+.loose{position:absolute;z-index:6;left:var(--x);top:var(--y);transform:rotate(var(--r));transition:transform .8s var(--ease), opacity .5s;cursor:grab;touch-action:none;user-select:none}
+.loose.drag{transition:none;cursor:grabbing;z-index:31}
+.sorted .loose{opacity:0;transform:rotate(var(--r)) scale(.4) translateY(-40px);pointer-events:none}
+.note{width:150px;padding:14px 14px 18px;font-family:var(--hand);font-size:24px;line-height:1.05;background:#FCE38A;box-shadow:0 10px 16px -10px #7d5a3c99}
+.note.pk{background:#F8C8C0}.note.gr{background:#CFE5B4}.note.bl{background:#CDE3EA}
+.loose.doodle{width:96px;filter:drop-shadow(0 8px 8px #7d5a3c44)}
+.ring{width:120px;height:120px;border-radius:50%;box-shadow:inset 0 0 0 7px #8daa5b55, inset 0 0 0 9px #8daa5b22;pointer-events:none}
+.sheet{width:230px;background:#fff;font-size:11px;box-shadow:0 10px 16px -10px #7d5a3c99;padding:8px}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td{border:1px solid #dfe6ea;padding:3px 5px;color:#556}
+.sheet tr:first-child td{background:#eef5e8;font-weight:700}
+@media (max-width:1060px){
+  .t-intro{grid-column:1/13;grid-row:auto}
+  .t-case.big{grid-column:1/13;grid-row:span 4}
+  .c2,.c3,.c4,.c5{grid-column:span 6}
+  .t-kpi{grid-column:span 6}
+  .t-sk,.t-about{grid-column:span 6}
+  .t-time,.t-ct{grid-column:1/13}
+  .t-side{grid-column:1/13;grid-row:auto}
+}
+@media (max-width:640px){
+  .board{grid-template-columns:1fr 1fr;gap:12px}
+  .t-intro,.t-case.big,.c2,.c3,.c4,.c5,.t-sk,.t-about,.t-time,.t-side,.t-ct{grid-column:1/3;grid-row:auto}
+  .t-kpi{grid-column:span 1;grid-row:auto;padding:16px}
+  .t-kpi .spark{display:none}
+  .t-intro{padding:26px 22px}
+  .t-case .pic{min-height:170px}
+  .gr{grid-template-columns:100px 1fr}.yrs{grid-template-columns:100px 1fr}
+  .note{width:120px;font-size:20px}.sheet{width:170px}
+  .btns .btn{flex:1 1 auto;justify-content:center}
+}
+
+dialog.spread{border:0;padding:0;background:transparent;width:min(1120px,95vw);max-height:94vh;overflow:visible}
+dialog.spread::backdrop{background:#2b2420d9}
+.book{display:grid;grid-template-columns:1fr 1fr;position:relative;filter:drop-shadow(0 40px 50px #0009);perspective:2000px}
+.pg{background:#FBF6EC;background-image:radial-gradient(#e3d6bf 1px,transparent 1.2px);background-size:20px 20px;padding:38px 40px 34px;min-height:min(640px,86vh);max-height:90vh;overflow:auto;position:relative}
+.pg.l{border-radius:14px 0 0 14px;box-shadow:inset -24px 0 30px -24px #7d5a3c66}
+.pg.r{border-radius:0 14px 14px 0;box-shadow:inset 24px 0 30px -24px #7d5a3c66;transform-origin:left center}
+dialog[open] .pg.r{animation:turn .8s var(--ease)}
+@keyframes turn{from{transform:rotateY(-70deg);filter:brightness(.8)}to{transform:none}}
+.spiral{position:absolute;left:50%;top:22px;bottom:22px;width:22px;margin-left:-11px;background:radial-gradient(circle at 50% 50%,#3b322c 0 4px,transparent 5px) 0 0/22px 30px repeat-y;z-index:3;pointer-events:none}
+.pg .eyebrow{font-family:var(--hand);font-size:28px;color:var(--berry);margin:0;line-height:1}
+.pg h2{font-size:clamp(24px,2.4vw,32px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 16px}
+.draw{border:2px dashed #c9b493;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);background:#fffdf7;transform:rotate(-1deg);margin:6px 0 18px}
+.draw b{display:block;font-family:var(--hand);font-size:30px;color:var(--ink);margin-bottom:4px}
+.draw small{font-size:13px}
+.who{font-family:var(--hand);font-size:31px;line-height:1.15;margin:0;color:var(--ink)}
+.who small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.5}
+.pg h4{margin:16px 0 6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.pg p{margin:0;color:#4a3f38;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.nums div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 0 #e2d4bd}
+.nums b{display:block;font-size:22px;color:var(--berry);letter-spacing:-.02em;line-height:1.1}
+.nums span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+.shot{margin:16px 0 0;border-radius:10px;box-shadow:0 14px 24px -14px #2b242077;transform:rotate(.8deg)}
+.pg .btn{margin-top:18px}
+.bk-x,.bk-nav{position:absolute;z-index:5;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--berry);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 8px 16px -8px #000a}
+.bk-x{top:-14px;right:-14px}
+.bk-nav{top:50%;margin-top:-23px;background:#fff;color:var(--ink)}
+.bk-nav.pv{left:-23px}.bk-nav.nx{right:-23px}
+.bk-nav svg{width:20px;height:20px}
+@media (max-width:820px){
+  dialog.spread{width:94vw}
+  .book{grid-template-columns:1fr;max-height:90vh;overflow:auto;border-radius:14px}
+  .pg{min-height:0;max-height:none;overflow:visible;padding:28px 22px}
+  .pg.l{border-radius:14px 14px 0 0;box-shadow:inset 0 -20px 24px -22px #7d5a3c66}
+  .pg.r{border-radius:0 0 14px 14px;box-shadow:none}
+  .spiral{display:none}
+  .bk-x{top:8px;right:8px;position:fixed}
+  .bk-nav{display:none}
+}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,860px);overflow:visible}
+dialog.lb::backdrop{background:#2b2420dd}
+dialog.lb img{max-height:84vh;width:auto;height:auto;border:12px solid #fff;border-bottom-width:44px}
+dialog.lb p{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:26px;margin:0}
+dialog.lb .bk-x{top:-10px;right:-10px}
+
+footer{padding:24px 0 46px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="messy">
+<a class="skip" href="#board" data-go>Skip to work</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lishaa Vijay, back to top"><i aria-hidden="true">L</i>Lishaa Vijay</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#board" data-go>Work</a>
+      <a href="#sk" data-go>Sketchbook</a>
+      <a href="#about" data-go>About</a>
+      <a href="#contact" data-go>Contact</a>
+      <a class="cv" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="bar" role="toolbar" aria-label="Work dashboard filters">
+    <span class="ttl"><span class="dot" aria-hidden="true"></span><span id="state">My desk, right now</span> <em id="stateSub">5 projects, 11 sketches, 1 designer</em></span>
+    <div class="chips">
+      <button class="chip" data-f="all" aria-pressed="true">All work</button>
+      <button class="chip" data-f="data" aria-pressed="false">Dashboards</button>
+      <button class="chip" data-f="web" aria-pressed="false">Web &amp; apps</button>
+      <button class="chip" data-f="brand" aria-pressed="false">Brand</button>
+      <button class="chip" data-f="art" aria-pressed="false">Sketches</button>
+      <button class="chip mess" id="remess" type="button">Mess it up</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="loose note" style="--x:52%;--y:4%;--r:6deg">6 reports?!<br>which one is right??</div>
+    <div class="loose note pk" style="--x:79%;--y:40%;--r:-7deg">where do patients drop off?</div>
+    <div class="loose note gr" style="--x:50%;--y:68%;--r:-4deg">a shop since 1982, no logo yet</div>
+    <div class="loose note bl" style="--x:85%;--y:3%;--r:8deg">recipes → clean data</div>
+    <div class="loose sheet" style="--x:60%;--y:36%;--r:-3deg" aria-hidden="true"><table><tr><td>retailer</td><td>wk</td><td>spend</td><td>roas</td></tr><tr><td>R-01</td><td>48</td><td>12.4k</td><td>3.1</td></tr><tr><td>R-02</td><td>48</td><td>—</td><td>2.7</td></tr><tr><td>R-03</td><td>47?</td><td>9.8k</td><td>#N/A</td></tr><tr><td>R-04</td><td>48</td><td>11.0k</td><td>??</td></tr></table></div>
+    <img class="loose doodle" src="../art/sketchbook/st-s2.webp" alt="" style="--x:90%;--y:70%;--r:10deg">
+    <img class="loose doodle" src="../art/sketchbook/st-s5.webp" alt="" style="--x:42%;--y:86%;--r:-8deg">
+    <div class="loose ring" style="--x:70%;--y:78%;--r:0deg" aria-hidden="true"></div>
+
+    <div class="board" id="board">
+      <section class="tile t-intro" data-k="all" aria-labelledby="h1">
+        <p class="hi">Hi, I'm Lishaa</p>
+        <h1 id="h1">I take <span class="mess" aria-label="messy data"><span>m</span><span>e</span><span>s</span><span>s</span><span>y</span><span>&nbsp;</span><span>d</span><span>a</span><span>t</span><span>a</span></span> and make it <span class="easy">easy to use<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 18, 197 8"/></svg></span>.</h1>
+        <p class="lede">Multidisciplinary Designer, specialising in <b>Product &amp; UX Design</b>. Dashboards for global brands, web platforms for freelance clients, whole brand identities, and a sketchbook full of Bengaluru.</p>
+        <ul class="facts"><li>2.5 years designing</li><li>Bengaluru</li><li class="open">Open to full-time &amp; freelance</li></ul>
+        <div class="btns">
+          <button class="btn p" id="sortBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></svg><span>Sort out my desk</span></button>
+          <a class="btn g" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="hint">psst… everything on this desk can be dragged around</p>
+      </section>
+
+      <button class="tile t-case big" data-k="data" data-case="0" style="--bg:#CFE6E8;--m:.74,.24,9,.52">
+        <span class="pic"><span class="no">01</span><img src="../assets/79fe789ff45df83be8c98b54914b006f.webp" alt="" width="1600" height="789"></span>
+        <span class="cb"><span class="lbl"><span>Global tech brand · Dashboard</span><span>NDA</span></span><h3>Campaign measurement dashboard</h3><span class="res">Six scattered partner reports became <b>one question-led view</b> of retail media across three regions.</span><span class="open">Open the sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+
+      <div class="tile t-kpi k1" data-k="data" style="--m:.6,.84,-8,.62"><span class="lbl"><span>Partner reports</span><b>Project 01</b></span><span class="num">6 → 1</span><p>replaced by one dashboard</p><svg class="spark" viewBox="0 0 100 26" aria-hidden="true"><path d="M2 6 L20 9 L36 7 L52 14 L68 16 L84 21 L98 22"/></svg></div>
+      <div class="tile t-kpi k2" data-k="data" style="--m:.92,.88,7,.6"><span class="lbl"><span>Weekly review prep</span><b>Project 01</b></span><span class="num">~60<small>% less</small></span><p>time spent preparing performance reviews</p><svg class="spark" viewBox="0 0 100 26" aria-hidden="true"><path d="M2 4 L18 6 L34 5 L50 12 L66 15 L82 19 L98 20"/></svg></div>
+      <div class="tile t-kpi k3" data-k="data" style="--m:.97,.22,-6,.6"><span class="lbl"><span>Over-capacity warning</span><b>Project 02</b></span><span class="num">2 <small>weeks</small></span><p>earlier, so territories can be balanced in time</p><svg class="spark" viewBox="0 0 100 26" aria-hidden="true"><path d="M2 22 L18 20 L34 21 L50 14 L66 11 L82 7 L98 4"/></svg></div>
+      <div class="tile t-kpi k4" data-k="data" style="--m:.4,.96,5,.6"><span class="lbl"><span>People using them</span><b>01 + 02</b></span><span class="num">70<small>+</small></span><p>stakeholders, programme leads and field managers</p><svg class="spark" viewBox="0 0 100 26" aria-hidden="true"><path d="M2 22 L18 19 L34 17 L50 12 L66 10 L82 6 L98 3"/></svg></div>
+
+      <button class="tile t-case c2" data-k="data" data-case="1" style="--bg:#F6D9DE;--m:.66,.56,-11,.5">
+        <span class="pic"><span class="no">02</span><img src="../assets/1d35bf75febacb7d08bc7018490c2b7b.webp" alt="" width="1600" height="789"></span>
+        <span class="cb"><span class="lbl"><span>Global biopharma · Dashboard</span></span><h3>Patient engagement dashboard</h3><span class="res">Five reports folded into <b>one patient journey</b>, from referral to retention.</span><span class="open">Open the sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="tile t-case c3" data-k="brand web" data-case="2" style="--bg:#CFE3D6;--m:.88,.6,12,.5">
+        <span class="pic"><span class="no">03</span><img src="../vtc/hero.webp" alt="" width="2520" height="1400"></span>
+        <span class="cb"><span class="lbl"><span>Vijay Trading Corporation · Brand</span></span><h3>A brand for a shop open since 1982</h3><span class="res">Identity, website, a <b>48-page catalogue</b> and the dashboard behind the counter.</span><span class="open">Open the sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="tile t-case c4" data-k="web" data-case="3" style="--bg:#F6E3B8;--m:.55,.42,-5,.5">
+        <span class="pic"><span class="no">04</span><img src="../assets/1270f2192000eb6e367e7c826678ff7b.webp" alt="" width="1600" height="789"></span>
+        <span class="cb"><span class="lbl"><span>Walker Technology, Singapore · Web</span></span><h3>Cook. Create. Share.</h3><span class="res">A recipe community where every recipe doubles as <b>clean data</b>. 20 key screens in 1 week.</span><span class="open">Open the sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="tile t-case c5" data-k="web" data-case="4" style="--bg:#DCE7CB;--m:.78,.94,8,.5">
+        <span class="pic"><span class="no">05</span><img src="../assets/968525939f37954d1dd0f3d9859f98a0.webp" alt="" width="1600" height="789"></span>
+        <span class="cb"><span class="lbl"><span>Health Harbor · Mobile app</span></span><h3>Health records, in one safe place</h3><span class="res">For people with chronic conditions: <b>35 surveyed, 10 interviewed</b>, 5 usability tests.</span><span class="open">Open the sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+
+      <section class="tile t-sk" id="sk" data-k="art" aria-labelledby="sk-h" style="--m:.5,.2,-9,.55">
+        <span class="lbl"><span id="sk-h">From my sketchbook</span><b id="skCount">1 / 11</b></span>
+        <div class="pile" id="pile"></div>
+        <button class="nx" id="skNext" type="button">Next drawing →</button>
+      </section>
+
+      <section class="tile t-about" id="about" data-k="all" aria-labelledby="ab-h" style="--m:.97,.62,6,.55">
+        <span class="lbl"><span>About me</span></span>
+        <div class="me"><img src="../lishaa-sticker.webp" alt="Lishaa Vijay" width="632" height="948"><h3 id="ab-h">Designer first, sketcher always.</h3></div>
+        <p>I find the questions busy people actually ask, then design the screens around them. I spent 2.5 years on enterprise analytics at MathCo and on freelance projects in India and Singapore.</p>
+        <ul class="do"><li>Product &amp; UX</li><li>Dashboards</li><li>Web</li><li>Branding</li><li>Illustration</li><li>AI-built prototypes</li></ul>
+        <p style="margin-top:auto"><b>Off screen:</b> sketching, dancing, and hunting down cafés with good matcha.</p>
+      </section>
+
+      <section class="tile t-time" data-k="all" aria-labelledby="tm-h" style="--m:.7,1.02,-3,.55">
+        <span class="lbl"><span id="tm-h">Path so far</span><b>2020 – now</b></span>
+        <div class="gantt">
+          <div class="gr"><b>B.Des, Interaction Design<small>PES University</small></b><div class="track"><i style="--a:0%;--w:66.7%;--c:#CDBFA8;--dl:.3s"></i></div></div>
+          <div class="gr"><b>Design internships<small>Pepper Square, Cisco ThingQbator, Royal Brothers, Tacit</small></b><div class="track"><i style="--a:3%;--w:63%;--c:#E8B4A9;--dl:.4s"></i></div></div>
+          <div class="gr"><b>Freelance designer<small>India &amp; Singapore</small></b><div class="track"><i class="now" style="--a:62.5%;--w:37.5%;--c:#5E8C3A;--dl:.5s"></i></div></div>
+          <div class="gr"><b>Associate Product Designer<small>MathCo · Jul 2024 – Dec 2026</small></b><div class="track"><i style="--a:75%;--w:24%;--c:#C74738;--dl:.6s"></i></div></div>
+          <div class="yrs"><span></span><div><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+        </div>
+      </section>
+
+      <section class="tile t-side" data-k="web art brand" aria-labelledby="sd-h" style="--m:.85,.3,-10,.55">
+        <span class="lbl"><span id="sd-h">Side projects</span><b>4</b></span>
+        <a href="../social/"><img src="../social/media/vasuki-poster.jpg" alt=""><span><b>Reels, posts &amp; carousels</b><small>Eye clinic reels, launch posts, a product carousel</small></span></a>
+        <a href="https://lishaavijay2001-glitch.github.io/fortune-cookie-table./" target="_blank" rel="noopener"><img src="../fortune/thumb.webp" alt=""><span><b>The Fortune Cookie Table</b><small>A mood-based fortune site I built with AI code tools</small></span></a>
+        <a href="../wob/" target="_blank" rel="noopener"><img src="../wob/thumb.webp" alt=""><span><b>The Windows of Bengaluru</b><small>Ride past six old eateries, steering with your hand</small></span></a>
+        <a href="https://www.behance.net/gallery/160740839/Packaging-Design" target="_blank" rel="noopener"><img src="../art/boba/01.webp" alt=""><span><b>Boba Chai</b><small>Can packaging built around "Burst the Bubble"</small></span></a>
+      </section>
+
+      <section class="tile t-ct" id="contact" data-k="all" aria-labelledby="ct-h" style="--m:.3,1.05,4,.55">
+        <div><h2 id="ct-h">Got a messy problem? <span class="hand">Let's sort it.</span></h2><p>Full-time product roles and freelance projects: dashboards, websites, brands, social.</p></div>
+        <div class="btns"><a class="btn p" href="mailto:lishaa15vijay@gmail.com?subject=Hello%20Lishaa">Email me</a><button class="btn g" id="copy" type="button">Copy email</button><a class="btn g" href="https://www.linkedin.com/in/lishaa-vijay-b1385b18a" target="_blank" rel="noopener">LinkedIn</a><span class="copied" id="copied" aria-live="polite"></span></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Lishaa Vijay · lishaa15vijay@gmail.com · All drawings on this desk are mine.</span><a href="../">Visit Lishaa's Little World, the playful version →</a></div></footer>
+
+<dialog class="spread" id="spread" aria-labelledby="spH">
+  <div class="book">
+    <div class="pg l" id="pgL"></div>
+    <div class="spiral" aria-hidden="true"></div>
+    <div class="pg r" id="pgR"></div>
+    <button class="bk-x" type="button" data-close aria-label="Close sketchbook">×</button>
+    <button class="bk-nav pv" type="button" id="pv" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M20 12 H5 M11 6 L5 12 L11 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="bk-nav nx" type="button" id="nx" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</dialog>
+<dialog class="lb" id="lb" aria-label="Drawing"><button class="bk-x" type="button" data-close aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const body=document.body, stage=$('#stage'), board=$('#board');
+const tiles=$$('.tile:not(.t-intro)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sorted=false, dragging=null;
+
+function messH(){const W=stage.clientWidth;if(W<1060){return $('.t-intro').offsetHeight+(W<640?300:380)}return Math.max(560,Math.min(innerHeight-150,820))}
+function spot(t,i,W,H){
+  let [x,y,r,s]=(t.style.getPropertyValue('--m')||'.7,.5,0,.5').split(',').map(Number);
+  if(W<1060){const intro=$('.t-intro');const top=(intro.offsetHeight+30)/H;x=.18+((i*37)%66)/100;y=Math.min(.95,top+((i*23)%40)/100*(1-top)*2.2);s=W<640?.42:.5}
+  return [x,y,r,s];
+}
+function place(t,i,W,H){
+  const [x,y,r,s]=spot(t,i,W,H);
+  t.style.setProperty('--tx',(x*W-(t.offsetLeft+t.offsetWidth/2)+(t._dx||0))+'px');
+  t.style.setProperty('--ty',(y*H-(t.offsetTop+t.offsetHeight/2)+(t._dy||0))+'px');
+  t.style.setProperty('--tr',r+'deg');t.style.setProperty('--ts',s);
+}
+function layoutMess(){
+  const W=stage.clientWidth,H=messH();
+  stage.style.height=H+'px';
+  const ib=$('.t-intro').offsetHeight;
+  $$('.loose').forEach((l,j)=>{if(W<1060){l.style.left=(4+(j*29)%72)+'%';l.style.top=(ib+10+(j*47)%(H-ib-120))+'px'}else{l.style.left='';l.style.top=''}});
+  tiles.forEach((t,i)=>{place(t,i,W,H);t.style.setProperty('--d',(i*0.03)+'s');t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true')});
+}
+function sortDesk(){
+  if(sorted)return; sorted=true;
+  body.classList.remove('messy');body.classList.add('sorted');
+  $('#state').textContent='My work, sorted';$('#stateSub').textContent='Updated Dec 2026';
+  $('#sortBtn span').textContent='All sorted';
+  tiles.forEach((t,i)=>{t._dx=t._dy=0;t.style.setProperty('--d',(i*0.045)+'s');['--tx','--ty','--tr','--ts'].forEach(p=>t.style.removeProperty(p));t.removeAttribute('tabindex');t.removeAttribute('aria-hidden')});
+  stage.style.height=board.offsetHeight+'px';
+  setTimeout(()=>{if(sorted)stage.style.height='auto'},1000);
+}
+function messDesk(){
+  sorted=false;setFilter('all');
+  stage.style.height=stage.offsetHeight+'px';
+  body.classList.add('messy');body.classList.remove('sorted');
+  $('#state').textContent='My desk, right now';$('#stateSub').textContent='5 projects, 11 sketches, 1 designer';
+  $('#sortBtn span').textContent='Sort out my desk';wheelN=0;
+  requestAnimationFrame(layoutMess);
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+$('#sortBtn').addEventListener('click',sortDesk);
+$('#remess').addEventListener('click',messDesk);
+$$('[data-go]').forEach(a=>a.addEventListener('click',sortDesk));
+addEventListener('resize',()=>{if(!sorted)layoutMess()});
+let wheelN=0;
+addEventListener('wheel',e=>{if(!sorted&&e.deltaY>0&&++wheelN>2)sortDesk()},{passive:true});
+let ty0=null;
+addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(!sorted&&!dragging&&ty0!==null&&ty0-e.touches[0].clientY>60)sortDesk()},{passive:true});
+addEventListener('keydown',e=>{if(!sorted&&['ArrowDown','PageDown','End'].includes(e.key))sortDesk()});
+
+function dragStart(e,el,isTile){
+  if(sorted)return;
+  e.preventDefault();
+  const sx=e.clientX,sy=e.clientY,bx=el._dx||0,by=el._dy||0;let moved=false;
+  dragging=el;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}
+  const W=stage.clientWidth,H=messH(),i=tiles.indexOf(el);
+  const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;el._dx=bx+dx;el._dy=by+dy;
+    if(isTile)place(el,i,W,H);else el.style.translate=el._dx+'px '+el._dy+'px'};
+  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);dragging=null;if(!moved&&isTile)sortDesk()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+tiles.forEach(t=>t.addEventListener('pointerdown',e=>{if(!sorted)dragStart(e,t,true)}));
+$$('.loose').forEach(l=>l.addEventListener('pointerdown',e=>dragStart(e,l,false)));
+
+function setFilter(f){
+  $$('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===f)));
+  $$('.tile').forEach(t=>{const k=t.dataset.k.split(' ');t.classList.toggle('dim',f!=='all'&&!k.includes(f))});
+}
+$$('.chip[data-f]').forEach(c=>c.addEventListener('click',()=>{sortDesk();setFilter(c.dataset.f)}));
+
+const ART=[['bhelpuri','Bhel puri uncle'],['veena','Veena Stores'],['laddoo',"Kokila's laddoo stall"],['ajji','Ajji, feeding time'],['bakery','Iyengar Bakery'],['sweet','Aunty with sweets'],['basket','Vegetable basket'],['pillows','The pillow seller'],['market','Market day'],['bowl','A bowl on his head'],['rb','Royal Brothers store']];
+const pile=$('#pile');let topI=0;
+pile.innerHTML=ART.map(([f,t],i)=>`<button type="button" data-i="${i}" aria-label="${t}, drawn by Lishaa. Open bigger"><img src="../art/sketchbook/${f}.webp" alt="" loading="lazy" width="640" height="640"><span>${t}</span></button>`).join('');
+const cards=[...pile.children];
+function paintPile(){cards.forEach((c,i)=>{const k=(i-topI+ART.length)%ART.length;c.style.zIndex=20-k;c.style.opacity=k>3?0:1;
+  c.style.transform=`translate(-50%,-50%) translate(${k*14}px,${k*-6}px) rotate(${[-4,5,-2,7][k]||0}deg)`;c.tabIndex=k===0?0:-1});$('#skCount').textContent=(topI+1)+' / '+ART.length}
+paintPile();
+$('#skNext').addEventListener('click',()=>{topI=(topI+1)%ART.length;paintPile()});
+const lb=$('#lb');
+pile.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sorted)return;const [f,t]=ART[b.dataset.i];$('#lbImg').src=`../art/sketchbook/${f}-l.webp`;$('#lbImg').alt=t+', drawn by Lishaa';$('#lbCap').textContent=t;lb.showModal()});
+
+const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CASES=[
+ {n:'01',t:'Campaign measurement dashboard',c:'Global tech brand · Product design',who:'Marketing and search stakeholders',whoNote:'40+ of them open it every week to decide where retail media budget goes next.',
+  prob:'Retail media results were spread across six partner reports in three regions, each with its own numbers and layout. Answering a simple question meant stitching them together by hand.',
+  did:'I listed the questions stakeholders actually ask, then built an 8-page Power BI dashboard around them, from an executive summary down to retailer and budget detail.',
+  nums:[['6 → 1','partner reports replaced by one dashboard'],['~60%','less time preparing weekly reviews'],['Same day','to spot a budget cap-out, down from about a week'],['40+','stakeholders using it each week']],
+  img:'../assets/79fe789ff45df83be8c98b54914b006f.webp',href:'../case-cmd.html'},
+ {n:'02',t:'Patient engagement dashboard',c:'Global biopharma · Product design',who:'Programme leads and field managers',whoNote:'30+ people who need to know which patients are slipping out of a support programme, and where.',
+  prob:'Patient data sat in five separate reports, so nobody could follow one patient from referral to retention or see where people dropped off.',
+  did:'I mapped five journey stages, turned each question into a metric, and designed reusable page templates so new programmes fit without a redesign. High fidelity in one week.',
+  nums:[['5 → 1','separate reports folded into one journey view'],['~50%','less time spent on weekly programme reviews'],['2 weeks','earlier warning on over-capacity territories'],['30+','programme leads and field managers using it']],
+  img:'../assets/1d35bf75febacb7d08bc7018490c2b7b.webp',href:'../case-psp.html'},
+ {n:'03',t:'A brand for a shop open since 1982',c:'Vijay Trading Corporation · Brand & web',who:'Motor rewinders, transformer makers and panel builders',whoNote:"Regulars who know the shop, and new buyers who don't know it yet.",
+  prob:"Forty-four years of customers, and every document looked different. Cards, quotes and listings didn't match, and the web address led to someone else's storefront.",
+  did:'I designed the identity, then carried it through to stationery, the website, a 48-page catalogue, the dashboard behind the counter and a 33-second brand film.',
+  nums:[['55','products photographed'],['48 pages','product catalogue'],['29','product data sheets'],['33 sec','brand film']],
+  img:'../vtc/hero.webp',href:'../case-vtc.html'},
+ {n:'04',t:'Cook. Create. Share.',c:'Walker Technology, Singapore · Freelance',who:'Home cooks and chefs',whoNote:'People who love sharing recipes, and a research team that needs those recipes as clean data.',
+  prob:"Recipes shared as free text are hard to compare: you can't tell what a dish costs, which equipment it needs or how spicy it is.",
+  did:'As the sole product designer I made data entry feel like cooking: a 7-step recipe builder that scores taste on 6 parameters, a 3-step event flow and a design system, handed off in Figma.',
+  nums:[['20','key screens'],['7 steps','recipe builder'],['6','taste parameters'],['1 week','from brief to hand-off']],
+  img:'../assets/1270f2192000eb6e367e7c826678ff7b.webp',href:'../case-walker.html'},
+ {n:'05',t:'Health records, in one safe place',c:'Health Harbor · B.Des thesis',who:'Patients aged 25–55 with chronic conditions',whoNote:'And the families who keep their records for them. 80% of the people I surveyed still kept their health data on paper.',
+  prob:"Chronic patients juggle prescriptions, reports and vitals across hospitals that don't talk to each other, which leads to missing records and repeated tests.",
+  did:'I surveyed 35 people, interviewed 10 patients and visited 2 hospitals, then designed a personal health record app for the whole family and tested it with 5 users.',
+  nums:[['35','people surveyed'],['10','patient interviews'],['2','hospital visits'],['5','usability tests']],
+  img:'../assets/968525939f37954d1dd0f3d9859f98a0.webp',href:'../case-hh.html'}
+];
+const sp=$('#spread');let cur=0;
+function openCase(i){
+  cur=(i+CASES.length)%CASES.length;const c=CASES[cur];
+  $('#pgL').innerHTML=`<p class="eyebrow">Project ${c.n} · who I drew first</p><h2 id="spH">${c.t}</h2>
+   <div class="draw" role="img" aria-label="Space for Lishaa's drawing of the user"><div><b>My drawing of the user</b><small>Sketch coming soon</small></div></div>
+   <p class="who">${c.who}<small>${c.whoNote}</small></p>`;
+  $('#pgR').innerHTML=`<span class="lbl"><span>${c.c}</span></span><h4>The mess</h4><p>${c.prob}</p><h4>What I did</h4><p>${c.did}</p><h4>What changed</h4>
+   <div class="nums">${c.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
+   <img class="shot" src="${c.img}" alt="${c.t} screens">
+   <a class="btn p" href="${c.href}">Read the full case study ${ARROW}</a>`;
+  const r=$('#pgR');r.style.animation='none';void r.offsetHeight;r.style.animation='';
+  if(!sp.open)sp.showModal();
+  $('#pgL').scrollTop=0;$('#pgR').scrollTop=0;
+}
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{if(sorted)openCase(+b.dataset.case)}));
+$('#pv').addEventListener('click',()=>openCase(cur-1));
+$('#nx').addEventListener('click',()=>openCase(cur+1));
+sp.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openCase(cur+1);if(e.key==='ArrowLeft')openCase(cur-1)});
+[sp,lb].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+
+$('#copy').addEventListener('click',async()=>{const c=$('#copied');try{await navigator.clipboard.writeText('lishaa15vijay@gmail.com');c.textContent='Copied!'}catch(_){c.textContent='Select it above'}setTimeout(()=>c.textContent='',1800)});
+
+if(reduce||location.hash){sortDesk()}else{layoutMess()}
+</script>
+</body>
+</html>
