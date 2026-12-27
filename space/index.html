@@ -80,41 +80,50 @@ section{position:relative}
 .sh p{margin:0;color:var(--soft);max-width:40ch}
 .sh .hand{color:var(--butter);font-size:28px;display:block;margin-bottom:4px}
 
-/* orbit */
-.orbit{position:relative;width:min(700px,100%);aspect-ratio:1/1;margin:0 auto 40px}
-.ring{position:absolute;left:50%;top:50%;border:1.5px dashed #F3EBDD38;border-radius:50%;translate:-50% -50%}
-.sun{position:absolute;left:50%;top:50%;translate:-50% -50%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#F2EFE9 50%,#BDBAB4);box-shadow:0 0 60px #F2EFE940, 0 0 0 12px #F0D78D14;display:grid;place-items:center;text-align:center;color:var(--night);font-weight:800;font-size:clamp(12px,1.6vw,16px);line-height:1.1;letter-spacing:-.02em}
-.sun span{font-family:var(--hand);font-size:1.3em;display:block;font-weight:700;letter-spacing:.03em}
-.arm{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin var(--t) linear infinite;animation-delay:var(--d)}
-@keyframes spin{to{rotate:360deg}}
-.orbit:hover .arm,.orbit:hover .planet{animation-play-state:paused}
-.planet{position:absolute;left:calc(var(--rad) * -1);top:0;translate:-50% -50%;animation:spin var(--t) linear infinite reverse;animation-delay:var(--d);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-.planet svg{width:var(--s);height:auto;overflow:visible;filter:url(#rough);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-.planet b{font-size:12px;font-weight:700;white-space:nowrap;background:#0D0D0Dcc;padding:3px 9px;border-radius:999px;transition:background .3s,color .3s}
-.planet:hover svg,.planet:focus-visible svg{transform:scale(1.18)}
-.planet:hover b,.planet:focus-visible b{background:var(--chalk);color:var(--night)}
-
-/* mission cards */
-.missions{display:grid;gap:28px}
-.mission{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--night2);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 30px 60px -36px #000;transition:transform .35s var(--ease),box-shadow .35s;scroll-margin-top:90px}
-.mission:hover{transform:translateY(-2px);box-shadow:0 40px 70px -36px #000, inset 0 0 0 1.5px #F2EFE9}
-.mission .view{position:relative;background:#1E1E1E;padding:34px;display:grid;place-items:center;min-height:330px;overflow:hidden}
-.mission .view::before{content:"";position:absolute;width:140%;aspect-ratio:1;border-radius:50%;border:1.5px dashed #ffffff40;left:-20%;top:55%}
-.mission .view img{position:relative;border-radius:10px;box-shadow:0 30px 50px -24px #0009;width:92%;filter:grayscale(1) contrast(1.05);transition:transform .7s var(--ease),filter .6s}
-.mission:hover .view img{filter:none}
-.mission:hover .view img{transform:translateY(-6px) scale(1.02)}
-.mission .log{padding:30px 32px 28px;display:flex;flex-direction:column}
-.mission .no{font-family:var(--hand);font-weight:700;font-size:24px;color:var(--chalk);letter-spacing:.04em}
-.mission .meta{font-size:12px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin:2px 0 12px}
-.mission h3{font-weight:800;font-size:clamp(24px,2.3vw,32px);letter-spacing:-.035em;line-height:1.08;margin:0 0 10px}
-.mission .sub{color:var(--soft);font-size:14.5px;margin:0 0 22px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
-.stat{background:#0D0D0D;border-radius:14px;padding:12px 12px 11px}
-.stat small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
-.stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--chalk);line-height:1.1}
-.stat span{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
-.go{margin-top:18px;font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center;color:var(--chalk)}
-.go i{font-style:normal;transition:transform .3s}.mission:hover .go i{transform:translateX(5px)}
+/* mission index: rows flood with paper ink from the pointer; a file card follows */
+.mx{position:relative;border-bottom:1px solid #F2EFE926}
+.mission{position:relative;isolation:isolate;display:grid;grid-template-columns:72px minmax(0,1fr) 190px 54px;align-items:center;gap:26px;padding:30px 12px;border-top:1px solid #F2EFE926;color:#F2EFE9;text-decoration:none;scroll-margin-top:90px;transition:opacity .4s}
+.mission .flood{position:absolute;inset:0;z-index:-1;background:#F2EFE9;clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+.mission:hover .flood,.mission:focus-visible .flood{clip-path:circle(160% at var(--x,50%) var(--y,50%))}
+.mission>*:not(.flood){mix-blend-mode:difference}
+.mx:hover .mission:not(:hover){opacity:.32}
+.mission .pl{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mission .pl svg{width:46px;height:46px;overflow:visible;filter:url(#rough);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.mission:hover .pl svg{transform:rotate(200deg) scale(1.12)}
+.mission .no{font-family:var(--hand);font-weight:700;font-size:22px;letter-spacing:.05em;line-height:1}
+.mission h3{margin:0;font-weight:800;font-size:clamp(30px,4.1vw,62px);line-height:.98;letter-spacing:-.045em;text-transform:uppercase;color:#F2EFE9;opacity:.34;transition:opacity .35s}
+.mission:hover h3,.mission:focus-visible h3{opacity:1}
+.mission .meta{display:block;margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.mission .key b{display:block;font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1}
+.mission .key small{display:block;font-size:13px;opacity:.75;margin-top:4px}
+.mission .arw{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #F2EFE9;display:grid;place-items:center;font-size:22px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mission:hover .arw{transform:rotate(-45deg)}
+.mission .mob{display:none}
+.pc{position:absolute;left:0;top:0;z-index:6;width:380px;pointer-events:none;background:#F2EFE9;color:#0D0D0D;border-radius:18px;padding:10px 10px 14px;box-shadow:0 0 0 2px #0D0D0D,0 40px 70px -24px #000d;opacity:0;will-change:transform}
+.pc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:11px;background:#ddd}
+.pc p{margin:12px 6px 10px;font-size:13.5px;line-height:1.45}
+.pc .st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 2px}
+.pc .st div{border-top:1.5px solid #0D0D0D;padding-top:7px}
+.pc .st small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.pc .st b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pc .st span{display:block;font-size:11px;opacity:.7;line-height:1.3}
+@media (hover:none) and (pointer:coarse),(max-width:820px){
+  .pc{display:none}
+  .mission{grid-template-columns:44px minmax(0,1fr) 40px;gap:14px;padding:26px 0}
+  .mission .key{display:none}
+  .mission .arw{width:40px;height:40px;font-size:17px}
+  .mission h3{font-size:clamp(26px,7vw,40px);opacity:1}
+  .mission .pl svg{width:36px;height:36px}
+  .mission .mob{display:block;grid-column:1/-1;mix-blend-mode:normal!important}
+  .mission .mob img{display:block;width:100%;border-radius:12px;margin:4px 0 14px;filter:grayscale(1);transition:filter .5s}
+  .mission.seen .mob img{filter:none;transition-delay:.4s}
+  .mission .mob p{margin:0 0 14px;color:var(--soft);font-size:14.5px}
+  .mission .mob .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mission .mob .st div{border-top:1.5px solid #F2EFE966;padding-top:8px}
+  .mission .mob small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .mission .mob b{display:block;font-size:17px;font-weight:800}
+  .mission .mob span{display:block;font-size:11.5px;color:var(--soft);line-height:1.3}
+}
 
 /* side quests */
 .quests{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -191,8 +200,6 @@ footer a{color:var(--soft)}
 @media (max-width:980px){
   .nav ul{display:none}
   .alt{display:none}
-  .mission{grid-template-columns:1fr}
-  .mission .view{min-height:0;padding:26px}
   .quests{grid-template-columns:1fr 1fr}
   .crew{grid-template-columns:1fr;gap:30px}
   .visor{width:200px}
@@ -203,10 +210,6 @@ footer a{color:var(--soft)}
   .wrap{width:calc(100% - 40px)}
   .sec{padding:90px 0 20px}
   .sh{flex-direction:column;align-items:start}
-  .stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
-  .stat{padding:10px 8px}.stat b{font-size:16px}.stat span{font-size:11px}
-  .mission .log{padding:22px 20px}
-  .planet b{font-size:10px;padding:2px 6px}
   .ghost{margin:10px 0 0}
   .hero{padding:110px 0 170px}
   .peek{top:74px;font-size:20px;white-space:nowrap}
@@ -249,11 +252,8 @@ footer a{color:var(--soft)}
 
 <section class="sec" id="missions" aria-labelledby="m-h">
   <div class="wrap">
-    <div class="sh"><div><span class="hand">Five missions so far</span><h2 id="m-h">My solar system of work</h2></div><p>Each planet is a project. Hover the system to pause it, or pick a planet to jump to its mission log.</p></div>
-    <div class="orbit rv" id="orbit">
-      <div class="sun"><div><span>home base</span>Lishaa</div></div>
-    </div>
-    <div class="missions" id="mlist"></div>
+    <div class="sh"><div><span class="hand">Five missions so far</span><h2 id="m-h">The mission log</h2></div><p>Dashboards, a web platform, a brand and an app. Each one opens its full case study.</p></div>
+    <div class="mx" id="mlist"></div>
   </div>
 </section>
 
@@ -347,16 +347,27 @@ function planetSVG(m){
   spots:'<circle cx="32" cy="46" r="6" fill="#ffffff50"/><circle cx="50" cy="30" r="4" fill="#ffffff50"/>'}[m.p];
   return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="24" fill="#F2EFE9" stroke="#0D0D0D" stroke-width="2.6"/>'+d.replace(/#ffffff66|#ffffff50|#00000030/g,'#0D0D0D').replace(/#F3EBDD/g,'#F2EFE9').replace(/#2A2420/g,'#F2EFE9')+'</svg>';
 }
-var orbit=$('#orbit'),R=[19,26,33,40,47],T=[38,52,66,84,102],S=['44px','52px','62px','56px','48px'];
-R.forEach(function(r,i){var ring=document.createElement('div');ring.className='ring';ring.style.width=ring.style.height=(r*2)+'%';orbit.appendChild(ring)});
-M.forEach(function(m,i){
-  var arm=document.createElement('div');arm.className='arm';var d=-(T[i]*i/5)+'s';arm.style.cssText='--t:'+T[i]+'s;--d:'+d;
-  var a=document.createElement('a');a.className='planet';a.href='#m-'+m.id;a.style.cssText='--t:'+T[i]+'s;--d:'+d+';--s:'+S[i];
-  a.innerHTML=planetSVG(m)+'<b>'+m.t+'</b>';arm.appendChild(a);orbit.appendChild(arm);
+var mx=$('#mlist');
+mx.innerHTML=M.map(function(m,i){var k=m.s[0],st='<div class="st">'+m.s.map(function(q){return '<div><small>'+q[0]+'</small><b>'+q[1]+'</b><span>'+q[2]+'</span></div>'}).join('')+'</div>';
+  return '<a class="mission rv" id="m-'+m.id+'" href="'+m.href+'" data-i="'+i+'"><span class="flood" aria-hidden="true"></span><span class="pl" aria-hidden="true">'+planetSVG(m)+'<span class="no">0'+(i+1)+'</span></span><span><h3>'+m.t+'</h3><span class="meta">'+m.meta+'</span></span><span class="key"><b>'+k[1]+'</b><small>'+k[2]+'</small></span><span class="arw" aria-hidden="true">→</span><span class="mob"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"><p>'+m.sub+'</p>'+st+'</span></a>'}).join('');
+var pc=document.createElement('div');pc.className='pc';pc.setAttribute('aria-hidden','true');pc.innerHTML='<img alt=""><p></p><div class="st"></div>';mx.appendChild(pc);
+M.forEach(function(m){var im=new Image();im.src=m.img});
+var C={x:0,y:0,tx:0,ty:0,o:0,to:0,i:-1,run:false};
+function fill(i){if(i===C.i)return;C.i=i;var m=M[i];pc.querySelector('img').src=m.img;pc.querySelector('p').textContent=m.sub;pc.querySelector('.st').innerHTML=m.s.map(function(q){return '<div><small>'+q[0]+'</small><b>'+q[1]+'</b><span>'+q[2]+'</span></div>'}).join('')}
+function aim(cx,cy){var b=mx.getBoundingClientRect(),x=cx-b.left,y=cy-b.top,w=380;C.tx=x+40+w>b.width?x-40-w:x+40;C.ty=Math.max(-60,Math.min(b.height-300,y-170))}
+function loop(){C.x+=(C.tx-C.x)*(still?1:.14);C.y+=(C.ty-C.y)*(still?1:.14);C.o+=(C.to-C.o)*(still?1:.18);
+  var r=Math.max(-7,Math.min(7,(C.tx-C.x)*.03));pc.style.opacity=C.o;pc.style.transform='translate('+C.x+'px,'+C.y+'px) rotate('+r+'deg) scale('+(.85+.15*C.o)+')';
+  if(Math.abs(C.tx-C.x)+Math.abs(C.ty-C.y)+Math.abs(C.to-C.o)>.3)requestAnimationFrame(loop);else C.run=false}
+function kick(){if(!C.run){C.run=true;requestAnimationFrame(loop)}}
+[].forEach.call(mx.querySelectorAll('.mission'),function(row){
+  function at(e){var b=row.getBoundingClientRect();row.style.setProperty('--x',(e.clientX-b.left)+'px');row.style.setProperty('--y',(e.clientY-b.top)+'px')}
+  row.addEventListener('pointerenter',function(e){at(e);fill(+row.dataset.i);if(C.to===0){aim(e.clientX,e.clientY);C.x=C.tx;C.y=C.ty+30}C.to=1;kick()});
+  row.addEventListener('pointerleave',at);
+  row.addEventListener('focus',function(){var b=row.getBoundingClientRect(),q=mx.getBoundingClientRect();row.style.setProperty('--x','20%');row.style.setProperty('--y','50%');fill(+row.dataset.i);C.tx=b.width-560;C.ty=b.top-q.top-120;C.to=1;kick()});
+  row.addEventListener('blur',function(){C.to=0;kick()});
 });
-function sizeOrbit(){var w=orbit.offsetWidth;[].forEach.call(orbit.querySelectorAll('.planet'),function(p,i){p.style.setProperty('--rad',(w*R[i]/100)+'px')})}
-sizeOrbit();addEventListener('resize',sizeOrbit);
-$('#mlist').innerHTML=M.map(function(m,i){return '<a class="mission rv" id="m-'+m.id+'" href="'+m.href+'" style="--c:'+m.c+';--c2:'+m.c2+'"><div class="view"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"></div><div class="log"><span class="no">Mission 0'+(i+1)+'</span><span class="meta">'+m.meta+'</span><h3>'+m.t+'</h3><p class="sub">'+m.sub+'</p><div class="stats">'+m.s.map(function(s){return '<div class="stat"><small>'+s[0]+'</small><b>'+s[1]+'</b><span>'+s[2]+'</span></div>'}).join('')+'</div><span class="go">Read the mission log <i>→</i></span></div></a>'}).join('');
+mx.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;aim(e.clientX,e.clientY);kick()});
+mx.addEventListener('pointerleave',function(){C.to=0;kick()});
 
 /* postcards */
 var ART=[['bhelpuri','The bhel puri uncle'],['veena','Outside Veena Stores'],['laddoo',"Kokila's laddoo stall"],['ajji','Ajji, feeding time'],['bakery','Iyengar Bakery'],['sweet','Aunty with sweets'],['basket','The vegetable basket'],['pillows','The pillow seller'],['market','Market day'],['bowl','A bowl on his head']];
@@ -380,7 +391,7 @@ m.addEventListener('mouseleave',function(){m.classList.add('settled');setTimeout
 function count(b){var t=b.textContent,ar=t.indexOf('→')>-1,mt=ar?t.match(/(\d+)\s*→\s*(\d+)/):t.match(/(\d+)/);if(!mt||still)return;
   var from=ar?+mt[1]:0,to=ar?+mt[2]:+mt[1],pre=ar?t.slice(0,t.lastIndexOf(mt[2])):t.slice(0,mt.index),post=ar?t.slice(t.lastIndexOf(mt[2])+mt[2].length):t.slice(mt.index+mt[1].length),t0=null,dur=ar?900:1300;
   function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);b.textContent=pre+Math.round(from+(to-from)*e)+post;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('seen');io.unobserve(e.target);if(e.target.classList.contains('mission'))[].forEach.call(e.target.querySelectorAll('.stat b'),function(b,j){setTimeout(function(){count(b)},300+j*200)})})},{rootMargin:'0px 0px -10% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('seen');io.unobserve(e.target);if(e.target.classList.contains('mission'))[].forEach.call(e.target.querySelectorAll('.key b,.mob b'),function(b,j){setTimeout(function(){count(b)},300+j*200)})})},{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var sig=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ping',e.isIntersecting)})},{threshold:.4});sig.observe($('#signal'));
 var head=$('#top'),dot=$('#altdot'),km=$('#altkm');
