@@ -26,8 +26,9 @@ img{max-width:100%;height:auto;display:block}
 .hand{font-family:var(--hand);font-weight:700;letter-spacing:.03em}
 
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s}
-header.solid{background:#1B2340e6;backdrop-filter:blur(8px)}
+header{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:difference;color:#F2EDE4}
+.nav ul a{color:#F2EDE4!important;opacity:.8}.nav ul a:hover{opacity:1}.earth{color:#F2EDE4!important;opacity:.75}
+.nav ul a::after{background:#F2EDE4!important}.logo i{background:#F2EDE4!important;box-shadow:none!important}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
 .logo{font-weight:800;letter-spacing:-.03em;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 4px #F0D78D33;animation:blink 3s infinite}
@@ -38,37 +39,41 @@ header.solid{background:#1B2340e6;backdrop-filter:blur(8px)}
 .nav ul a:hover{color:var(--chalk)}.nav ul a:hover::after{transform:none}
 .earth{font-size:12.5px;color:var(--soft)}
 
-/* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;z-index:2;pointer-events:none}
-.hero .wrap a,.hero .wrap .messy{pointer-events:auto}
-.kicker{font-family:var(--hand);font-weight:700;font-size:32px;color:var(--butter);margin:0 0 10px;letter-spacing:.04em}
-h1{font-weight:800;font-size:clamp(40px,5.2vw,76px);line-height:1.02;letter-spacing:-.045em;margin:0;max-width:14ch}
+/* hero: paper with liquid ink that reveals space */
+.hero{position:relative;min-height:max(100vh,720px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F2EDE4;color:#000;text-align:center;cursor:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+#ink,#sky,#hid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ink circle,#ink rect{fill:#141A31}
+#hid{overflow:visible}
+#hid g{fill:none;stroke:#F2EDE4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#hid .f{fill:#F2EDE4;stroke:none}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.hero .wrap a,.hero .wrap .messy{pointer-events:auto;cursor:pointer}
+.dif{mix-blend-mode:difference;color:#F2EDE4}
+.kicker{font-family:var(--hand);font-weight:700;font-size:30px;margin:0 0 14px;letter-spacing:.05em}
+h1{font-weight:800;font-size:clamp(44px,6.3vw,98px);line-height:.94;letter-spacing:-.055em;margin:0;max-width:12.5ch}
+h1 .dif{display:inline}
 h1 em{font-style:normal;color:var(--berry)}
-.lede{color:var(--soft);font-size:16.5px;max-width:48ch;margin:24px 0 30px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--chalk);color:var(--night);font-weight:700;font-size:14.5px;text-decoration:none;padding:14px 22px;border-radius:999px;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:var(--butter)}.btn:active{transform:scale(.97)}
+.lede{font-size:16px;max-width:44ch;margin:26px auto 30px;opacity:.85}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#141A31;color:#F2EDE4;font-weight:700;font-size:14.5px;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 0 0 1.5px #F2EDE4;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--berry)}.btn:active{transform:scale(.97)}
 .btn svg{width:16px;height:16px;transition:transform .3s}.btn:hover svg{transform:translateY(-3px) rotate(-20deg)}
-.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:8px}
-.ghost:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--chalk)}
-.chart-note{position:absolute;z-index:2;font-family:var(--hand);font-weight:700;font-size:26px;color:var(--butter);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
-.chart-note.on{opacity:1}
-.moon{position:absolute;right:6%;top:13%;width:120px;z-index:1;filter:url(#rough);animation:bob 9s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -10px}}
-.scrolly{position:absolute;bottom:26px;left:50%;translate:-50% 0;z-index:2;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--faint);text-align:center}
-.scrolly span{display:block;width:2px;height:34px;margin:4px auto 0;background:linear-gradient(var(--faint),transparent);animation:drop 2s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ghost{background:transparent;color:#F2EDE4;box-shadow:inset 0 0 0 1.5px #F2EDE4;mix-blend-mode:difference}
+.ghost:hover{background:transparent;box-shadow:inset 0 0 0 2px #F2EDE4}
+.peek{position:absolute;left:50%;top:84px;translate:-50% 0;font-family:var(--hand);font-weight:700;font-size:22px;letter-spacing:.05em;pointer-events:none;transition:opacity .6s}
+.peek.gone{opacity:0}
+.cur{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#F2EDE4;mix-blend-mode:difference;pointer-events:none;z-index:3}
 .messy .l{display:inline-block;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .9s cubic-bezier(.3,1.5,.5,1) calc(.5s + var(--i)*45ms)}
 .messy.settled .l{transform:none}
 .messy.shake .l{transition-delay:calc(var(--i)*15ms);transition-duration:.35s}
 .messy .wd{display:inline-block;white-space:nowrap}
 
 /* altitude meter */
-.alt{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
-.alt .bar{width:2px;height:180px;background:repeating-linear-gradient(var(--line) 0 2px,transparent 2px 12px);position:relative}
-.alt .bar i{position:absolute;left:50%;translate:-50% 0;top:0;width:12px;height:12px;border-radius:50%;background:var(--butter);box-shadow:0 0 12px #F0D78D99}
-.alt b{color:var(--chalk);font-weight:600;font-variant-numeric:tabular-nums}
+.alt{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:30;mix-blend-mode:difference;color:#F2EDE4!important;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
+.alt .bar{width:2px;height:180px;background:repeating-linear-gradient(#F2EDE455 0 2px,transparent 2px 12px);position:relative}
+.alt .bar i{position:absolute;left:50%;translate:-50% 0;top:0;width:10px;height:10px;border-radius:50%;background:#F2EDE4}
+.alt b{color:#F2EDE4;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* section heads */
 section{position:relative}
@@ -185,7 +190,6 @@ footer a{color:var(--soft)}
 @media (max-width:980px){
   .nav ul{display:none}
   .alt{display:none}
-  .moon{width:58px;right:5%;top:76px}
   .mission{grid-template-columns:1fr}
   .mission .view{min-height:0;padding:26px}
   .quests{grid-template-columns:1fr 1fr}
@@ -203,11 +207,11 @@ footer a{color:var(--soft)}
   .mission .log{padding:22px 20px}
   .planet b{font-size:10px;padding:2px 6px}
   .ghost{margin:10px 0 0}
-  .hero{align-items:flex-start;padding:120px 0 250px}
+  .hero{padding:110px 0 170px}
+  .peek{top:74px;font-size:20px;white-space:nowrap}
   .kicker{font-size:26px}
   .planet b{display:none}
   .sun span{display:none}
-  .scrolly{display:none}
   .card{flex-basis:210px}
   .strip{padding:10px 24px 24px}
   .window{border-radius:26px}
@@ -228,17 +232,18 @@ footer a{color:var(--soft)}
 <div class="alt" aria-hidden="true"><span>ALT</span><div class="bar"><i id="altdot"></i></div><b id="altkm">0 km</b></div>
 
 <main>
-<section class="hero" aria-labelledby="h1">
+<section class="hero" aria-labelledby="h1" id="hero">
+  <svg id="ink" aria-hidden="true"><defs><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 40 -18" result="m"/><feFlood flood-color="#141A31"/><feComposite in2="m" operator="in"/></filter></defs><g filter="url(#goo)" id="blobs"></g></svg>
   <canvas id="sky" aria-hidden="true"></canvas>
-  <svg class="moon" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#F3EBDD"/><path d="M60 8 a52 52 0 0 1 0 104 a40 52 0 0 0 0-104" fill="#D9CFBE"/><circle cx="42" cy="44" r="9" fill="none" stroke="#B9AE9B" stroke-width="2.4"/><circle cx="70" cy="74" r="13" fill="none" stroke="#B9AE9B" stroke-width="2.4"/><circle cx="76" cy="36" r="5" fill="none" stroke="#B9AE9B" stroke-width="2.4"/><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2420" stroke-width="2.6"/></svg>
-  <p class="chart-note" id="note">your data, sorted ↗</p>
+  <svg id="hid" aria-hidden="true"></svg>
   <div class="wrap">
-    <p class="kicker">Mission log of a product designer</p>
-    <h1 id="h1">I turn <span class="messy" aria-label="messy data">messy data</span> into products people <em>actually understand.</em></h1>
-    <p class="lede">I'm Lishaa, a multidisciplinary designer in Bengaluru, specialising in product and UX design. 2.5 years of dashboards, web platforms and brands. Open to full-time roles and freelance.</p>
-    <a class="btn" href="#missions">See my missions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM9 17l-2 4M15 17l2 4M12 10v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
+    <p class="kicker dif">Mission log of a product designer</p>
+    <h1 id="h1"><span class="dif">I turn </span><span class="messy dif" aria-label="messy data">messy data</span><span class="dif"> into products people </span><em>actually understand.</em></h1>
+    <p class="lede dif">I'm Lishaa, a multidisciplinary designer in Bengaluru, specialising in product and UX design. 2.5 years of dashboards, web platforms and brands. Open to full-time roles and freelance.</p>
+    <div class="btns"><a class="btn" href="#missions">See my missions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM9 17l-2 4M15 17l2 4M12 10v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Open résumé</a></div>
   </div>
-  <div class="scrolly" aria-hidden="true">launch<span></span></div>
+  <p class="peek dif" id="peek" aria-hidden="true">move around to look into space</p>
+  <span class="cur" id="cur" aria-hidden="true"></span>
 </section>
 
 <section class="sec" id="missions" aria-labelledby="m-h">
@@ -381,32 +386,61 @@ var head=$('#top'),dot=$('#altdot'),km=$('#altkm');
 function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight,p=h>0?y/h:0;head.classList.toggle('solid',y>40);dot.style.top=(p*168)+'px';km.textContent=Math.round(p*408).toLocaleString('en-IN')+' km'}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* the sky: messy data dots drift, then some join into a rising constellation chart */
-var cv=$('#sky'),cx=cv.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),dots=[],stars=[],targets=[],t0=performance.now(),mouse={x:-999,y:-999};
-function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  var narrow=W<640,x0=narrow?W*.08:W*.56,x1=narrow?W*.9:W*.93,yb=narrow?H-50:H*.74,yt=narrow?H-200:H*.3,v=[0,.18,.12,.38,.3,.55,.5,.82,1];
-  targets=v.map(function(f,i){return{x:x0+(x1-x0)*i/(v.length-1),y:yb-(yb-yt)*f}});
-  var n=$('#note');n.style.left=(targets[targets.length-1].x-170)+'px';n.style.top=(targets[targets.length-1].y-46)+'px'}
+/* hero: liquid ink blobs (gooey metaballs) reveal a hidden sky */
+var hero=$('#hero'),cv=$('#sky'),cx=cv.getContext('2d'),blobsG=$('#blobs'),ink=$('#ink'),hid=$('#hid'),cur=$('#cur'),peek=$('#peek');
+var W,H,U,dpr=Math.min(2,devicePixelRatio||1),stars=[],targets=[],t0=performance.now();
+var P={x:-1,y:-1,tx:0,ty:0,on:false,last:0},drops=[];
+var NS='http://www.w3.org/2000/svg';
+/* anchor blobs frame the headline like a composition: x,y as share of the hero, r as share of unit */
+var A=[[.08,.26,.20],[.9,.16,.17],[.86,.74,.15],[.16,.84,.16],[.5,1.04,.17],[.3,1.08,.14],[.72,1.06,.15],[.98,1,.12],[.0,1.0,.12]];
+var circles=A.map(function(){var c=document.createElementNS(NS,'circle');blobsG.appendChild(c);return c});
+var band=document.createElementNS(NS,'rect');blobsG.appendChild(band);
+var curC=document.createElementNS(NS,'circle');blobsG.appendChild(curC);
+var dropC=[0,1,2,3,4].map(function(){var c=document.createElementNS(NS,'circle');c.setAttribute('r',0);blobsG.appendChild(c);return c});
+/* hidden doodles, in paper colour: only visible where ink flows */
+function doodles(){
+  var u=U;function g(x,y,sc,inner){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+inner+'</g>'}
+  var planet='<circle cx="0" cy="0" r="34"/><path d="M-22 -12 q22 8 44 0 M-28 6 q28 10 56 0"/><ellipse cx="0" cy="0" rx="62" ry="15" transform="rotate(-16)"/>';
+  var moon='<circle cx="0" cy="0" r="40"/><circle cx="-12" cy="-10" r="8"/><circle cx="14" cy="14" r="11"/><circle cx="16" cy="-18" r="4"/><path d="M-30 20 a40 40 0 0 0 30 20"/>';
+  var astro='<circle cx="0" cy="-34" r="22"/><path d="M-13 -40 h26 a6 6 0 0 1 0 14 h-26 a6 6 0 0 1 0-14z"/><path d="M-22 -10 q22 -8 44 0 l6 44 h-56z"/><path d="M-22 0 l-26 -18 M22 0 l24 16 M-14 34 l-6 30 M12 34 l8 30"/><rect x="-12" y="6" width="24" height="14" rx="3"/><path d="M26 -10 c 30 -20 50 10 70 -6"/>';
+  var ufo='<ellipse cx="0" cy="0" rx="46" ry="12"/><path d="M-22 -6 a22 18 0 0 1 44 0"/><circle cx="-24" cy="2" r="2.5" class="f"/><circle cx="0" cy="4" r="2.5" class="f"/><circle cx="24" cy="2" r="2.5" class="f"/><path d="M-20 12 l-22 60 M20 12 l22 60 M-8 14 l-6 56 M8 14 l6 56" stroke-dasharray="2 7"/>';
+  var rocket='<path d="M0 -50 c16 14 18 40 12 62 h-24 c-6 -22 -4 -48 12 -62z"/><circle cx="0" cy="-14" r="7"/><path d="M-12 6 l-14 18 l14 -4 M12 6 l14 18 l-14 -4"/><path d="M-6 14 q6 20 0 30 q-6 -10 0 -30 M6 14 q-6 20 0 30" stroke-dasharray="3 5"/>';
+  var scope='<path d="M-40 -6 l70 -26 l6 14 l-70 26z"/><path d="M-6 6 l-22 50 M-2 6 l0 52 M2 6 l22 50"/><circle cx="-1" cy="4" r="4"/>';
+  var sparks='';[[.32,.2],[.66,.12],[.42,.7],[.6,.78],[.2,.55],[.76,.45],[.05,.62],[.94,.42]].forEach(function(q){var x=q[0]*W,y=q[1]*H;sparks+='<path d="M'+x+' '+(y-8)+' L'+x+' '+(y+8)+' M'+(x-8)+' '+y+' L'+(x+8)+' '+y+'"/>'});
+  var sc=Math.max(.6,Math.min(1.3,U/900));
+  hid.innerHTML='<g>'+g(.1*W,.27*H,sc,moon)+g(.67*W,.13*H,sc*.9,planet)+g(.92*W,.47*H,sc*.85,astro)+g(.25*W,.6*H,sc*.85,ufo)+g(.31*W,.14*H,sc*.7,rocket)+g(.7*W,.9*H,sc*.9,scope)+sparks+'</g>';
+}
+function size(){var b=hero.getBoundingClientRect();W=b.width;H=b.height;U=W<640?W*1.5:Math.min(W,H*1.35);ink.setAttribute('viewBox','0 0 '+W+' '+H);hid.setAttribute('viewBox','0 0 '+W+' '+H);
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  band.setAttribute('x',-50);band.setAttribute('y',H-26);band.setAttribute('width',W+100);band.setAttribute('height',80);
+  var nar=W<640,x0=nar?W*.1:W*.3,x1=nar?W*.78:W*.64,yb=H-40,yt=H-120,v=[0,.2,.12,.42,.34,.62,.55,1];targets=v.map(function(f,i){return{x:x0+(x1-x0)*i/(v.length-1),y:yb-(yb-yt)*f}});
+  stars=[];for(var i=0;i<160;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6});
+  doodles();if(!P.on){P.x=W*.5;P.y=H*.5}
+  if(matchMedia('(hover: none)').matches)peek.textContent='drag your finger to look into space'}
 size();addEventListener('resize',size);
-for(var i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6});
-for(var j=0;j<90;j++)dots.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+1.6,c:['#EE6A57','#F0D78D','#A6C79A','#9FD0E2','#F3EBDD'][j%5],tg:j<9?j:-1});
-cv.parentNode.addEventListener('pointermove',function(e){var b=cv.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top});
-cv.parentNode.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
-var noteOn=false,running=true;
-new IntersectionObserver(function(es){running=es[0].isIntersecting;if(running)requestAnimationFrame(frame)}).observe(cv);
+hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();P.tx=e.clientX-b.left;P.ty=e.clientY-b.top;if(!P.on){P.x=P.tx;P.y=P.ty}P.on=true;P.last=performance.now();peek.classList.add('gone');cur.style.opacity=1});
+hero.addEventListener('pointerleave',function(){P.on=false;cur.style.opacity=0});
+hero.addEventListener('pointerdown',function(e){var b=hero.getBoundingClientRect();drops.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()});if(drops.length>5)drops.shift()});
+var running=true;new IntersectionObserver(function(es){running=es[0].isIntersecting;if(running)requestAnimationFrame(frame)}).observe(hero);
 function frame(now){
-  var t=(now-t0)/1000,sort=Math.min(1,Math.max(0,(t-1.2)/1.6)),ease=sort<.5?2*sort*sort:1-Math.pow(-2*sort+2,2)/2;
-  cx.clearRect(0,0,W,H);
-  stars.forEach(function(s){cx.globalAlpha=.35+.35*Math.sin(t*1.5+s.p);cx.fillStyle='#F3EBDD';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()});cx.globalAlpha=1;
-  dots.forEach(function(d){
-    if(!still){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>W)d.vx*=-1;if(d.y<0||d.y>H)d.vy*=-1}
-    var dx=d.x-mouse.x,dy=d.y-mouse.y,dist=Math.hypot(dx,dy);if(dist<110&&dist>0){d.x+=dx/dist*1.6;d.y+=dy/dist*1.6}
-    var x=d.x,y=d.y;if(d.tg>-1){var g=targets[d.tg];x=d.x+(g.x-d.x)*ease;y=d.y+(g.y-d.y)*ease;if(ease>=1){x=g.x+Math.sin(t*2+d.tg)*1.5;y=g.y+Math.cos(t*2+d.tg)*1.5}d.px=x;d.py=y}
-    cx.globalAlpha=d.tg>-1?1:.55;cx.fillStyle=d.c;cx.beginPath();cx.arc(x,y,d.tg>-1?d.r+1.6:d.r,0,7);cx.fill();
-  });cx.globalAlpha=1;
-  if(ease>=1){var lp=Math.min(1,(t-2.8)/1.4);if(lp>0){cx.strokeStyle='#F0D78D';cx.lineWidth=2;cx.setLineDash([2,6]);cx.lineCap='round';cx.beginPath();var segs=(targets.length-1)*lp;for(var s=0;s<=Math.floor(segs)&&s<targets.length;s++){var p=targets[s];s?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)}var fi=Math.floor(segs);if(fi<targets.length-1){var a=targets[fi],b=targets[fi+1],f=segs-fi;cx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f)}cx.stroke();cx.setLineDash([]);
-    targets.forEach(function(p,i){if(i<=segs){cx.strokeStyle='#F0D78D55';cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,9+Math.sin(t*3+i)*1.5,0,7);cx.stroke()}});
-    if(lp>=1&&!noteOn){noteOn=true;$('#note').classList.add('on')}}}
+  var t=(now-t0)/1000;
+  /* anchors breathe and drift */
+  A.forEach(function(a,i){var dx=Math.sin(t*.23+i*1.7)*.025,dy=Math.cos(t*.19+i*2.3)*.03,dr=1+Math.sin(t*.4+i)*.08;circles[i].setAttribute('cx',(a[0]+dx)*W);circles[i].setAttribute('cy',(a[1]+dy)*H);circles[i].setAttribute('r',a[2]*U*dr)});
+  /* cursor blob: follows the pointer with a lag; wanders when idle */
+  if(!P.on){P.tx=W*(.5+.32*Math.sin(t*.31));P.ty=H*(.5+.28*Math.sin(t*.53+1))}
+  var k=P.on?.12:.03;P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+  var sp=Math.min(1,Math.hypot(P.tx-P.x,P.ty-P.y)/200);
+  curC.setAttribute('cx',P.x);curC.setAttribute('cy',P.y);curC.setAttribute('r',U*(.11+sp*.03));
+  cur.style.transform='translate('+P.tx+'px,'+P.ty+'px)';
+  drops.forEach(function(d,i){var a=(now-d.t)/1000,r=a<.25?a/.25:Math.max(0,1-(a-.25)/2.4);dropC[i].setAttribute('cx',d.x);dropC[i].setAttribute('cy',d.y);dropC[i].setAttribute('r',U*.085*r)});
+  /* sky: stars and the data constellation, drawn in paper colour so they only show inside the ink */
+  cx.clearRect(0,0,W,H);cx.fillStyle='#F2EDE4';
+  stars.forEach(function(s){cx.globalAlpha=.4+.45*Math.sin(t*1.6+s.p);cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});cx.globalAlpha=1;
+  var lp=Math.min(1,Math.max(0,(t-.8)/2));cx.strokeStyle='#F2EDE4';cx.lineWidth=1.6;cx.setLineDash([2,6]);cx.lineCap='round';cx.beginPath();
+  var segs=(targets.length-1)*lp;for(var s2=0;s2<=Math.floor(segs)&&s2<targets.length;s2++){var q=targets[s2];s2?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}
+  var fi=Math.floor(segs);if(fi<targets.length-1){var aa=targets[fi],bb=targets[fi+1],ff=segs-fi;cx.lineTo(aa.x+(bb.x-aa.x)*ff,aa.y+(bb.y-aa.y)*ff)}cx.stroke();cx.setLineDash([]);
+  targets.forEach(function(q,i){if(i>segs)return;cx.fillStyle=i===targets.length-1?'#EE6A57':'#F2EDE4';cx.beginPath();cx.arc(q.x,q.y,3.6,0,7);cx.fill();cx.strokeStyle='#F2EDE466';cx.lineWidth=1;cx.beginPath();cx.arc(q.x,q.y,9+Math.sin(t*3+i)*1.5,0,7);cx.stroke()});
+  if(lp>=1){var L=targets[targets.length-1],nr=W<640;cx.font='700 22px "Amatic SC"';cx.fillStyle='#F2EDE4';cx.textAlign=nr?'right':'left';cx.fillText('your data, sorted ↗',nr?L.x-14:L.x+16,nr?L.y-14:L.y+6);cx.textAlign='left'}
   if(running&&!still)requestAnimationFrame(frame);
 }
 if(still){t0=performance.now()-10000}
