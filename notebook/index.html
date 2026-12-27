@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lishaa Vijay · Product & UX Designer, Bengaluru</title>
+<meta name="description" content="Lishaa Vijay is a multidisciplinary designer in Bengaluru, specialising in product and UX design: data dashboards, web platforms, brands and illustration.">
+<meta property="og:title" content="Lishaa Vijay · Product & UX Designer">
+<meta property="og:description" content="Dashboards, web platforms, brands and Bengaluru sketches.">
+<meta property="og:image" content="../assets/79fe789ff45df83be8c98b54914b006f.webp">
+<meta name="theme-color" content="#F5EEE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5EEE2; --card:#FFFBF4; --ink:#2B2420; --soft:#6E6158; --berry:#C74738; --berry-d:#A8372A;
+  --leaf:#637B48; --butter:#F0D78D; --sky:#CFE6E8; --line:#E6D9C4;
+  --sh:0 2px 0 #d9b981, 0 14px 24px -14px #7d5a3c88;
+  --sh-h:0 2px 0 #d9b981, 0 22px 34px -16px #7d5a3c99;
+  --hand:'Amatic SC', cursive; --sans:'Plus Jakarta Sans', system-ui, sans-serif;
+  --wrap:min(1160px, 100% - 48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(#d9c9ae 1px, transparent 1.2px);background-size:22px 22px;background-position:-11px -11px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:8px}
+.hand{font-family:var(--hand);font-weight:700;letter-spacing:.02em}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,238,226,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--berry);display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--hand);font-size:22px;line-height:1;padding-top:2px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .2s}
+.nav a:hover{background:#fff7}
+.nav a.cv{background:var(--ink);color:#fff;margin-left:6px}
+.nav a.cv:hover{background:var(--berry)}
+@media (max-width:760px){.nav a:not(.cv){display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hi{font-family:var(--hand);font-size:34px;color:var(--berry);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.hi svg{width:48px;height:22px}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;font-weight:800;max-width:15ch}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.36em;overflow:visible}
+h1 .u path{stroke:var(--berry);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s .7s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:52ch;margin:0 0 26px}
+.lede b{color:var(--ink);font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.facts li{background:var(--card);box-shadow:var(--sh);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.facts li.open{background:#E6F0DA;color:#3F5A26}
+.facts li.open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5E8C3A;margin-right:8px;box-shadow:0 0 0 0 #5E8C3A88;animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #5E8C3A00}100%{box-shadow:0 0 0 0 #5E8C3A00}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;transition:transform .18s, box-shadow .18s, background .2s;min-height:48px}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.p{background:var(--berry);color:#fff;box-shadow:0 2px 0 var(--berry-d),0 14px 22px -12px #c7473899}
+.btn.p:hover{background:var(--berry-d);transform:translateY(-2px)}
+.btn.g{background:var(--card);box-shadow:var(--sh)}
+.btn.g:hover{transform:translateY(-2px);box-shadow:var(--sh-h)}
+
+.me{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:.82}
+.me .photo{position:absolute;inset:4% 12% 0 12%;transform:rotate(-3deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.me .photo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 20px #7d5a3c55)}
+.me:hover .photo{transform:rotate(1deg) scale(1.02)}
+.me .tape{position:absolute;top:2%;left:50%;width:86px;height:26px;margin-left:-43px;background:repeating-linear-gradient(45deg,#f2b8b0aa 0 7px,#f7d2ccaa 7px 14px);transform:rotate(-6deg);z-index:2;border-radius:2px}
+.st{position:absolute;z-index:3;filter:drop-shadow(0 6px 8px #7d5a3c44);animation:bob 4s ease-in-out infinite}
+.st img{width:100%}
+.me .s1{width:30%;left:-8%;bottom:16%;animation-delay:-1s}
+.me .s2{width:24%;right:-6%;top:22%;animation-delay:-2.4s}
+.me .s3{width:26%;right:-4%;bottom:2%;animation-delay:-.4s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(3deg)}}
+.me .note{position:absolute;left:-4%;top:6%;font-family:var(--hand);font-size:24px;color:var(--berry);transform:rotate(-8deg);line-height:1;z-index:3}
+.me .note svg{display:block;width:44px;height:30px;margin:2px 0 0 30px}
+@media (max-width:860px){
+  .hero{padding:30px 0 24px}
+  .hero .wrap{grid-template-columns:1fr;gap:24px}
+  .me{order:-1;width:150px;justify-self:start;margin-bottom:-6px}
+  .me .note{display:none}
+}
+[data-in]{opacity:0;transform:translateY(14px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+[data-in="2"]{animation-delay:.12s}[data-in="3"]{animation-delay:.24s}[data-in="4"]{animation-delay:.36s}[data-in="5"]{animation-delay:.48s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* ---------- section heads ---------- */
+section{padding:64px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0;font-weight:800}
+.sh .k{font-family:var(--hand);font-size:28px;color:var(--berry);display:block;line-height:1;margin-bottom:6px}
+.sh p{margin:0;color:var(--soft);max-width:46ch}
+
+/* ---------- work: stacked cards ---------- */
+#work{padding-top:24px;padding-bottom:96px}
+.stack{display:grid;gap:28px}
+.case{position:sticky;top:calc(84px + var(--n) * 14px);display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border-radius:26px;box-shadow:var(--sh);overflow:hidden;text-decoration:none;color:inherit;min-height:440px;transition:box-shadow .25s, transform .25s}
+.case:hover{box-shadow:var(--sh-h)}
+.case .pic{position:relative;overflow:hidden;background:var(--bg,#CFE6E8);display:grid;place-items:center;padding:34px}
+.case .pic img{width:100%;height:auto;border-radius:12px;box-shadow:0 18px 30px -16px #2b242066;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.case:hover .pic img{transform:scale(1.03)}
+.case .pic .num{position:absolute;left:22px;top:16px;font-family:var(--hand);font-size:26px;color:#2b2420aa}
+.case .txt{padding:38px 40px 34px;display:flex;flex-direction:column;gap:14px;position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meta span+span::before{content:"·";margin-right:10px;color:#c9b79c}
+.case h3{font-size:clamp(24px,2.3vw,32px);line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800}
+.case p{margin:0;color:var(--soft)}
+.out{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 0}
+.out div{background:var(--paper);border-radius:14px;padding:12px 14px}
+.out b{display:block;font-size:24px;line-height:1.1;font-weight:800;color:var(--berry);letter-spacing:-.02em}
+.out span{font-size:13.5px;line-height:1.35;color:var(--soft);display:block;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#F1E6D3}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--berry);margin-top:4px}
+.go svg{width:18px;height:18px;transition:transform .2s}
+.case:hover .go svg{transform:translateX(4px)}
+.go u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.case:hover .go u{background-size:100% 2px}
+.case .doodle{position:absolute;right:18px;top:-6px;width:74px;transform:rotate(8deg);filter:drop-shadow(0 6px 8px #7d5a3c33);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.case:hover .doodle{transform:rotate(-4deg) translateY(-4px)}
+.margin{font-family:var(--hand);font-size:22px;color:var(--leaf);line-height:1.1;transform:rotate(-2deg);margin-top:2px}
+@media (max-width:900px){
+  .case{position:relative;top:auto;grid-template-columns:1fr;min-height:0}
+  .case .pic{padding:22px}
+  .case .txt{padding:24px 22px 26px}
+  .case .doodle{width:58px;top:-26px}
+}
+@media (max-width:420px){.out{grid-template-columns:1fr 1fr}.out b{font-size:20px}}
+
+/* ---------- play ---------- */
+.play{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
+.pc:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.pc .im{aspect-ratio:4/3;overflow:hidden;background:#eee}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover .im img{transform:scale(1.04)}
+.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc small{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.pc h3{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+.pc p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.5}
+.pc .go{font-size:15px;margin-top:auto;padding-top:6px}
+.pc:hover .go svg{transform:translateX(4px)}
+@media (max-width:1000px){.play{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.play{grid-template-columns:1fr}}
+
+/* ---------- sketchbook ---------- */
+.sk{background:#EFE3CF;position:relative;overflow:hidden}
+.sk::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#cdb791 1px,transparent 1.2px);background-size:22px 22px;opacity:.7;pointer-events:none}
+.sk .wrap{position:relative}
+.reel{display:flex;gap:26px;overflow-x:auto;padding:18px 24px 34px;margin:0 calc((100vw - 100%) / -2);padding-inline:max(24px, calc((100vw - 1160px) / 2));scroll-snap-type:x mandatory;scrollbar-width:thin}
+.pol{flex:0 0 auto;width:230px;background:#fff;padding:12px 12px 42px;box-shadow:0 2px 0 #e2d4bd,0 16px 22px -14px #7d5a3c99;transform:rotate(var(--r,-2deg));scroll-snap-align:center;position:relative;border:0;cursor:zoom-in;font:inherit;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.pol:hover{transform:rotate(0) translateY(-6px)}
+.pol img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:8px;font-family:var(--hand);font-size:22px;text-align:center;color:var(--ink)}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;transform:rotate(-4deg);background:repeating-linear-gradient(90deg,#b9d3a0bb 0 8px,#d4e6c2bb 8px 16px);z-index:2}
+.pol:nth-child(2n)::before{background:repeating-linear-gradient(90deg,#f2b8b0bb 0 8px,#f7d2ccbb 8px 16px)}
+.hint{font-family:var(--hand);font-size:24px;color:var(--soft);margin:0}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh}
+dialog.lb::backdrop{background:#2b2420dd}
+dialog.lb img{max-height:84vh;width:auto;height:auto;margin:auto;border:12px solid #fff;border-bottom-width:46px;box-shadow:0 30px 60px -20px #000a}
+dialog.lb p{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-size:26px;margin:0}
+dialog.lb .x{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:var(--berry);color:#fff;font-size:24px;cursor:pointer}
+
+/* ---------- about ---------- */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:32px}
+.panel h3{margin:0 0 12px;font-size:20px;font-weight:800}
+.panel p{margin:0 0 14px;color:var(--soft)}
+.panel p:last-child{margin-bottom:0}
+.do{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.do li{background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:600}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.path li{position:relative;padding:0 0 20px 32px}
+.path li:last-child{padding-bottom:0}
+.path li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 4px var(--berry)}
+.path li.past::before{box-shadow:inset 0 0 0 4px #CDBFA8}
+.path b{display:block;font-weight:700}
+.path small{display:block;color:var(--soft);font-size:14px}
+.away{display:flex;align-items:center;gap:18px;margin-top:18px}
+.away img{width:86px;flex:0 0 auto;transform:rotate(-6deg)}
+.away p{margin:0}
+@media (max-width:860px){.ab{grid-template-columns:1fr}.panel{padding:24px}}
+
+/* ---------- contact ---------- */
+.ct{background:var(--ink);color:#F5EEE2;border-radius:30px;padding:clamp(34px,5vw,64px);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.ct h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.025em;line-height:1.05;margin:0 0 14px;font-weight:800}
+.ct h2 .hand{color:var(--butter);font-size:1.15em;font-weight:700}
+.ct p{color:#D8CBB8;margin:0 0 26px;max-width:44ch}
+.ct .btns .btn.g{background:#ffffff14;box-shadow:none;color:#fff}
+.ct .btns .btn.g:hover{background:#ffffff26}
+.mail{font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;text-decoration:none;background:linear-gradient(var(--butter),var(--butter)) 0 100%/100% 2px no-repeat;padding-bottom:2px;transition:background-size .3s;word-break:break-all}
+.mail:hover{background-size:100% 100%;color:var(--ink)}
+.ct .art{justify-self:center;width:min(240px,100%);transform:rotate(4deg);background:#fff;padding:10px 10px 36px;box-shadow:0 20px 40px -18px #000c;position:relative}
+.ct .art span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:22px;color:var(--ink)}
+.copied{font-size:14px;color:var(--butter);margin-left:10px;opacity:0;transition:opacity .2s}
+.copied.on{opacity:1}
+@media (max-width:860px){.ct{grid-template-columns:1fr}.ct .art{display:none}}
+
+footer{padding:34px 0 46px;color:var(--soft);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{font-weight:600}
+@media (max-width:520px){.btns .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-in]{opacity:1;transform:none}h1 .u path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lishaa Vijay, back to top"><i aria-hidden="true">L</i>Lishaa Vijay</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#play">Side projects</a>
+      <a href="#sketchbook">Sketchbook</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="hi" data-in>Hi, I'm Lishaa
+        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M2 12 C 10 2, 16 20, 24 10 S 38 4, 46 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></p>
+      <h1 id="h1" data-in="2">I design products that make <span class="u">messy data<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 4, 120 18, 197 8"/></svg></span> easy to use.</h1>
+      <p class="lede" data-in="3">Multidisciplinary Designer, specialising in <b>Product &amp; UX Design</b>. Dashboards for global brands, web platforms for freelance clients, whole brand identities, and a sketchbook full of Bengaluru.</p>
+      <ul class="facts" data-in="4">
+        <li>2.5 years designing</li>
+        <li>Bengaluru, India</li>
+        <li class="open">Open to full-time and freelance</li>
+      </ul>
+      <div class="btns" data-in="5">
+        <a class="btn p" href="#work">See my work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn g" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Open résumé (PDF) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="me" data-in="3">
+      <div class="note">that's me!<svg viewBox="0 0 44 30" aria-hidden="true"><path d="M4 4 C 14 6, 26 12, 36 24 M28 24 L37 25 L36 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo"><img src="../lishaa-sticker.webp" alt="Lishaa Vijay in a pink dress, smiling" width="632" height="948"></div>
+      <span class="st s1" aria-hidden="true"><img src="../art/sketchbook/st-s8.webp" alt=""></span>
+      <span class="st s2" aria-hidden="true"><img src="../art/sketchbook/st-s2.webp" alt=""></span>
+      <span class="st s3" aria-hidden="true"><img src="../art/sketchbook/st-s6.webp" alt=""></span>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="k">Selected work</span><h2 id="work-h">Five case studies, start to finish</h2></div>
+      <p>The problem, what I did and what changed. Dashboard clients are kept anonymous under NDA.</p>
+    </div>
+    <div class="stack">
+
+      <a class="case" style="--n:0;--bg:#CFE6E8" href="../case-cmd.html">
+        <div class="pic"><span class="num">01</span><img src="../assets/79fe789ff45df83be8c98b54914b006f.webp" alt="Executive summary page of the campaign measurement dashboard" width="1600" height="789" loading="lazy"></div>
+        <div class="txt">
+          <img class="doodle" src="../art/sketchbook/st-s3.webp" alt="" aria-hidden="true">
+          <div class="meta"><span>Global tech brand</span><span>Product design</span></div>
+          <h3>Campaign measurement dashboard</h3>
+          <p>Scattered retailer reports turned into one question-led view of retail media across three regions: an 8-page Power BI dashboard.</p>
+          <div class="out">
+            <div><b>6 → 1</b><span>partner reports replaced by one dashboard</span></div>
+            <div><b>~60%</b><span>less time preparing weekly reviews</span></div>
+          </div>
+          <div class="tags"><span>Power BI</span><span>Retail media</span><span>Dashboard UX</span></div>
+          <span class="go"><u>Read the case study</u> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" style="--n:1;--bg:#F6D9DE" href="../case-psp.html">
+        <div class="pic"><span class="num">02</span><img src="../assets/1d35bf75febacb7d08bc7018490c2b7b.webp" alt="Isometric patient journey from referral to drop-off" width="1600" height="789" loading="lazy"></div>
+        <div class="txt">
+          <img class="doodle" src="../art/sketchbook/st-tent.webp" alt="" aria-hidden="true">
+          <div class="meta"><span>Global biopharma</span><span>Product design</span></div>
+          <h3>Patient engagement dashboard</h3>
+          <p>An analytics platform that follows every patient in a support programme, from referral to retention, and shows where they drop off.</p>
+          <div class="out">
+            <div><b>5 → 1</b><span>separate reports folded into one journey view</span></div>
+            <div><b>2 weeks</b><span>earlier warning on over-capacity territories</span></div>
+          </div>
+          <div class="tags"><span>Biopharma</span><span>Journey analytics</span><span>Dashboard UX</span></div>
+          <span class="go"><u>Read the case study</u> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" style="--n:2;--bg:#CFE3D6" href="../case-vtc.html">
+        <div class="pic"><span class="num">03</span><img src="../vtc/hero.webp" alt="VTC letterhead, visiting cards, mobile website and printed catalogue" width="2520" height="1400" loading="lazy"></div>
+        <div class="txt">
+          <img class="doodle" src="../art/sketchbook/st-s0.webp" alt="" aria-hidden="true">
+          <div class="meta"><span>Vijay Trading Corporation</span><span>Brand &amp; web</span></div>
+          <h3>A brand for a shop open since 1982</h3>
+          <p>Identity, stationery, website, catalogue and a sales dashboard for an electrical insulation business on J C Road, Bengaluru.</p>
+          <div class="out">
+            <div><b>48 pages</b><span>product catalogue, designed for print</span></div>
+            <div><b>33 sec</b><span>brand film, plus six launch posts</span></div>
+          </div>
+          <div class="tags"><span>Brand identity</span><span>Website</span><span>Print</span></div>
+          <span class="go"><u>Read the case study</u> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" style="--n:3;--bg:#F6E3B8" href="../case-walker.html">
+        <div class="pic"><span class="num">04</span><img src="../assets/1270f2192000eb6e367e7c826678ff7b.webp" alt="Walker landing page with the headline Cook. Create. Share!" width="1600" height="789" loading="lazy"></div>
+        <div class="txt">
+          <img class="doodle" src="../art/sketchbook/st-noodles.webp" alt="" aria-hidden="true">
+          <div class="meta"><span>Walker Technology, Singapore</span><span>Freelance</span></div>
+          <h3>Cook. Create. Share.</h3>
+          <p>A recipe community where home cooks build recipes step by step, and every recipe doubles as clean data for market insights.</p>
+          <div class="out">
+            <div><b>20</b><span>key screens, from landing page to event flow</span></div>
+            <div><b>7 steps</b><span>recipe builder that scores taste on 6 parameters</span></div>
+          </div>
+          <div class="tags"><span>Web platform</span><span>Design system</span><span>Figma</span></div>
+          <span class="go"><u>Read the case study</u> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" style="--n:4;--bg:#DCE7CB" href="../case-hh.html">
+        <div class="pic"><span class="num">05</span><img src="../assets/968525939f37954d1dd0f3d9859f98a0.webp" alt="Health Harbor app screens: vitals summary, secret locker and find doctors" width="1600" height="789" loading="lazy"></div>
+        <div class="txt">
+          <img class="doodle" src="../art/sketchbook/st-s7.webp" alt="" aria-hidden="true">
+          <div class="meta"><span>Health Harbor</span><span>B.Des thesis</span></div>
+          <h3>Health records, in one safe place</h3>
+          <p>A personal health record app for people living with chronic conditions, for themselves and their whole family.</p>
+          <div class="out">
+            <div><b>35 + 10</b><span>people surveyed, then interviewed</span></div>
+            <div><b>5</b><span>usability tests, after 2 hospital visits</span></div>
+          </div>
+          <div class="tags"><span>Health tech</span><span>Mobile app</span><span>User research</span></div>
+          <span class="go"><u>Read the case study</u> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="play" aria-labelledby="play-h">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="k">Outside the brief</span><h2 id="play-h">Side projects and social work</h2></div>
+      <p>Things I built, packaged and posted because I wanted to see them exist.</p>
+    </div>
+    <div class="play">
+      <a class="pc" href="../social/">
+        <div class="im"><img src="../social/media/vasuki-poster.jpg" alt="Eye clinic reel cover" loading="lazy"></div>
+        <div class="b"><small>Social media</small><h3>Reels, posts and carousels</h3><p>Eye clinic reels, launch posts and a product carousel.</p>
+        <span class="go">See the posts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="pc" href="https://lishaavijay2001-glitch.github.io/fortune-cookie-table./" target="_blank" rel="noopener">
+        <div class="im"><img src="../fortune/thumb.webp" alt="A cracked fortune cookie on a red gingham table" loading="lazy"></div>
+        <div class="b"><small>Built with AI code tools</small><h3>The Fortune Cookie Table</h3><p>A mood-based fortune website, launched with my own posts and reel.</p>
+        <span class="go">Crack a cookie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="pc" href="../wob/" target="_blank" rel="noopener">
+        <div class="im"><img src="../wob/thumb.webp" alt="A bus window looking out at Central Tiffin Room" loading="lazy"></div>
+        <div class="b"><small>Built with AI code tools</small><h3>The Windows of Bengaluru</h3><p>Ride past six old eateries, steering with your hand on the webcam.</p>
+        <span class="go">Board the bus <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="pc" href="https://www.behance.net/gallery/160740839/Packaging-Design" target="_blank" rel="noopener">
+        <div class="im"><img src="../art/boba/01.webp" alt="Boba Chai can on a pink background with black bubbles" loading="lazy"></div>
+        <div class="b"><small>Packaging</small><h3>Boba Chai</h3><p>Can packaging for a bubble tea brand built around "Burst the Bubble".</p>
+        <span class="go">See it on Behance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="sketchbook" class="sk" aria-labelledby="sk-h">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="k">From my sketchbook</span><h2 id="sk-h">The people of Bengaluru, drawn by me</h2></div>
+      <p class="hint">tap one to see it bigger →</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="reel" id="reel"></div></div>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="sh"><div><span class="k">About me</span><h2 id="about-h">Designer first, sketcher always</h2></div></div>
+    <div class="ab">
+      <div class="panel">
+        <p>I'm Lishaa, a product and UX designer from Bengaluru. I like the projects where the data is messy and the people using it are busy: I find the questions they actually ask, and design the screens around those.</p>
+        <p>I've designed enterprise analytics dashboards for global brands at MathCo, end-to-end web platforms for freelance clients in India and Singapore, and full brand identities. I also build working prototypes with AI code tools.</p>
+        <h3 style="margin-top:22px">What I do</h3>
+        <ul class="do"><li>Product &amp; UX design</li><li>Data dashboards</li><li>Web design</li><li>Branding &amp; packaging</li><li>Illustration</li><li>AI-built prototypes</li></ul>
+        <div class="away"><img src="../art/sketchbook/st-s5.webp" alt="" aria-hidden="true"><p><b>Away from the screen</b><br>Sketching, dancing, and hunting down cafés that make a good matcha.</p></div>
+      </div>
+      <div class="panel">
+        <h3>My path so far</h3>
+        <ol class="path">
+          <li><b>Freelance Product &amp; Brand Designer</b><small>Independent · Oct 2023 – present</small></li>
+          <li class="past"><b>Associate Product Designer, MathCo</b><small>Enterprise analytics &amp; AI products · Jul 2024 – Dec 2026</small></li>
+          <li class="past"><b>Design internships</b><small>Pepper Square · Cisco ThingQbator · Royal Brothers · Tacit Game Studio · 2020 – 2024</small></li>
+          <li class="past"><b>B.Des, Interaction Design</b><small>PES University, Bengaluru · 2020 – 2024</small></li>
+        </ol>
+        <div class="btns" style="margin-top:24px"><a class="btn g" href="../Lishaa-Vijay-Resume.pdf" target="_blank" rel="noopener">Open résumé (PDF) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="ct-h" style="padding-top:20px">
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <h2 id="ct-h">Got a project? <span class="hand">Let's talk.</span></h2>
+        <p>I'm open to full-time product design roles and freelance projects: dashboards, websites, brands and social media.</p>
+        <p style="margin-bottom:22px"><a class="mail" href="mailto:lishaa15vijay@gmail.com">lishaa15vijay@gmail.com</a><span class="copied" id="copied" aria-live="polite"></span></p>
+        <div class="btns">
+          <a class="btn p" href="mailto:lishaa15vijay@gmail.com?subject=Hello%20Lishaa">Email me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="btn g" id="copy" type="button" style="border:0;cursor:pointer;font:inherit;font-weight:700">Copy email</button>
+          <a class="btn g" href="https://www.linkedin.com/in/lishaa-vijay-b1385b18a" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="art"><img src="../art/sketchbook/veena.webp" alt="Lishaa's drawing of an uncle on a scooter outside Veena Stores" loading="lazy"><span>see you around!</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lishaa Vijay · All illustrations drawn by me.</span>
+    <a href="../">Visit Lishaa's Little World, the playful version →</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Drawing">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
+<script>
+const ART=[
+ ['bhelpuri','Bhel puri uncle'],['veena','Veena Stores'],['laddoo',"Kokila's laddoo stall"],['ajji','Ajji, feeding time'],
+ ['bakery','Iyengar Bakery'],['sweet','Aunty with sweets'],['basket','Vegetable basket'],['pillows','The pillow seller'],
+ ['market','Market day'],['bowl','A bowl on his head'],['rb','Royal Brothers store']
+];
+const reel=document.getElementById('reel');
+reel.innerHTML=ART.map(([f,t],i)=>`<button class="pol" type="button" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg" data-f="${f}" data-t="${t}"><img src="../art/sketchbook/${f}.webp" alt="${t}, drawn by Lishaa" loading="lazy" width="640" height="640"><span>${t}</span></button>`).join('');
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+reel.addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b)return;li.src=`../art/sketchbook/${b.dataset.f}-l.webp`;li.alt=b.dataset.t+', drawn by Lishaa';lc.textContent=b.dataset.t;lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()});
+document.getElementById('copy').addEventListener('click',async()=>{const c=document.getElementById('copied');try{await navigator.clipboard.writeText('lishaa15vijay@gmail.com');c.textContent='Copied!'}catch(_){c.textContent='Select and copy the address above'}c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1800)});
+</script>
+</body>
+</html>
